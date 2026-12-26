@@ -1,98 +1,187 @@
 /* ============================================================
-   MAHQuant — Central Content File
+   MAHQuant — Central Content File (FLAT + NESTED)
    ============================================================
-   🎯 To edit ANY text on the website, edit ONLY this file.
-   🎯 Do NOT touch the HTML files.
+   🎯 FLAT keys (en/fa) → used by app.js for i18n
+   🎯 NESTED objects   → for your easy editing
    ============================================================ */
 
 window.MAHQ = {
 
-  /* ---------- BRAND / NAV ---------- */
+  /* ---------- FLAT i18n keys (what app.js reads) ---------- */
+  en: {
+    nav_home:"Home", nav_products:"Products", nav_paid:"Paid",
+    nav_guides:"Guides", nav_contact:"Contact", nav_purchase:"Purchase",
+
+    hero_sub:"Where Strategy Meets Execution",
+    hero_t1:"Where Trading Meets", hero_t2:"Intelligence", hero_t3:" ",
+    hero_p:"We are a specialized research and development studio dedicated to building professional-grade tools for traders, quantitative analysts, and systematic investors.",
+    hero_btn1:"Explore Products", hero_btn2:"Purchase",
+
+    vision_title:"Our Vision",
+    vision_p1:"In the complex, volatile landscape of global financial markets, success or failure is rarely luck. It is the product of disciplined risk management, precise execution, and intelligent automation.",
+    vision_p2:"We are a specialized research and development studio dedicated to building professional-grade tools for traders, quantitative analysts, and systematic investors.",
+
+    prod_title:"MAHQuant Product Suite",
+    prod_sub:"Precision Engineering for Systematic Trading",
+
+    paid_title:"Paid Products",
+    paid_sub:"Advanced systems with lifetime licenses and dedicated support",
+
+    feat_title:"Why Choose MAHQuant?",
+    feat_sub:"We combine over a decade of market experience with disciplined engineering. Every tool is built for real trading conditions, not marketing promises.",
+
+    phil_title:"Our Philosophy",
+    phil_p1:"We do not believe in shortcuts. We believe in measurable outcomes, verifiable performance, and continuous improvement.",
+    phil_p2:"Every tool we develop is tested against real market conditions. Every feature we release is designed to solve a specific problem.",
+
+    commit_title:"Our Commitment",
+    commit_line:"Reliability. Clarity. Precision.",
+    commit_note:"These are not marketing terms. These are engineering requirements.",
+
+    blog_title:"Latest Trading Guides",
+    blog_sub:"Learn the strategies behind our tools with in-depth, practical guides written for serious traders.",
+
+    contact_title:"Contact MAHQuant",
+    contact_sub:"We value professional inquiries, partnership opportunities, and user feedback.",
+    contact_email:"📧 Email",
+    contact_resp:"⏱ Response Time",
+    contact_respVal:"Within 48 business hours",
+    contact_site:"🌐 Website",
+    contact_telegram:"📲 Telegram",
+
+    foot1:"MAHQuant Innovation Hub — Professional Infrastructure for Systematic Trading.",
+    foot2:"© 2026 MAHQuant Trading System. All rights reserved.",
+    foot_tos:"Terms of Service", foot_risk:"Risk Disclosure", foot_tg:"Telegram"
+  },
+
+  fa: {
+    nav_home:"خانه", nav_products:"محصولات", nav_paid:"پولی",
+    nav_guides:"راهنماها", nav_contact:"تماس", nav_purchase:"خرید",
+
+    hero_sub:"جایی که استراتژی با اجرا روبرو می‌شود",
+    hero_t1:"جایی که معامله با", hero_t2:"هوشمندی", hero_t3:"روبرو می‌شود",
+    hero_p:"ما یک استودیوی تخصصی تحقیق و توسعه هستیم که به ساخت ابزارهای حرفه‌ای برای معامله‌گران، تحلیل‌گران کمی و سرمایه‌گذاران سیستماتیک اختصاص داریم.",
+    hero_btn1:"مشاهده محصولات", hero_btn2:"خرید",
+
+    vision_title:"چشم‌انداز ما",
+    vision_p1:"در فضای پیچیده و پرنوسان بازارهای مالی جهانی، تفاوت بین موفقیت و شکست به ندرت تصادفی است. این تفاوت، حاصل مدیریت ریسک منضبط، اجرای دقیق و اتوماسیون هوشمند است.",
+    vision_p2:"ما یک استودیوی تخصصی در حوزه تحقیق و توسعه هستیم که به ساخت ابزارهای حرفه‌ای برای معامله‌گران، تحلیل‌گران کمی و سرمایه‌گذاران سیستماتیک اختصاص داریم.",
+
+    prod_title:"مجموعه محصولات MAHQuant",
+    prod_sub:"مهندسی دقیق برای معاملات سیستماتیک",
+
+    paid_title:"محصولات پولی",
+    paid_sub:"سیستم‌های پیشرفته با لایسنس مادام‌العمر و پشتیبانی اختصاصی",
+
+    feat_title:"چرا MAHQuant؟",
+    feat_sub:"ما بیش از یک دهه تجربه بازار را با مهندسی منظم ترکیب می‌کنیم. هر ابزاری که می‌سازیم برای شرایط واقعی معاملات ساخته شده، نه وعده‌های تبلیغاتی.",
+
+    phil_title:"فلسفه ما",
+    phil_p1:"ما به راه‌های میانبر اعتقاد نداریم. ما به نتایج قابل اندازه‌گیری، عملکرد قابل تأیید و بهبود مستمر باور داریم.",
+    phil_p2:"هر ابزاری که توسعه می‌دهیم در برابر شرایط واقعی بازار آزمایش می‌شود. هر قابلیتی که منتشر می‌کنیم برای حل یک مشکل خاص طراحی شده است.",
+
+    commit_title:"تعهد ما",
+    commit_line:"قابلیت اطمینان. وضوح. دقت.",
+    commit_note:"اینها اصطلاحات بازاریابی نیستند. اینها الزامات مهندسی هستند.",
+
+    blog_title:"آخرین راهنماهای معاملاتی",
+    blog_sub:"استراتژی‌های پشت ابزارهای ما را با راهنماهای عمیق و کاربردی برای معامله‌گران جدی یاد بگیرید.",
+
+    contact_title:"تماس با MAHQuant",
+    contact_sub:"ما برای پرسش‌های حرفه‌ای، فرصت‌های همکاری و بازخورد کاربران ارزش قائل هستیم.",
+    contact_email:"📧 ایمیل",
+    contact_resp:"⏱ زمان پاسخ",
+    contact_respVal:"حداکثر ۴۸ ساعت کاری",
+    contact_site:"🌐 وب‌سایت",
+    contact_telegram:"📲 تلگرام",
+
+    foot1:"مرکز نوآوری MAHQuant — زیرساخت حرفه‌ای برای معاملات سیستماتیک.",
+    foot2:"© ۲۰۲۶ سیستم معاملاتی MAHQuant. تمامی حقوق محفوظ است.",
+    foot_tos:"شرایط استفاده", foot_risk:"هشدار ریسک", foot_tg:"تلگرام"
+  },
+
+  /* ---------- NESTED objects (for your easy editing) ---------- */
   brand: "MAHQuant",
+
   nav: {
-    en: { home:"Home", products:"Products", blog:"Guides", about:"About Us", contact:"Contact", purchase:"Purchase" },
-    fa: { home:"خانه", products:"محصولات", blog:"راهنماها", about:"درباره ما", contact:"تماس", purchase:"خرید" }
+    en:{ home:"Home", products:"Products", blog:"Guides", contact:"Contact", purchase:"Purchase" },
+    fa:{ home:"خانه", products:"محصولات", blog:"راهنماها", contact:"تماس", purchase:"خرید" }
   },
 
-  /* ---------- HERO ---------- */
   hero: {
-    en: {
-      title1: "Where Trading Meets",
-      title2: "Intelligence",
-      sub:   "Where Trading Meets Intelligence — And Beyond",
-      p:     "We are a specialized research and development studio dedicated to building professional-grade tools for traders, quantitative analysts, and systematic investors.",
-      cta1:  "Explore Products",
-      cta2:  "Purchase"
-    },
-    fa: {
-      title1: "جایی که معامله با",
-      title2: "هوشمندی",
-      sub:   "جایی که استراتژی با اجرا روبرو می‌شود",
-      p:     "ما یک استودیوی تخصصی تحقیق و توسعه هستیم که به ساخت ابزارهای حرفه‌ای برای معامله‌گران، تحلیل‌گران کمی و سرمایه‌گذاران سیستماتیک اختصاص داریم.",
-      cta1:  "مشاهده محصولات",
-      cta2:  "خرید"
-    }
+    en:{ title1:"Where Trading Meets", title2:"Intelligence", cta1:"Explore Products", cta2:"Purchase",
+         p:"We are a specialized research and development studio dedicated to building professional-grade tools for traders, quantitative analysts, and systematic investors." },
+    fa:{ title1:"جایی که معامله با", title2:"هوشمندی", cta1:"مشاهده محصولات", cta2:"خرید",
+         p:"ما یک استودیوی تخصصی تحقیق و توسعه هستیم که به ساخت ابزارهای حرفه‌ای برای معامله‌گران، تحلیل‌گران کمی و سرمایه‌گذاران سیستماتیک اختصاص داریم." }
   },
 
-  /* ---------- VISION ---------- */
   vision: {
-    en: {
-      title: "Our Vision",
-      p1: "In the complex, volatile landscape of global financial markets, success or failure is rarely luck. It is the product of disciplined risk management, precise execution, and intelligent automation.",
-      p2: "We are a specialized research and development studio dedicated to building professional-grade tools for traders, quantitative analysts, and systematic investors."
-    },
-    fa: {
-      title: "چشم‌انداز ما",
-      p1: "در فضای پیچیده و پرنوسان بازارهای مالی جهانی، تفاوت بین موفقیت و شکست به ندرت تصادفی است. این تفاوت، حاصل مدیریت ریسک منضبط، اجرای دقیق و اتوماسیون هوشمند است.",
-      p2: "ما یک استودیوی تخصصی در حوزه تحقیق و توسعه هستیم که به ساخت ابزارهای حرفه‌ای برای معامله‌گران، تحلیل‌گران کمی و سرمایه‌گذاران سیستماتیک اختصاص داریم."
-    }
+    en:{ title:"Our Vision",
+         p1:"In the complex, volatile landscape of global financial markets, success or failure is rarely luck. It is the product of disciplined risk management, precise execution, and intelligent automation.",
+         p2:"We are a specialized research and development studio dedicated to building professional-grade tools for traders, quantitative analysts, and systematic investors." },
+    fa:{ title:"چشم‌انداز ما",
+         p1:"در فضای پیچیده و پرنوسان بازارهای مالی جهانی، تفاوت بین موفقیت و شکست به ندرت تصادفی است. این تفاوت، حاصل مدیریت ریسک منضبط، اجرای دقیق و اتوماسیون هوشمند است.",
+         p2:"ما یک استودیوی تخصصی در حوزه تحقیق و توسعه هستیم که به ساخت ابزارهای حرفه‌ای برای معامله‌گران، تحلیل‌گران کمی و سرمایه‌گذاران سیستماتیک اختصاص داریم." }
   },
 
-  /* ---------- PHILOSOPHY ---------- */
   philosophy: {
-    en: {
-      title: "Our Philosophy",
-      p1: "We do not believe in shortcuts. We believe in measurable outcomes, verifiable performance, and continuous improvement.",
-      p2: "Every tool we develop is tested against real market conditions. Every feature we release is designed to solve a specific problem."
-    },
-    fa: {
-      title: "فلسفه ما",
-      p1: "ما به راه‌های میانبر اعتقاد نداریم. ما به نتایج قابل اندازه‌گیری، عملکرد قابل تأیید و بهبود مستمر باور داریم.",
-      p2: "هر ابزاری که توسعه می‌دهیم در برابر شرایط واقعی بازار آزمایش می‌شود. هر قابلیتی که منتشر می‌کنیم برای حل یک مشکل خاص طراحی شده است."
-    }
+    en:{ title:"Our Philosophy",
+         p1:"We do not believe in shortcuts. We believe in measurable outcomes, verifiable performance, and continuous improvement.",
+         p2:"Every tool we develop is tested against real market conditions. Every feature we release is designed to solve a specific problem." },
+    fa:{ title:"فلسفه ما",
+         p1:"ما به راه‌های میانبر اعتقاد نداریم. ما به نتایج قابل اندازه‌گیری، عملکرد قابل تأیید و بهبود مستمر باور داریم.",
+         p2:"هر ابزاری که توسعه می‌دهیم در برابر شرایط واقعی بازار آزمایش می‌شود. هر قابلیتی که منتشر می‌کنیم برای حل یک مشکل خاص طراحی شده است." }
   },
 
-  /* ---------- COMMITMENT ---------- */
   commitment: {
-    en: { title:"Our Commitment", line:"Reliability. Clarity. Precision.", note:"These are not marketing terms. These are engineering requirements." },
-    fa: { title:"تعهد ما", line:"قابلیت اطمینان. وضوح. دقت.", note:"اینها اصطلاحات بازاریابی نیستند. اینها الزامات مهندسی هستند." }
+    en:{ title:"Our Commitment", line:"Reliability. Clarity. Precision.", note:"These are not marketing terms. These are engineering requirements." },
+    fa:{ title:"تعهد ما", line:"قابلیت اطمینان. وضوح. دقت.", note:"اینها اصطلاحات بازاریابی نیستند. اینها الزامات مهندسی هستند." }
   },
 
-  /* ---------- WHY US ---------- */
   why: {
-    en: {
-      title: "Why Choose MAHQuant?",
-      sub:  "We combine over a decade of market experience with disciplined engineering. Every tool is built for real trading conditions, not marketing promises.",
-      items: [
-        { icon:"✓", t:"Tested in Live Markets",     d:"Every indicator and strategy is validated against real historical data." },
-        { icon:"⚙", t:"Professional-Grade Tools",   d:"Built for MT5 and TradingView with clean, reliable execution." },
-        { icon:"◉", t:"Transparent Performance",    d:"No hidden signals, no exaggerated claims." },
-        { icon:"↻", t:"Continuous Updates",         d:"Free updates and dedicated support for all products." }
-      ]
-    },
-    fa: {
-      title: "چرا MAHQuant؟",
-      sub:  "ما بیش از یک دهه تجربه بازار را با مهندسی منظم ترکیب می‌کنیم. هر ابزاری که می‌سازیم برای شرایط واقعی معاملات ساخته شده، نه وعده‌های تبلیغاتی.",
-      items: [
-        { icon:"✓", t:"تست شده در بازارهای واقعی", d:"هر اندیکاتور و استراتژی با داده‌های تاریخی واقعی اعتبارسنجی می‌شود." },
-        { icon:"⚙", t:"ابزارهای حرفه‌ای",           d:"ساخته شده برای MT5 و TradingView با اجرای دقیق و مطمئن." },
-        { icon:"◉", t:"عملکرد شفاف",                d:"بدون سیگنال پنهان، بدون ادعای اغراق‌آمیز." },
-        { icon:"↻", t:"به‌روزرسانی مداوم",          d:"آپدیت رایگان و پشتیبانی اختصاصی برای همه محصولات." }
-      ]
-    }
+    en:{ title:"Why Choose MAHQuant?", sub:"We combine over a decade of market experience with disciplined engineering.",
+         items:[
+           { icon:"✓", t:"Tested in Live Markets", d:"Every indicator and strategy is validated against real historical data." },
+           { icon:"⚙", t:"Professional-Grade Tools", d:"Built for MT5 and TradingView with clean, reliable execution." },
+           { icon:"◉", t:"Transparent Performance", d:"No hidden signals, no exaggerated claims." },
+           { icon:"↻", t:"Continuous Updates", d:"Free updates and dedicated support for all products." }
+         ]},
+    fa:{ title:"چرا MAHQuant؟", sub:"ما بیش از یک دهه تجربه بازار را با مهندسی منظم ترکیب می‌کنیم.",
+         items:[
+           { icon:"✓", t:"تست شده در بازارهای واقعی", d:"هر اندیکاتور و استراتژی با داده‌های تاریخی واقعی اعتبارسنجی می‌شود." },
+           { icon:"⚙", t:"ابزارهای حرفه‌ای", d:"ساخته شده برای MT5 و TradingView با اجرای دقیق و مطمئن." },
+           { icon:"◉", t:"عملکرد شفاف", d:"بدون سیگنال پنهان، بدون ادعای اغراق‌آمیز." },
+           { icon:"↻", t:"به‌روزرسانی مداوم", d:"آپدیت رایگان و پشتیبانی اختصاصی برای همه محصولات." }
+         ]}
   },
 
-  /* ---------- FREE PRODUCTS (10) ---------- */
+  contact: {
+    en:{ title:"Contact MAHQuant", sub:"We value professional inquiries, partnership opportunities, and user feedback.",
+         email:"📧 Email", resp:"⏱ Response Time", respVal:"Within 48 business hours",
+         site:"🌐 Website", telegram:"📲 Telegram" },
+    fa:{ title:"تماس با MAHQuant", sub:"ما برای پرسش‌های حرفه‌ای، فرصت‌های همکاری و بازخورد کاربران ارزش قائل هستیم.",
+         email:"📧 ایمیل", resp:"⏱ زمان پاسخ", respVal:"حداکثر ۴۸ ساعت کاری",
+         site:"🌐 وب‌سایت", telegram:"📲 تلگرام" }
+  },
+
+  footer: {
+    en:{ line1:"MAHQuant Innovation Hub — Professional Infrastructure for Systematic Trading.",
+         line2:"© 2026 MAHQuant Trading System. All rights reserved." },
+    fa:{ line1:"مرکز نوآوری MAHQuant — زیرساخت حرفه‌ای برای معاملات سیستماتیک.",
+         line2:"© ۲۰۲۶ سیستم معاملاتی MAHQuant. تمامی حقوق محفوظ است." }
+  },
+
+  links: {
+    email:"mailto:mahquant.trading@gmail.com",
+    purchase:"https://www.mahquant.com/purchase",
+    telegram:"https://t.me/MAHQuantTradingSystem",
+    gold:"https://t.me/MAHQuantDailyGoldAnalysis",
+    sonar:"https://sonar.mahquant.com"
+  },
+
+  settings: { snowIdleSeconds: 20 },
+
+  /* ---------- PRODUCTS (10 free + 4 paid) ---------- */
   freeProducts: [
     { id:"position-manager", platform:"MT5",
       en:{ name:"MAHQuant Position Manager", tag:"MT5 Panel",
@@ -155,7 +244,6 @@ window.MAHQ = {
            d:"پنل حرفه‌ای تصمیم‌گیری چندتایم‌فریمی با تحلیل هم‌راستایی بازار و شمارش معکوس زنده برای بهینه‌سازی ورود به معاملات." } }
   ],
 
-  /* ---------- PAID PRODUCTS (4) ---------- */
   paidProducts: [
     { id:"rainbow", platform:"MT5", price:"$79", priceFa:"۷۹ دلار",
       en:{ name:"MAHQuant Rainbow", tag:"Lifetime License",
@@ -239,39 +327,5 @@ window.MAHQ = {
       fa:{ title:"استراتژی ORB — شکست رنج افتتاحیه", read:"۱۲ دقیقه مطالعه",
            excerpt:"استراتژی Opening Range Breakout را حرفه‌ای بیاموزید. شناسایی رنج افتتاحیه، اندیکاتور High-Low Fractal و گرفتن شکست‌ها با اطمینان.",
            body:"<p>در استراتژی ORB، ۱۰ تا ۳۰ دقیقه اول سشن به‌عنوان «رنج افتتاحیه» علامت‌گذاری می‌شود. شکست بالای رنج سیگنال خرید و شکست پایین آن سیگنال فروش است.</p><p>اندیکاتور High-Low Fractal شکست‌های معتبر را تأیید و شکست‌های جعلی ناشی از اسپرد و شکار نقدینگی را فیلتر می‌کند.</p>" } }
-  ],
-
-  /* ---------- CONTACT ---------- */
-  contact: {
-    en: { title:"Contact MAHQuant", sub:"We value professional inquiries, partnership opportunities, and user feedback.",
-          email:"Email", resp:"Response Time", respVal:"Within 48 business hours", site:"Website",
-          tech:"Technical Support", techD:"If you have an issue with any of our tools, please send a detailed description and, if possible, a screenshot or the relevant log.",
-          collab:"Collaboration", collabD:"For potential partnerships, reach out directly via email." },
-    fa: { title:"تماس با MAHQuant", sub:"ما برای پرسش‌های حرفه‌ای، فرصت‌های همکاری و بازخورد کاربران ارزش قائل هستیم.",
-          email:"📧 ایمیل", resp:"⏱ زمان پاسخ", respVal:"حداکثر ۴۸ ساعت کاری", site:"🌐 وب‌سایت",
-          tech:"پشتیبانی فنی", techD:"اگر با هر یک از ابزارهای ما مشکل دارید، لطفاً توضیحات دقیق و در صورت امکان، اسکرین‌شات یا لاگ مربوطه را ارسال کنید.",
-          collab:"همکاری و مشارکت", collabD:"برای مشارکت‌های بالقوه، مستقیماً از طریق ایمیل با ما در ارتباط باشید." }
-  },
-
-  /* ---------- FOOTER ---------- */
-  footer: {
-    en: { line1:"MAHQuant Innovation Hub — Professional Infrastructure for Systematic Trading.",
-          line2:"© 2026 MAHQuant Trading System. All rights reserved." },
-    fa: { line1:"مرکز نوآوری MAHQuant — زیرساخت حرفه‌ای برای معاملات سیستماتیک.",
-          line2:"© ۲۰۲۶ سیستم معاملاتی MAHQuant. تمامی حقوق محفوظ است." }
-  },
-
-  /* ---------- LINKS ---------- */
-  links: {
-    email:     "mailto:mahquant.trading@gmail.com",
-    purchase:  "https://www.mahquant.com/purchase",
-    telegram:  "https://t.me/MAHQuantTradingSystem",
-    gold:      "https://t.me/MAHQuantDailyGoldAnalysis",
-    sonar:     "https://sonar.mahquant.com"
-  },
-
-  /* ---------- SETTINGS ---------- */
-  settings: {
-    snowIdleSeconds: 20   // ❄️ snow reappears after 20s of no mouse movement
-  }
+  ]
 };
