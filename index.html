@@ -138,42 +138,49 @@
 <script src="js/data.js"></script>
 
 <script>
-/* Extra keys merged into data.js (nav/paid/commitment/telegram) */
+/* ===== FIX: flatten nested keys + article date alias ===== */
 (function(){
-  var D = window.MAHQ; if(!D) return;
-  D.fa.nav_paid      = "پولی";
-  D.fa.hero_sub      = "جایی که استراتژی با اجرا روبرو می‌شود";
-  D.fa.hero_t3       = "روبرو می‌شود";
-  D.fa.paid_title    = "محصولات پولی";
-  D.fa.paid_sub      = "سیستم‌های پیشرفته با لایسنس مادام‌العمر و پشتیبانی اختصاصی";
-  D.fa.vision_title  = "چشم‌انداز ما";
-  D.fa.vision_p1     = D.vision.fa.p1;
-  D.fa.vision_p2     = D.vision.fa.p2;
-  D.fa.commit_title  = D.commitment.fa.title;
-  D.fa.commit_line   = D.commitment.fa.line;
-  D.fa.commit_note   = D.commitment.fa.note;
-  D.fa.foot_tos      = "شرایط استفاده";
-  D.fa.foot_risk     = "هشدار ریسک";
-  D.fa.foot_tg       = "تلگرام";
-  D.fa.contact_telegram = "📲 تلگرام";
-  D.fa.contact.telegram = "📲 تلگرام";
-
-  D.en.nav_paid      = "Paid";
-  D.en.hero_sub      = "Where Strategy Meets Execution";
-  D.en.hero_t3       = "";
-  D.en.paid_title    = "Paid Products";
-  D.en.paid_sub      = "Advanced systems with lifetime licenses and dedicated support";
-  D.en.vision_title  = "Our Vision";
-  D.en.vision_p1     = D.vision.en.p1;
-  D.en.vision_p2     = D.vision.en.p2;
-  D.en.commit_title  = D.commitment.en.title;
-  D.en.commit_line   = D.commitment.en.line;
-  D.en.commit_note   = D.commitment.en.note;
-  D.en.foot_tos      = "Terms of Service";
-  D.en.foot_risk     = "Risk Disclosure";
-  D.en.foot_tg       = "Telegram";
-  D.en.contact_telegram = "📲 Telegram";
-  D.en.contact.telegram = "📲 Telegram";
+  var D=window.MAHQ; if(!D) return;
+  var n=D.nav, h=D.hero, cm=D.commitment, w=D.why, ct=D.contact, ft=D.footer;
+  var pairs=[
+    ["nav_home",     n.en.home,     n.fa.home],
+    ["nav_products", n.en.products, n.fa.products],
+    ["nav_paid",     "Paid",        "پولی"],
+    ["nav_guides",   n.en.blog,     n.fa.blog],
+    ["nav_contact",  n.en.contact,  n.fa.contact],
+    ["nav_purchase", n.en.purchase, n.fa.purchase],
+    ["hero_sub", "Where Strategy Meets Execution","جایی که استراتژی با اجرا روبرو می‌شود"],
+    ["hero_t1", h.en.title1, h.fa.title1],
+    ["hero_t2", h.en.title2, h.fa.title2],
+    ["hero_t3", "", "روبرو می‌شود"],
+    ["hero_p",   h.en.p,   h.fa.p],
+    ["hero_btn1",h.en.cta1,h.fa.cta1],
+    ["hero_btn2",h.en.cta2,h.fa.cta2],
+    ["prod_title","MAHQuant Product Suite","مجموعه محصولات MAHQuant"],
+    ["prod_sub","Precision Engineering for Systematic Trading","مهندسی دقیق برای معاملات سیستماتیک"],
+    ["paid_title","Paid Products","محصولات پولی"],
+    ["paid_sub","Advanced systems with lifetime licenses and dedicated support","سیستم‌های پیشرفته با لایسنس مادام‌العمر و پشتیبانی اختصاصی"],
+    ["feat_title", w.en.title, w.fa.title],
+    ["feat_sub",   w.en.sub,   w.fa.sub],
+    ["commit_title", cm.en.title, cm.fa.title],
+    ["commit_line",  cm.en.line,  cm.fa.line],
+    ["commit_note",  cm.en.note,  cm.fa.note],
+    ["blog_title","Latest Trading Guides","آخرین راهنماهای معاملاتی"],
+    ["blog_sub","Learn the strategies behind our tools with in-depth, practical guides written for serious traders.","استراتژی‌های پشت ابزارهای ما را با راهنماهای عمیق و کاربردی برای معامله‌گران جدی یاد بگیرید."],
+    ["contact_title", ct.en.title, ct.fa.title],
+    ["contact_sub",   ct.en.sub,   ct.fa.sub],
+    ["foot1", ft.en.line1, ft.fa.line1],
+    ["foot2", ft.en.line2, ft.fa.line2],
+    ["foot_tos","Terms of Service","شرایط استفاده"],
+    ["foot_risk","Risk Disclosure","هشدار ریسک"],
+    ["foot_tg","Telegram","تلگرام"]
+  ];
+  for(var i=0;i<pairs.length;i++){ D.en[pairs[i][0]]=pairs[i][1]; D.fa[pairs[i][0]]=pairs[i][2]; }
+  ct.en.telegram="📲 Telegram"; ct.fa.telegram="📲 تلگرام";
+  for(var a=0;a<D.articles.length;a++){
+    var art=D.articles[a];
+    art.d=art.date; art.en.d=art.date; art.fa.d=art.date;
+  }
 })();
 </script>
 
