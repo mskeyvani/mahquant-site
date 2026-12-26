@@ -33,7 +33,6 @@
     for (var i = 0; i < nodes.length; i++) {
       var key = nodes[i].getAttribute('data-i18n');
       var val = T(key);
-      if (val !== '') nodes[i].textContent = val;
     }
     var lb = el('langBtn');
     if (lb) lb.textContent = (lang === 'fa') ? 'EN' : 'فا';
