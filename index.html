@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAHQuant Trading System</title>
+<meta name="description" content="Professional-grade tools for traders, quantitative analysts, and systematic investors.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Inter',sans-serif; background:#0a0e1a; color:#e6e8f0; line-height:1.7; }
+  a { color:inherit; text-decoration:none; }
+  .container { max-width:1200px; margin:0 auto; padding:0 24px; }
+
+  /* SNOW EFFECT */
+  #snow { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9999; }
+  .flake { position:absolute; top:-20px; color:#fff; text-shadow:0 0 6px rgba(255,255,255,0.6); animation:fall linear infinite; }
+  @keyframes fall {
+    0% { transform:translateY(-20px) translateX(0) rotate(0deg); opacity:1; }
+    100% { transform:translateY(110vh) translateX(30px) rotate(360deg); opacity:0.3; }
+  }
+
+  /* NAV */
+  nav { position:sticky; top:0; z-index:100; background:rgba(10,14,26,0.95); backdrop-filter:blur(10px); border-bottom:1px solid #1e2538; }
+  .nav-inner { display:flex; align-items:center; justify-content:space-between; padding:16px 0; }
+  .logo { font-size:20px; font-weight:800; color:#d4af37; letter-spacing:1px; }
+  .nav-links { display:flex; gap:32px; }
+  .nav-links a { font-size:14px; font-weight:500; color:#a0aabf; transition:color .2s; }
+  .nav-links a:hover { color:#d4af37; }
+
+  /* HERO */
+  .hero { padding:120px 0 80px; text-align:center; }
+  .hero h1 { font-size:56px; font-weight:800; line-height:1.1; margin-bottom:24px; }
+  .hero h1 span { color:#d4af37; }
+  .hero p { font-size:20px; color:#a0aabf; max-width:720px; margin:0 auto 40px; }
+  .btn { display:inline-block; padding:14px 32px; background:#d4af37; color:#0a0e1a; font-weight:600; border-radius:8px; transition:transform .2s; }
+  .btn:hover { transform:translateY(-2px); }
+  .btn-outline { background:transparent; border:2px solid #d4af37; color:#d4af37; margin-left:16px; }
+
+  /* SECTIONS */
+  section { padding:80px 0; }
+  .section-title { font-size:36px; font-weight:700; margin-bottom:16px; }
+  .section-sub { color:#a0aabf; font-size:18px; margin-bottom:48px; }
+
+  /* PRODUCTS GRID */
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:24px; }
+  .card { background:#131826; border:1px solid #1e2538; border-radius:12px; padding:32px; transition:transform .2s, border-color .2s; }
+  .card:hover { transform:translateY(-4px); border-color:#d4af37; }
+  .card h3 { font-size:20px; font-weight:700; margin-bottom:12px; color:#fff; }
+  .card p { color:#a0aabf; font-size:15px; }
+  .card-tag { display:inline-block; padding:4px 12px; background:#1e2538; color:#d4af37; font-size:12px; font-weight:600; border-radius:20px; margin-bottom:16px; }
+
+  /* FEATURES */
+  .features { background:#0d1220; }
+  .feature-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:32px; }
+  .feature { display:flex; gap:16px; }
+  .feature-icon { width:48px; height:48px; background:#d4af37; color:#0a0e1a; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:24px; flex-shrink:0; }
+  .feature h4 { font-size:18px; font-weight:600; margin-bottom:8px; }
+  .feature p { color:#a0aabf; font-size:14px; }
+
+  /* BLOG */
+  .blog-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:24px; }
+  .blog-card { background:#131826; border:1px solid #1e2538; border-radius:12px; padding:28px; transition:border-color .2s; }
+  .blog-card:hover { border-color:#d4af37; }
+  .blog-meta { font-size:13px; color:#6b7280; margin-bottom:12px; }
+  .blog-card h3 { font-size:18px; font-weight:600; margin-bottom:12px; }
+  .blog-card p { color:#a0aabf; font-size:14px; margin-bottom:16px; }
+  .read-more { color:#d4af37; font-size:14px; font-weight:600; }
+
+  /* CONTACT */
+  .contact { background:#0d1220; text-align:center; }
+  .contact-info { display:flex; justify-content:center; gap:48px; flex-wrap:wrap; margin-top:32px; }
+  .contact-item { font-size:16px; }
+  .contact-item strong { display:block; color:#d4af37; margin-bottom:8px; }
+
+  /* FOOTER */
+  footer { padding:40px 0; border-top:1px solid #1e2538; text-align:center; color:#6b7280; font-size:14px; }
+  footer a { color:#d4af37; }
+
+  /* RESPONSIVE */
+  @media (max-width:768px) {
+    .hero h1 { font-size:36px; }
+    .nav-links { display:none; }
+    .section-title { font-size:28px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="snow"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="container nav-inner">
+    <div class="logo">MAHQuant</div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#blog">Guides</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container">
+    <h1>Where Trading Meets <span>Intelligence</span></h1>
+    <p>We are a specialized research and development studio dedicated to building professional-grade tools for traders, quantitative analysts, and systematic investors.</p>
+    <a href="#products" class="btn">Explore Products</a>
+    <a href="https://www.mahquant.com/purchase" class="btn btn-outline">Purchase</a>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="container">
+    <h2 class="section-title">MAHQuant Product Suite</h2>
+    <p class="section-sub">Precision Engineering for Systematic Trading</p>
+    <div class="grid">
+      <div class="card">
+        <span class="card-tag">MT5 Panel</span>
+        <h3>MAHQuant Position Manager</h3>
+        <p>A professional position management panel system for MetaTrader 5, featuring vertical and horizontal interfaces, four scalable display modes, five main control buttons, and intelligent risk management including Global Stop Loss, Total Risk Limit, and Daily Loss Limit.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag">Crypto Intelligence</span>
+        <h3>Whale Tracker</h3>
+        <p>A real-time cryptocurrency whale monitoring system. Tracks large transactions across blockchain networks, identifies institutional flow patterns, and generates automated alerts. Includes data logging, email reporting, and historical analysis tools.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag">Bitcoin Strategy</span>
+        <h3>MAHQuant Advanced DCA</h3>
+        <p>An intelligent trading system based on 12 years of historical Bitcoin data. Provides daily buy and sell signals for executing the DCA strategy. Enables systematic Bitcoin accumulation through staggered buying and selling.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag">Custom Development</span>
+        <h3>Indicator & Expert Advisor</h3>
+        <p>Development of custom indicators and expert advisors for MetaTrader 5 and TradingView platforms. Enables automated and semi-automated trading, along with signal generation using various techniques.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag">AI Assistant</span>
+        <h3>Artisa AI</h3>
+        <p>A Telegram-based intelligent assistant designed for educational preparation. Supports personalized study planning, progress tracking, and automated content delivery. Built for structured learning paths with database-driven user management.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES / WHY CHOOSE -->
+<section class="features">
+  <div class="container">
+    <h2 class="section-title">Why Choose MAHQuant?</h2>
+    <p class="section-sub">We combine over a decade of market experience with disciplined engineering.</p>
+    <div class="feature-list">
+      <div class="feature">
+        <div class="feature-icon">✓</div>
+        <div>
+          <h4>Tested in Live Markets</h4>
+          <p>Every indicator and strategy is validated against real historical data.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">⚙</div>
+        <div>
+          <h4>Professional-Grade Tools</h4>
+          <p>Built for MT5 and TradingView with clean, reliable execution.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">◉</div>
+        <div>
+          <h4>Transparent Performance</h4>
+          <p>No hidden signals, no exaggerated claims.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">↻</div>
+        <div>
+          <h4>Continuous Updates</h4>
+          <p>Free updates and dedicated support for all products.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="container">
+    <h2 class="section-title">Latest Trading Guides</h2>
+    <p class="section-sub">Learn the strategies behind our tools with in-depth, practical guides.</p>
+    <div class="blog-grid">
+      <div class="blog-card">
+        <div class="blog-meta">📅 April 22, 2026 · ⏱ 25 min read</div>
+        <h3>How to Master Position Management in MT5</h3>
+        <p>A practical guide to controlling risk across multiple positions on multiple symbols simultaneously. Learn about Global Stop Loss, Total Risk Limit, Daily Loss Limit.</p>
+        <a href="#" class="read-more">Read Full Article →</a>
+      </div>
+      <div class="blog-card">
+        <div class="blog-meta">📅 May 29, 2026 · ⏱ 20 min read</div>
+        <h3>Complete Guide to Portfolio Risk Management</h3>
+        <p>Control your entire capital at a glance. Learn about Global Stop Loss, Total Risk Limit, Daily Loss Limit, and managing multiple positions simultaneously.</p>
+        <a href="#" class="read-more">Read Full Article →</a>
+      </div>
+      <div class="blog-card">
+        <div class="blog-meta">📅 May 29, 2026 · ⏱ 18 min read</div>
+        <h3>Ultimate Guide to Trailing Stop</h3>
+        <p>Lock in profits without manual intervention. Learn different types of trailing stops, how to set them up in MetaTrader 5, and automated exit management.</p>
+        <a href="#" class="read-more">Read Full Article →</a>
+      </div>
+      <div class="blog-card">
+        <div class="blog-meta">📅 June 10, 2026 · ⏱ 15 min read</div>
+        <h3>Advanced DCA Trading Strategy</h3>
+        <p>Smart Bitcoin accumulation in 4-year cycles. Learn about daily BUY/SELL/IDLE signals, daily budgeting, and global stop-loss for long-term investing.</p>
+        <a href="#" class="read-more">Read Full Article →</a>
+      </div>
+      <div class="blog-card">
+        <div class="blog-meta">📅 July 26, 2026 · ⏱ 15 min read</div>
+        <h3>What Is Renko and How to Extract Valid Signals</h3>
+        <p>Complete guide to Renko concepts, valid shadow detection, and using the Renko Shadow Master Pro indicator.</p>
+        <a href="#" class="read-more">Read Full Article →</a>
+      </div>
+      <div class="blog-card">
+        <div class="blog-meta">📅 July 26, 2026 · ⏱ 16 min read</div>
+        <h3>Smart Money Concepts (SMC)</h3>
+        <p>Master Smart Money Concepts with multi-timeframe analysis. Learn to identify Supply/Demand zones, Break of Structure (BOS), and institutional trading levels.</p>
+        <a href="#" class="read-more">Read Full Article →</a>
+      </div>
+      <div class="blog-card">
+        <div class="blog-meta">📅 July 26, 2026 · ⏱ 12 min read</div>
+        <h3>ORB Strategy — Opening Range Breakout</h3>
+        <p>Master the Opening Range Breakout strategy. Learn how to identify the opening range, use the High-Low Fractal Signal indicator, and capture breakouts.</p>
+        <a href="#" class="read-more">Read Full Article →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <h2 class="section-title">Contact MAHQuant</h2>
+    <p class="section-sub">We value professional inquiries, partnership opportunities, and user feedback.</p>
+    <div class="contact-info">
+      <div class="contact-item">
+        <strong>📧 Email</strong>
+        mahquant.trading@gmail.com
+      </div>
+      <div class="contact-item">
+        <strong>⏱ Response Time</strong>
+        Within 48 business hours
+      </div>
+      <div class="contact-item">
+        <strong>🌐 Website</strong>
+        www.mahquant.com
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p>MAHQuant Innovation Hub — Professional Infrastructure for Systematic Trading.</p>
+    <p style="margin-top:8px;">© 2026 MAHQuant Trading System. <a href="https://www.mahquant.com">www.mahquant.com</a></p>
+  </div>
+</footer>
+
+<script>
+  // ❄️ Snow Effect — works perfectly on dark background
+  (function(){
+    const box = document.getElementById('snow');
+    const count = 45;
+    const chars = ['❄','❅','❆','•'];
+    for(let i=0;i<count;i++){
+      const f = document.createElement('div');
+      f.className = 'flake';
+      f.textContent = chars[Math.floor(Math.random()*chars.length)];
+      f.style.left = Math.random()*100 + 'vw';
+      f.style.animationDuration = (Math.random()*6+5) + 's';
+      f.style.animationDelay = (Math.random()*8) + 's';
+      f.style.opacity = Math.random()*0.6 + 0.3;
+      f.style.fontSize = (Math.random()*12+8) + 'px';
+      box.appendChild(f);
+    }
+  })();
+</script>
+
+</body>
+</html>
