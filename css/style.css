@@ -190,3 +190,23 @@ footer .foot-links { margin-top:10px; display:flex; justify-content:center; gap:
   .contact-info { gap:26px; }
   .modal { padding:26px; }
 }
+/* ---------- 16. LOGO ---------- */
+.logo-link { display:flex; align-items:center; gap:10px; }
+.logo-img { width:40px; height:40px; object-fit:contain; }
+.logo-text { font-size:21px; font-weight:800; color:var(--gold); letter-spacing:1px; }
+.footer-logo { width:48px; height:48px; object-fit:contain; margin-bottom:12px; }
+
+/* ---------- 17. SOCIAL ICONS ---------- */
+.social-row { display:flex; justify-content:center; gap:18px; margin-top:28px; flex-wrap:wrap; }
+.footer-social { margin-top:20px; }
+.social-icon {
+  color:var(--muted); transition:color .25s, transform .25s;
+  display:inline-flex; align-items:center; justify-content:center;
+}
+.social-icon:hover { color:var(--gold); transform:translateY(-3px); }
+.social-icon svg { width:24px; height:24px; }
+
+/* ---------- 18. NAV FIX (keep LTR always) ---------- */
+nav { direction:ltr !important; }
+nav .nav-inner { direction:ltr; }
+nav .nav-links { direction:ltr; }
