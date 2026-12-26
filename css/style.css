@@ -210,3 +210,25 @@ footer .foot-links { margin-top:10px; display:flex; justify-content:center; gap:
 nav { direction:ltr !important; }
 nav .nav-inner { direction:ltr; }
 nav .nav-links { direction:ltr; }
+/* ---------- 19. FORCE ENGLISH FONT IN NAV ---------- */
+nav, nav .logo-text, nav .nav-links a, nav .tbtn {
+  font-family: 'Inter', sans-serif !important;
+  direction: ltr !important;
+  unicode-bidi: embed;
+}
+nav .logo-text {
+  font-size: 21px !important;
+  font-weight: 800 !important;
+  letter-spacing: 1px !important;
+}
+nav .logo-img {
+  width: 40px !important;
+  height: 40px !important;
+}
+nav .nav-links a {
+  font-size: 14px !important;
+}
+nav .tbtn {
+  font-size: 13px !important;
+  min-width: 44px;
+}
