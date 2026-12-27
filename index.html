@@ -3,138 +3,583 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MAHQuant Trading System</title>
+<title>MAHQuant — Where Trading Meets Intelligence</title>
 <link rel="icon" type="image/png" href="images/Favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=5">
+<style>
+:root{--bg:#0a0e1a;--bg2:#0d1220;--card:#131826;--border:#1e2538;--text:#e6e8f0;--muted:#a0aabf;--gold:#d4af37;--gold-soft:rgba(212,175,55,.14);--snow:#fff;--snow-glow:rgba(255,255,255,.55)}
+body.light{--bg:#f7f8fb;--bg2:#eef1f6;--card:#fff;--border:#dde3ec;--text:#1a2035;--muted:#5a6478;--gold:#a8860b;--gold-soft:rgba(168,134,11,.10);--snow:#8fb3e8;--snow-glow:rgba(90,130,200,.35)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;transition:background .35s,color .35s;overflow-x:hidden}
+body[dir="rtl"]{font-family:'Vazirmatn','Inter',sans-serif}
+a{color:inherit;text-decoration:none}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+#snow{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;opacity:1;transition:opacity 1.2s}
+#snow.paused{opacity:0}
+#snow.paused .flake{animation-play-state:paused}
+.flake{position:absolute;top:-24px;color:var(--snow);text-shadow:0 0 6px var(--snow-glow);animation:fall linear infinite;will-change:transform}
+@keyframes fall{0%{transform:translateY(-24px) translateX(0) rotate(0);opacity:1}100%{transform:translateY(110vh) translateX(34px) rotate(360deg);opacity:.25}}
+
+nav{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);direction:ltr!important}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:15px 0;gap:16px}
+.logo-link{display:flex;align-items:center;gap:10px}
+.logo-img{width:52px;height:52px;object-fit:contain}
+.logo-text{font-size:21px;font-weight:800;color:var(--gold);letter-spacing:1px;display:inline-block;animation:logoPulse 3.5s ease-in-out infinite}
+@keyframes logoPulse{0%,100%{color:var(--gold);text-shadow:0 0 8px rgba(212,175,55,.4)}50%{color:#ffe066;text-shadow:0 0 12px rgba(255,224,102,.8),0 0 24px rgba(212,175,55,.6),0 0 36px rgba(212,175,55,.3)}}
+.nav-links{display:flex;gap:30px;align-items:center;direction:ltr}
+.nav-links a{font-size:14px;font-weight:500;color:var(--muted);transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.tools{display:flex;gap:8px}
+.tbtn{background:var(--card);border:1px solid var(--border);color:var(--gold);padding:7px 15px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:700;font-family:inherit;transition:all .2s}
+.tbtn:hover{border-color:var(--gold);background:var(--gold-soft)}
+
+.hero{padding:120px 0 90px;text-align:center}
+.hero .sub{font-size:15px;color:var(--gold);font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
+.hero h1{font-size:56px;font-weight:800;line-height:1.12;margin-bottom:22px}
+.hero h1 .accent{background:linear-gradient(100deg,var(--gold),#f5e6a8 55%,var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:740px;margin:0 auto 42px}
+
+.btn{display:inline-block;padding:14px 34px;background:var(--gold);color:#0a0e1a;font-weight:700;border-radius:9px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px var(--gold-soft)}
+.btn-outline{background:transparent;border:2px solid var(--gold);color:var(--gold);margin-inline-start:14px}
+.btn-outline:hover{background:var(--gold-soft)}
+
+section{padding:84px 0}
+section.alt{background:var(--bg2)}
+.section-title{font-size:35px;font-weight:700;margin-bottom:14px}
+.section-sub{color:var(--muted);font-size:17px;margin-bottom:46px;max-width:760px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:24px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:30px;transition:transform .25s,border-color .25s,box-shadow .25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.card h3{font-size:19px;font-weight:700;margin-bottom:12px}
+.card p{color:var(--muted);font-size:14.5px;flex:1}
+.card-tag{align-self:flex-start;padding:4px 13px;background:var(--gold-soft);color:var(--gold);font-size:12px;font-weight:700;border-radius:20px;margin-bottom:16px}
+.card-price{margin-top:16px;font-weight:800;color:var(--gold);font-size:15px}
+.card-link{display:inline-block;margin-top:14px;color:var(--gold);font-size:14px;font-weight:700;transition:opacity .2s}
+.card-link:hover{opacity:.8}
+
+.feature-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:30px}
+.feature{display:flex;gap:16px;align-items:flex-start}
+.feature-icon{width:46px;height:46px;background:var(--gold);color:var(--bg);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0;font-weight:800}
+.feature h4{font-size:17px;font-weight:600;margin-bottom:6px}
+.feature p{color:var(--muted);font-size:14px}
+
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:22px}
+.blog-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:26px;cursor:pointer;transition:border-color .25s,transform .25s}
+.blog-card:hover{border-color:var(--gold);transform:translateY(-4px)}
+.blog-meta{font-size:13px;color:var(--muted);margin-bottom:10px}
+.blog-card h3{font-size:17px;font-weight:600;margin-bottom:10px;line-height:1.5}
+.blog-card>p{color:var(--muted);font-size:14px;margin-bottom:16px}
+.read-more{color:var(--gold);font-size:14px;font-weight:700}
+
+.modal-bg{position:fixed;inset:0;background:rgba(4,7,14,.78);backdrop-filter:blur(4px);display:none;z-index:10000;align-items:flex-start;justify-content:center;padding:48px 16px;overflow:auto}
+.modal-bg.open{display:flex}
+.modal{background:var(--bg);border:1px solid var(--border);border-radius:16px;max-width:840px;width:100%;padding:42px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.modal-close{position:absolute;top:16px;inset-inline-end:16px;background:var(--card);border:1px solid var(--border);color:var(--text);width:38px;height:38px;border-radius:9px;cursor:pointer;font-size:16px;transition:border-color .2s}
+.modal-close:hover{border-color:var(--gold);color:var(--gold)}
+.modal h2{font-size:26px;margin-bottom:12px;color:var(--gold);line-height:1.4}
+.modal .blog-meta{margin-bottom:26px}
+.modal-body{color:var(--text);font-size:16px}
+.modal-body p{margin-bottom:16px}
+.modal-body strong{color:var(--gold)}
+
+.contact-info{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;margin-top:34px}
+.contact-item{font-size:16px;color:var(--text)}
+.contact-item strong{display:block;color:var(--gold);margin-bottom:8px;font-size:15px}
+.contact-item a{color:var(--gold)}
+
+.social-row{display:flex;justify-content:center;gap:18px;margin-top:28px;flex-wrap:wrap}
+.social-icon{color:var(--muted);transition:color .25s,transform .25s;display:inline-flex;align-items:center;justify-content:center}
+.social-icon:hover{color:var(--gold);transform:translateY(-3px)}
+.social-icon svg{width:24px;height:24px}
+
+footer{padding:42px 0;border-top:1px solid var(--border);text-align:center;color:var(--muted);font-size:14px}
+footer a{color:var(--gold)}
+.footer-logo{width:48px;height:48px;object-fit:contain;margin-bottom:12px}
+.foot-links{margin-top:10px;display:flex;justify-content:center;gap:24px;flex-wrap:wrap}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+@media(max-width:820px){
+.hero{padding:80px 0 60px}
+.hero h1{font-size:34px}
+.hero p.lead{font-size:16px}
+.nav-links{display:none}
+.section-title{font-size:26px}
+section{padding:60px 0}
+.contact-info{gap:26px}
+.modal{padding:26px}
+}
+</style>
 </head>
 <body>
 
 <div id="snow"></div>
 
-<nav dir="ltr">
-  <div class="container nav-inner">
-    <a href="#home" class="logo-link">
-      <img src="images/logo.png" alt="MAHQuant" class="logo-img">
-      <span class="logo-text logo-shine">MAHQuant</span>
-    </a>
-    <div class="nav-links">
-      <a href="#home" data-i18n="nav_home"></a>
-      <a href="#products" data-i18n="nav_products"></a>
-      <a href="#paid" data-i18n="nav_paid"></a>
-      <a href="#blog" data-i18n="nav_guides"></a>
-      <a href="#contact" data-i18n="nav_contact"></a>
-      <a href="purchase.html" data-i18n="nav_purchase"></a>
-    </div>
-    <div class="tools">
-      <button class="tbtn" id="langBtn">EN</button>
-      <button class="tbtn" id="themeBtn">☀</button>
-    </div>
-  </div>
+<nav>
+<div class="container nav-inner">
+<a href="#home" class="logo-link">
+<img src="images/logo.png" alt="MAHQuant" class="logo-img">
+<span class="logo-text">MAHQuant</span>
+</a>
+<div class="nav-links">
+<a href="#home" data-i18n="nav_home"></a>
+<a href="#products" data-i18n="nav_products"></a>
+<a href="#paid" data-i18n="nav_paid"></a>
+<a href="#blog" data-i18n="nav_guides"></a>
+<a href="#contact" data-i18n="nav_contact"></a>
+<a href="purchase.html" data-i18n="nav_purchase"></a>
+</div>
+<div class="tools">
+<button class="tbtn" id="langBtn">EN</button>
+<button class="tbtn" id="themeBtn">☀</button>
+</div>
+</div>
 </nav>
 
 <section class="hero" id="home">
-  <div class="container">
-    <div class="sub reveal" data-i18n="hero_sub"></div>
-    <h1 class="reveal">
-      <span data-i18n="hero_t1"></span>
-      <span class="accent" data-i18n="hero_t2"></span>
-      <span data-i18n="hero_t3"></span>
-    </h1>
-    <p class="lead reveal" data-i18n="hero_p"></p>
-    <div class="reveal">
-      <a href="#products" class="btn" data-i18n="hero_btn1"></a>
-      <a href="purchase.html" class="btn btn-outline" data-i18n="hero_btn2"></a>
-    </div>
-  </div>
+<div class="container">
+<div class="sub reveal" data-i18n="hero_sub"></div>
+<h1 class="reveal"><span data-i18n="hero_t1"></span> <span class="accent" data-i18n="hero_t2"></span> <span data-i18n="hero_t3"></span></h1>
+<p class="lead reveal" data-i18n="hero_p"></p>
+<div class="reveal">
+<a href="#products" class="btn" data-i18n="hero_btn1"></a>
+<a href="purchase.html" class="btn btn-outline" data-i18n="hero_btn2"></a>
+</div>
+</div>
 </section>
 
 <section class="alt">
-  <div class="container">
-    <h2 class="section-title reveal" data-i18n="vision_title"></h2>
-    <p class="section-sub reveal" style="margin-bottom:18px" data-i18n="vision_p1"></p>
-    <p class="section-sub reveal" style="margin-bottom:0" data-i18n="vision_p2"></p>
-  </div>
+<div class="container">
+<h2 class="section-title reveal" data-i18n="vision_title"></h2>
+<p class="section-sub reveal" style="margin-bottom:18px" data-i18n="vision_p1"></p>
+<p class="section-sub reveal" style="margin-bottom:0" data-i18n="vision_p2"></p>
+</div>
 </section>
 
 <section id="products">
-  <div class="container">
-    <h2 class="section-title" data-i18n="prod_title"></h2>
-    <p class="section-sub" data-i18n="prod_sub"></p>
-    <div class="grid" id="freeGrid"></div>
-  </div>
+<div class="container">
+<h2 class="section-title" data-i18n="prod_title"></h2>
+<p class="section-sub" data-i18n="prod_sub"></p>
+<div class="grid" id="freeGrid"></div>
+</div>
 </section>
 
 <section class="alt" id="paid">
-  <div class="container">
-    <h2 class="section-title" data-i18n="paid_title"></h2>
-    <p class="section-sub" data-i18n="paid_sub"></p>
-    <div class="grid" id="paidGrid"></div>
-  </div>
+<div class="container">
+<h2 class="section-title" data-i18n="paid_title"></h2>
+<p class="section-sub" data-i18n="paid_sub"></p>
+<div class="grid" id="paidGrid"></div>
+</div>
 </section>
 
 <section class="features">
-  <div class="container">
-    <h2 class="section-title" data-i18n="feat_title"></h2>
-    <p class="section-sub" data-i18n="feat_sub"></p>
-    <div class="feature-list" id="whyList"></div>
-  </div>
+<div class="container">
+<h2 class="section-title" data-i18n="feat_title"></h2>
+<p class="section-sub" data-i18n="feat_sub"></p>
+<div class="feature-list" id="whyList"></div>
+</div>
 </section>
 
 <section class="alt">
-  <div class="container">
-    <h2 class="section-title reveal" data-i18n="phil_title"></h2>
-    <p class="section-sub reveal" style="margin-bottom:18px" data-i18n="phil_p1"></p>
-    <p class="section-sub reveal" style="margin-bottom:40px" data-i18n="phil_p2"></p>
-    <div style="text-align:center;padding-top:24px;border-top:1px solid var(--border)">
-      <h3 class="reveal" style="font-size:22px;font-weight:700;margin-bottom:10px" data-i18n="commit_title"></h3>
-      <p class="reveal" style="font-size:26px;font-weight:800;color:var(--gold);margin-bottom:12px" data-i18n="commit_line"></p>
-      <p class="reveal" style="color:var(--muted);margin:0" data-i18n="commit_note"></p>
-    </div>
-  </div>
+<div class="container">
+<h2 class="section-title reveal" data-i18n="phil_title"></h2>
+<p class="section-sub reveal" style="margin-bottom:18px" data-i18n="phil_p1"></p>
+<p class="section-sub reveal" style="margin-bottom:40px" data-i18n="phil_p2"></p>
+<div style="text-align:center;padding-top:24px;border-top:1px solid var(--border)">
+<h3 class="reveal" style="font-size:22px;font-weight:700;margin-bottom:10px" data-i18n="commit_title"></h3>
+<p class="reveal" style="font-size:26px;font-weight:800;color:var(--gold);margin-bottom:12px" data-i18n="commit_line"></p>
+<p class="reveal" style="color:var(--muted);margin:0" data-i18n="commit_note"></p>
+</div>
+</div>
 </section>
 
 <section id="blog">
-  <div class="container">
-    <h2 class="section-title" data-i18n="blog_title"></h2>
-    <p class="section-sub" data-i18n="blog_sub"></p>
-    <div class="blog-grid" id="blogGrid"></div>
-  </div>
+<div class="container">
+<h2 class="section-title" data-i18n="blog_title"></h2>
+<p class="section-sub" data-i18n="blog_sub"></p>
+<div class="blog-grid" id="blogGrid"></div>
+</div>
 </section>
 
 <section class="contact alt" id="contact">
-  <div class="container">
-    <h2 class="section-title" data-i18n="contact_title"></h2>
-    <p class="section-sub" style="margin:0 auto 10px" data-i18n="contact_sub"></p>
-    <div class="contact-info" id="contactBox"></div>
-  </div>
+<div class="container">
+<h2 class="section-title" data-i18n="contact_title"></h2>
+<p class="section-sub" style="margin:0 auto 10px" data-i18n="contact_sub"></p>
+<div class="contact-info" id="contactBox"></div>
+<div class="social-row" id="socialBox"></div>
+</div>
 </section>
 
 <footer>
-  <div class="container">
-    <img src="images/logo.png" alt="MAHQuant" class="footer-logo">
-    <p data-i18n="foot1"></p>
-    <p style="margin-top:8px" data-i18n="foot2"></p>
-    <div class="foot-links">
-      <a href="purchase.html" data-i18n="nav_purchase"></a>
-      <a href="https://www.mahquant.com/purchase/terms-of-service" data-i18n="foot_tos"></a>
-      <a href="https://www.mahquant.com/purchase/terms-of-service" data-i18n="foot_risk"></a>
-    </div>
-  </div>
+<div class="container">
+<img src="images/logo.png" alt="MAHQuant" class="footer-logo">
+<p data-i18n="foot1"></p>
+<p style="margin-top:8px" data-i18n="foot2"></p>
+<div class="foot-links">
+<a href="purchase.html" data-i18n="nav_purchase"></a>
+<a href="https://www.mahquant.com/purchase/terms-of-service" data-i18n="foot_tos"></a>
+<a href="https://www.mahquant.com/purchase/terms-of-service" data-i18n="foot_risk"></a>
+</div>
+<div class="social-row" id="footerSocial"></div>
+</div>
 </footer>
 
 <div class="modal-bg" id="modalBg">
-  <div class="modal">
-    <button class="modal-close" id="modalClose">✕</button>
-    <h2 id="mTitle"></h2>
-    <div class="blog-meta" id="mMeta"></div>
-    <div class="modal-body" id="mBody"></div>
-  </div>
+<div class="modal">
+<button class="modal-close" id="modalClose">✕</button>
+<h2 id="mTitle"></h2>
+<div class="blog-meta" id="mMeta"></div>
+<div class="modal-body" id="mBody"></div>
+</div>
 </div>
 
-<script src="js/data.js?v=5"></script>
-<script src="js/app.js?v=5"></script>
+<script>
+/* ============================================================
+   MAHQuant — ALL-IN-ONE (no external files needed)
+   ============================================================ */
+(function(){
+  'use strict';
+
+  /* ---------- DATA ---------- */
+  var D = {
+    en: {
+      nav_home:"Home", nav_products:"Products", nav_paid:"Paid",
+      nav_guides:"Guides", nav_contact:"Contact", nav_purchase:"Purchase",
+      hero_sub:"Where Strategy Meets Execution",
+      hero_t1:"Where Trading Meets", hero_t2:"Intelligence", hero_t3:"",
+      hero_p:"We are a specialized research and development studio dedicated to building professional-grade tools for traders, quantitative analysts, and systematic investors.",
+      hero_btn1:"Explore Products", hero_btn2:"Purchase",
+      vision_title:"Our Vision",
+      vision_p1:"In the complex, volatile landscape of global financial markets, success or failure is rarely luck. It is the product of disciplined risk management, precise execution, and intelligent automation.",
+      vision_p2:"We are a specialized research and development studio dedicated to building professional-grade tools for traders, quantitative analysts, and systematic investors.",
+      prod_title:"MAHQuant Product Suite",
+      prod_sub:"Precision Engineering for Systematic Trading",
+      paid_title:"Paid Products",
+      paid_sub:"Advanced systems with lifetime licenses and dedicated support",
+      feat_title:"Why Choose MAHQuant?",
+      feat_sub:"We combine over a decade of market experience with disciplined engineering.",
+      phil_title:"Our Philosophy",
+      phil_p1:"We do not believe in shortcuts. We believe in measurable outcomes, verifiable performance, and continuous improvement.",
+      phil_p2:"Every tool we develop is tested against real market conditions.",
+      commit_title:"Our Commitment",
+      commit_line:"Reliability. Clarity. Precision.",
+      commit_note:"These are not marketing terms. These are engineering requirements.",
+      blog_title:"Latest Trading Guides",
+      blog_sub:"Learn the strategies behind our tools with in-depth, practical guides.",
+      contact_title:"Contact MAHQuant",
+      contact_sub:"We value professional inquiries, partnership opportunities, and user feedback.",
+      foot1:"MAHQuant Innovation Hub — Professional Infrastructure for Systematic Trading.",
+      foot2:"© 2026 MAHQuant Trading System. All rights reserved.",
+      foot_tos:"Terms of Service", foot_risk:"Risk Disclosure",
+      btn_tv:"View on TradingView →", btn_buy:"Get License →"
+    },
+    fa: {
+      nav_home:"خانه", nav_products:"محصولات", nav_paid:"پولی",
+      nav_guides:"راهنماها", nav_contact:"تماس", nav_purchase:"خرید",
+      hero_sub:"جایی که استراتژی با اجرا روبرو می‌شود",
+      hero_t1:"جایی که معامله با", hero_t2:"هوشمندی", hero_t3:"روبرو می‌شود",
+      hero_p:"ما یک استودیوی تخصصی تحقیق و توسعه هستیم که به ساخت ابزارهای حرفه‌ای برای معامله‌گران، تحلیل‌گران کمی و سرمایه‌گذاران سیستماتیک اختصاص داریم.",
+      hero_btn1:"مشاهده محصولات", hero_btn2:"خرید",
+      vision_title:"چشم‌انداز ما",
+      vision_p1:"در فضای پیچیده و پرنوسان بازارهای مالی جهانی، تفاوت بین موفقیت و شکست به ندرت تصادفی است. این تفاوت، حاصل مدیریت ریسک منضبط، اجرای دقیق و اتوماسیون هوشمند است.",
+      vision_p2:"ما یک استودیوی تخصصی در حوزه تحقیق و توسعه هستیم که به ساخت ابزارهای حرفه‌ای برای معامله‌گران، تحلیل‌گران کمی و سرمایه‌گذاران سیستماتیک اختصاص داریم.",
+      prod_title:"مجموعه محصولات MAHQuant",
+      prod_sub:"مهندسی دقیق برای معاملات سیستماتیک",
+      paid_title:"محصولات پولی",
+      paid_sub:"سیستم‌های پیشرفته با لایسنس مادام‌العمر و پشتیبانی اختصاصی",
+      feat_title:"چرا MAHQuant؟",
+      feat_sub:"ما بیش از یک دهه تجربه بازار را با مهندسی منظم ترکیب می‌کنیم.",
+      phil_title:"فلسفه ما",
+      phil_p1:"ما به راه‌های میانبر اعتقاد نداریم. ما به نتایج قابل اندازه‌گیری، عملکرد قابل تأیید و بهبود مستمر باور داریم.",
+      phil_p2:"هر ابزاری که توسعه می‌دهیم در برابر شرایط واقعی بازار آزمایش می‌شود.",
+      commit_title:"تعهد ما",
+      commit_line:"قابلیت اطمینان. وضوح. دقت.",
+      commit_note:"اینها اصطلاحات بازاریابی نیستند. اینها الزامات مهندسی هستند.",
+      blog_title:"آخرین راهنماهای معاملاتی",
+      blog_sub:"استراتژی‌های پشت ابزارهای ما را با راهنماهای عمیق و کاربردی بیاموزید.",
+      contact_title:"تماس با MAHQuant",
+      contact_sub:"ما برای پرسش‌های حرفه‌ای، فرصت‌های همکاری و بازخورد کاربران ارزش قائل هستیم.",
+      foot1:"مرکز نوآوری MAHQuant — زیرساخت حرفه‌ای برای معاملات سیستماتیک.",
+      foot2:"© ۲۰۲۶ سیستم معاملاتی MAHQuant. تمامی حقوق محفوظ است.",
+      foot_tos:"شرایط استفاده", foot_risk:"هشدار ریسک",
+      btn_tv:"مشاهده در تریدینگ‌ویو ←", btn_buy:"دریافت لایسنس ←"
+    }
+  };
+
+  var PRODUCTS = [
+    {id:"position-manager",type:"buy",en:{name:"MAHQuant Position Manager",tag:"MT5 Panel",d:"A professional trade management panel for MetaTrader 5. Features vertical and horizontal interfaces with four scalable display modes. Includes 5 main control buttons (HIDE/SHOW, BE, GS, TR, DL) and intelligent risk management (Global SL, Total Risk Limit, Daily Loss Limit) with real-time P&L tracking."},fa:{name:"مدیر پوزیشن MAHQuant",tag:"پنل MT5",d:"سیستم پنل حرفه‌ای مدیریت پوزیشن برای متاتریدر ۵، همراه با رابط‌های عمودی و افقی، چهار حالت نمایش مقیاس‌پذیر، پنج دکمه کنترلی اصلی و مدیریت ریسک هوشمند شامل حد ضرر سراسری، سقف ریسک کل و سقف ضرر روزانه با ردیابی لحظه‌ای سود و زیان."}},
+    {id:"atr-scalp",type:"buy",en:{name:"MAHQuant ATR Scalp",tag:"MT5 Signal",d:"Real-time scalp signal system with an ATR volatility filter and candle pattern detection."},fa:{name:"اسکلپ ATR ماه‌کوانت",tag:"سیگنال MT5",d:"سیستم سیگنال‌دهی لحظه‌ای اسکلپ با فیلتر نوسان ATR و تشخیص الگوی کندل."}},
+    {id:"renko-shadow",type:"tv",link:"https://www.tradingview.com/script/TH5tHnT3-MAHQuant-IND-RenkoShadow-v1-0/",en:{name:"MAHQuant Renko Shadow Master Pro",tag:"TradingView",d:"Professional shadow-based signal indicator. Detects valid candlestick shadows and generates precise BUY/SELL signals with automatic Entry, SL, and multiple TP levels."},fa:{name:"رنکو شیدو مستر پرو",tag:"TradingView",d:"اندیکاتور حرفه‌ای سیگنال‌دهی مبتنی بر سایه. تشخیص سایه‌های معتبر کندل و تولید سیگنال‌های دقیق BUY/SELL با حد ورود، حد ضرر و چند حد سود خودکار."}},
+    {id:"fractal-signal",type:"tv",link:"https://www.tradingview.com/script/sxvII3Pt-MAHQuant-IND-HLFractal-v1-0/",en:{name:"MAHQuant High-Low Fractal Signal",tag:"TradingView",d:"Professional Opening Range Breakout (ORB) indicator. Identifies the highest high and lowest low within a time window and generates BUY/SELL signals on a breakout."},fa:{name:"سیگنال فراکتال High-Low",tag:"TradingView",d:"اندیکاتور حرفه‌ای شکست رنج افتتاحیه (ORB). شناسایی بالاترین سقف و پایین‌ترین کف در یک بازه زمانی و تولید سیگنال BUY/SELL هنگام شکست."}},
+    {id:"supply-demand",type:"tv",link:"https://www.tradingview.com/script/CCYiST4b-MAHQuant-Multi-Timeframe-Supply-Demand/",en:{name:"MAHQuant Multi-Timeframe Supply & Demand",tag:"TradingView",d:"Professional SMC indicator. Identifies Higher Highs, Lower Highs, Higher Lows, and Lower Lows. Draws dynamic Supply and Demand zones with automatic BOS detection across 4 timeframes."},fa:{name:"عرضه و تقاضای چندتایم‌فریمی",tag:"TradingView",d:"اندیکاتور حرفه‌ای SMC. شناسایی سقف‌ها و کف‌های بالاتر و پایین‌تر. رسم نواحی پویای عرضه و تقاضا با تشخیص خودکار BOS در ۴ تایم‌فریم."}},
+    {id:"sessions",type:"tv",link:"https://www.tradingview.com/script/sI7cEubx-MAHQuant-IND-Sessions-v1-0/",en:{name:"MAHQuant Sessions Indicator",tag:"TradingView",d:"Professional session tracking tool with a global market clock and London/NY Kill Zone vertical lines. Visualizes session starts/ends and high-probability trading windows."},fa:{name:"اندیکاتور سشن‌ها",tag:"TradingView",d:"ابزار حرفه‌ای ردیابی سشن‌ها با ساعت جهانی بازار و خطوط عمودی Kill Zone لندن و نیویورک. نمایش شروع/پایان سشن‌ها و پنجره‌های معاملاتی با احتمال بالا."}},
+    {id:"weekly-daily-hl",type:"tv",link:"https://www.tradingview.com/script/zlNR2uuR-MAHQuant-IND-WeeklyDailyHL-v1-0/",en:{name:"MAHQuant Weekly & Daily High-Low Levels",tag:"TradingView",d:"Professional price action indicator that draws the previous week's and day's High/Low levels, the current week's range, and detects potential reversal signals with candle comparison."},fa:{name:"سطوح هفتگی و روزانه High-Low",tag:"TradingView",d:"اندیکاتور حرفه‌ای پرایس اکشن که سطوح سقف و کف هفته و روز قبل، محدوده هفته جاری را رسم می‌کند و سیگنال‌های بازگشت احتمالی را با مقایسه کندل‌ها تشخیص می‌دهد."}},
+    {id:"divergence",type:"tv",link:"https://www.tradingview.com/script/U9OQUFv6-MAHQuant-IND-Divergence-v1-0/",en:{name:"MAHQuant Divergence for Many Indicators",tag:"TradingView",d:"Professional multi-indicator divergence detection system. Scans 10+ indicators for Regular & Hidden divergences with automatic SL/TP calculation, confluence filtering, and advanced risk management."},fa:{name:"واگرایی برای چند اندیکاتور",tag:"TradingView",d:"سیستم حرفه‌ای تشخیص واگرایی چنداندیکاتوری. اسکن بیش از ۱۰ اندیکاتور برای واگرایی‌های معمولی و مخفی با محاسبه خودکار حد ضرر/سود، فیلتر هم‌پوشانی و مدیریت ریسک پیشرفته."}},
+    {id:"sp2l",type:"tv",link:"https://www.tradingview.com/script/nhyHHJmD-MAHQuant-IND-SP2L-Ultimate-v1-0/",en:{name:"MAHQuant SP2L Ultimate Strategy",tag:"TradingView",d:"Professional Fair Value Gap (FVG) trading system with second-entry positioning, ATR-based strength filtering, and advanced risk management. Includes 3 TP levels and visual risk/reward boxes."},fa:{name:"استراتژی نهایی SP2L",tag:"TradingView",d:"سیستم معاملاتی حرفه‌ای مبتنی بر شکاف ارزش منصفانه (FVG) با ورود دوم، فیلتر قدرت مبتنی بر ATR و مدیریت ریسک پیشرفته. شامل ۳ حد سود و جعبه‌های بصری ریسک به ریوارد."}},
+    {id:"smart-timing",type:"buy",en:{name:"MAHQuant Smart Timing Assistant",tag:"MT5 Panel",d:"Professional multi-timeframe decision panel with live alignment analysis and candle countdowns to optimize your trade entries."},fa:{name:"دستیار زمان‌بندی هوشمند",tag:"پنل MT5",d:"پنل حرفه‌ای تصمیم‌گیری چندتایم‌فریمی با تحلیل هم‌راستایی بازار و شمارش معکوس زنده برای بهینه‌سازی ورود به معاملات."}}
+  ];
+
+  var PAID = [
+    {id:"rainbow",type:"buy",price:"$79",priceFa:"۷۹ دلار",en:{name:"MAHQuant Rainbow",tag:"Lifetime License",d:"Automated multi-timeframe EMA trend system with advanced risk management and account-based licensing."},fa:{name:"رینبو MAHQuant",tag:"لایسنس مادام‌العمر",d:"سیستم خودکار روند مبتنی بر EMA چندتایم‌فریمی با مدیریت ریسک پیشرفته و لایسنس مبتنی بر حساب."}},
+    {id:"trailedge",type:"buy",price:"$59",priceFa:"۵۹ دلار",en:{name:"MAHQuant TrailEdge Signals",tag:"Lifetime License",d:"Real-time trend-following signal system with ATR-based sensitivity and account-based licensing."},fa:{name:"سیگنال‌های TrailEdge",tag:"لایسنس مادام‌العمر",d:"سیستم سیگنال‌دهی لحظه‌ای دنبال‌کننده روند با حساسیت مبتنی بر ATR و لایسنس مبتنی بر حساب."}},
+    {id:"whale-sonar",type:"buy",demo:"https://sonar.mahquant.com",price:"See plans",priceFa:"مشاهده پلن‌ها",en:{name:"MAHQuant Whale Sonar",tag:"Institutional Order Flow",d:"Track institutional order flow and detect smart money activity in real time. Whale Sonar is MAHQuant's proprietary engine designed to uncover hidden liquidity and market manipulation."},fa:{name:"وِیل سونار MAHQuant",tag:"جریان سفارش نهادی",d:"ردیابی جریان سفارش نهادی و شناسایی فعالیت پول هوشمند به‌صورت لحظه‌ای. وِیل سونار موتور اختصاصی MAHQuant برای کشف نقدینگی پنهان و دستکاری بازار است."}},
+    {id:"btc-system",type:"buy",price:"See plans",priceFa:"مشاهده پلن‌ها",en:{name:"MAHQuant BTC Trading System",tag:"DCA Engine",d:"Daily BUY/SELL/IDLE signals and dollar-sized suggestions for Bitcoin, calculated for your own daily budget. Runs entirely inside Google Sheets."},fa:{name:"سیستم معاملاتی بیت‌کوین",tag:"موتور DCA",d:"سیگنال‌های روزانه BUY/SELL/IDLE و پیشنهاد مبلغ دلاری برای بیت‌کوین، محاسبه‌شده بر اساس بودجه روزانه شما. کاملاً درون گوگل شیت اجرا می‌شود."}}
+  ];
+
+  var WHY = {
+    en:[{icon:"✓",t:"Tested in Live Markets",d:"Every indicator and strategy is validated against real historical data."},{icon:"⚙",t:"Professional-Grade Tools",d:"Built for MT5 and TradingView with clean, reliable execution."},{icon:"◉",t:"Transparent Performance",d:"No hidden signals, no exaggerated claims."},{icon:"↻",t:"Continuous Updates",d:"Free updates and dedicated support for all products."}],
+    fa:[{icon:"✓",t:"تست شده در بازارهای واقعی",d:"هر اندیکاتور و استراتژی با داده‌های تاریخی واقعی اعتبارسنجی می‌شود."},{icon:"⚙",t:"ابزارهای حرفه‌ای",d:"ساخته شده برای MT5 و TradingView با اجرای دقیق و مطمئن."},{icon:"◉",t:"عملکرد شفاف",d:"بدون سیگنال پنهان، بدون ادعای اغراق‌آمیز."},{icon:"↻",t:"به‌روزرسانی مداوم",d:"آپدیت رایگان و پشتیبانی اختصاصی برای همه محصولات."}]
+  };
+
+  var ARTICLES = [
+    {id:"pos-mgmt",en:{title:"How to Master Position Management in MT5",d:"2026-04-22",read:"25 min read",excerpt:"A practical guide to controlling risk across multiple positions on multiple symbols simultaneously.",body:"<p>Managing multiple positions across different symbols is one of the hardest challenges in active trading.</p><p>The MAHQuant Position Manager introduces three core controls: <strong>Global Stop Loss</strong>, <strong>Total Risk Limit</strong>, and <strong>Daily Loss Limit</strong>.</p><p>These three layers work independently and together, giving you full control over your capital at a glance.</p>"},fa:{title:"چگونه مدیریت پوزیشن را در MT5 حرفه‌ای یاد بگیریم",d:"۲۲ آوریل ۲۰۲۶",read:"۲۵ دقیقه مطالعه",excerpt:"راهنمای عملی کنترل ریسک در چند پوزیشن همزمان روی چند نماد.",body:"<p>مدیریت چند پوزیشن روی نمادهای مختلف یکی از سخت‌ترین چالش‌های معامله‌گری فعال است.</p><p>مدیر پوزیشن ماه‌کوانت سه کنترل اصلی معرفی می‌کند: <strong>حد ضرر سراسری</strong>، <strong>سقف ریسک کل</strong> و <strong>سقف ضرر روزانه</strong>.</p><p>این سه لایه مستقل و همزمان کار می‌کنند و کنترل کامل سرمایه را در یک نگاه به شما می‌دهند.</p>"}},
+    {id:"portfolio-risk",en:{title:"Complete Guide to Portfolio Risk Management",d:"2026-05-29",read:"20 min read",excerpt:"Control your entire capital at a glance.",body:"<p>Portfolio risk management is not about individual trades — it is about how all your open positions behave together as one system.</p><p>The key insight: correlation between positions matters more than the risk of each one.</p>"},fa:{title:"راهنمای کامل مدیریت ریسک پورتفوی",d:"۲۹ مه ۲۰۲۶",read:"۲۰ دقیقه مطالعه",excerpt:"کل سرمایه خود را در یک نگاه کنترل کنید.",body:"<p>مدیریت ریسک پورتفوی درباره تک‌تک معاملات نیست — بلکه درباره رفتار همه پوزیشن‌های باز شما به‌صورت یک سیستم واحد است.</p><p>نکته کلیدی: همبستگی بین پوزیشن‌ها مهم‌تر از ریسک هر یک است.</p>"}},
+    {id:"trailing-stop",en:{title:"Ultimate Guide to Trailing Stop",d:"2026-05-29",read:"18 min read",excerpt:"Lock in profits without manual intervention.",body:"<p>A trailing stop is a moving exit that follows price in your favor and never moves against you.</p><p>The main types covered: fixed-point trailing, ATR-based trailing, and step trailing.</p>"},fa:{title:"راهنمای نهایی تریلینگ استاپ",d:"۲۹ مه ۲۰۲۶",read:"۱۸ دقیقه مطالعه",excerpt:"بدون دخالت دستی سود را قفل کنید.",body:"<p>تریلینگ استاپ یک خروج متحرک است که با قیمت در جهت سود شما حرکت می‌کند و هرگز خلاف جهت شما جابه‌جا نمی‌شود.</p><p>انواع اصلی: تریلینگ نقطه‌ای ثابت، تریلینگ مبتنی بر ATR و تریلینگ پله‌ای.</p>"}},
+    {id:"dca",en:{title:"MAHQuant Advanced DCA Trading Strategy",d:"2026-06-10",read:"15 min read",excerpt:"Smart Bitcoin accumulation in 4-year cycles.",body:"<p>Dollar-Cost Averaging (DCA) is the most robust strategy for Bitcoin accumulation — but naive DCA ignores market cycles.</p><p>The MAHQuant engine analyzes 12 years of historical data and produces three daily signals: BUY, SELL, and IDLE.</p>"},fa:{title:"استراتژی پیشرفته DCA ماه‌کوانت",d:"۱۰ ژوئن ۲۰۲۶",read:"۱۵ دقیقه مطالعه",excerpt:"انباشت هوشمند بیت‌کوین در چرخه‌های ۴ ساله.",body:"<p>خرید پله‌ای (DCA) پایدارترین استراتژی انباشت بیت‌کوین است — اما DCA ساده چرخه‌های بازار را نادیده می‌گیرد.</p><p>موتور MAHQuant با تحلیل ۱۲ سال داده تاریخی، سه سیگنال روزانه تولید می‌کند: BUY، SELL و IDLE.</p>"}},
+    {id:"renko",en:{title:"What Is Renko and How to Extract Valid Signals",d:"2026-07-26",read:"15 min read",excerpt:"Complete guide to Renko concepts and valid shadow detection.",body:"<p>Renko bricks filter out time and noise, showing only real price movement.</p><p>This guide explains what a valid shadow is and how the Renko Shadow Master Pro indicator automates this detection.</p>"},fa:{title:"رنکو چیست و چگونه سیگنال معتبر استخراج کنیم",d:"۲۶ ژوئیه ۲۰۲۶",read:"۱۵ دقیقه مطالعه",excerpt:"راهنمای کامل مفاهیم رنکو و تشخیص سایه معتبر.",body:"<p>آجرهای رنکو زمان و نویز را فیلتر می‌کنند و فقط حرکت واقعی قیمت را نشان می‌دهند.</p><p>این راهنما توضیح می‌دهد سایه معتبر چیست و چگونه اندیکاتور Renko Shadow Master Pro این تشخیص را خودکار می‌کند.</p>"}},
+    {id:"smc",en:{title:"Smart Money Concepts — Professional Market Structure Analysis",d:"2026-07-26",read:"16 min read",excerpt:"Master SMC with multi-timeframe analysis.",body:"<p>Smart Money Concepts describe how institutional order flow moves markets. The three pillars: <strong>BOS</strong>, <strong>CHoCH</strong>, and <strong>Order Blocks / FVG</strong>.</p><p>Multi-timeframe alignment is what separates high-probability setups from random entries.</p>"},fa:{title:"مفاهیم پول هوشمند (SMC) — تحلیل ساختار بازار",d:"۲۶ ژوئیه ۲۰۲۶",read:"۱۶ دقیقه مطالعه",excerpt:"با تحلیل چندتایم‌فریمی SMC را بیاموزید.",body:"<p>مفاهیم پول هوشمند رفتار جریان سفارش نهادی را توصیف می‌کند. سه ستون اصلی: <strong>BOS</strong>، <strong>CHoCH</strong> و <strong>Order Block / FVG</strong>.</p><p>هم‌راستایی چندتایم‌فریمی همان چیزی است که ستاپ‌های با احتمال بالا را از ورودهای تصادفی جدا می‌کند.</p>"}},
+    {id:"orb",en:{title:"ORB Strategy — Professional Breakout Trading with Opening Range",d:"2026-07-26",read:"12 min read",excerpt:"Master the Opening Range Breakout strategy.",body:"<p>The Opening Range Breakout (ORB) strategy marks the first 10–30 minutes of a session as the 'opening range'.</p><p>The High-Low Fractal Signal indicator confirms valid breakouts and filters fakeouts.</p>"},fa:{title:"استراتژی ORB — شکست رنج افتتاحیه",d:"۲۶ ژوئیه ۲۰۲۶",read:"۱۲ دقیقه مطالعه",excerpt:"استراتژی Opening Range Breakout را حرفه‌ای بیاموزید.",body:"<p>در استراتژی ORB، ۱۰ تا ۳۰ دقیقه اول سشن به‌عنوان «رنج افتتاحیه» علامت‌گذاری می‌شود.</p><p>اندیکاتور High-Low Fractal شکست‌های معتبر را تأیید و شکست‌های جعلی را فیلتر می‌کند.</p>"}}
+  ];
+
+  var SOCIALS = [
+    {key:"youtube",label:"YouTube",url:"https://www.youtube.com/@MAHQuant2025"},
+    {key:"tradingview",label:"TradingView",url:"https://www.tradingview.com/u/MAHQuant/"},
+    {key:"telegram",label:"Telegram",url:"https://t.me/MAHQuantTradingSystem"},
+    {key:"instagram",label:"Instagram",url:"https://www.instagram.com/m.a.h.quant/"},
+    {key:"tiktok",label:"TikTok",url:"https://www.tiktok.com/@mahquant"}
+  ];
+
+  var ICONS = {
+    youtube:'<svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.5 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>',
+    tradingview:'<svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M3 3h18v18H3V3zm2 2v14h14V5H5zm2 2h2v10H7V7zm4 0h2v6H11V7zm4 0h2v4h-2V7z"/></svg>',
+    telegram:'<svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>',
+    instagram:'<svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.13 1.38C1.35 2.68.93 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.13.67.66 1.34 1.08 2.13 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.3 1.46-.72 2.13-1.38.66-.67 1.08-1.34 1.38-2.13.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91-.3-.79-.72-1.46-1.38-2.13C21.32 1.35 20.65.93 19.86.63 19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>',
+    tiktok:'<svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>'
+  };
+
+  /* ---------- STATE ---------- */
+  var lang = localStorage.getItem('MAHQ_LANG') || 'fa';
+  var theme = localStorage.getItem('MAHQ_THEME') || 'dark';
+
+  function T(k){ return D[lang][k] || ''; }
+  function el(id){ return document.getElementById(id); }
+
+  /* ---------- THEME ---------- */
+  function applyTheme(){
+    document.body.classList.toggle('light', theme === 'light');
+    var b = el('themeBtn');
+    if(b) b.textContent = (theme === 'light') ? '☾' : '☀';
+  }
+  function toggleTheme(){
+    theme = (theme === 'light') ? 'dark' : 'light';
+    localStorage.setItem('MAHQ_THEME', theme);
+    applyTheme();
+  }
+
+  /* ---------- TEXTS ---------- */
+  function applyTexts(){
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === 'fa') ? 'rtl' : 'ltr';
+    document.body.dir = (lang === 'fa') ? 'rtl' : 'ltr';
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for(var i=0;i<nodes.length;i++){
+      var key = nodes[i].getAttribute('data-i18n');
+      nodes[i].textContent = T(key);
+    }
+    var lb = el('langBtn');
+    if(lb) lb.textContent = (lang === 'fa') ? 'EN' : 'فا';
+  }
+  function toggleLang(){
+    lang = (lang === 'fa') ? 'en' : 'fa';
+    localStorage.setItem('MAHQ_LANG', lang);
+    applyTexts();
+    renderProducts();
+    renderWhy();
+    renderBlog();
+    renderContact();
+  }
+
+  /* ---------- PRODUCTS ---------- */
+  function cardHTML(p, isPaid){
+    var L = p[lang];
+    var link = (p.type === 'tv' && p.link) ? p.link : 'purchase.html';
+    var btnText = (p.type === 'tv') ? T('btn_tv') : T('btn_buy');
+    var html = '<div class="card reveal">'
+      + '<span class="card-tag">' + L.tag + '</span>'
+      + '<h3>' + L.name + '</h3>'
+      + '<p>' + L.d + '</p>';
+    if(isPaid && p.price){
+      var price = (lang === 'fa') ? (p.priceFa || p.price) : p.price;
+      html += '<div class="card-price">' + price + '</div>';
+    }
+    html += '<a class="card-link" href="' + link + '" target="_blank" rel="noopener">' + btnText + '</a></div>';
+    return html;
+  }
+  function renderProducts(){
+    var fg = el('freeGrid');
+    var pg = el('paidGrid');
+    if(fg){ var h=''; for(var i=0;i<PRODUCTS.length;i++) h += cardHTML(PRODUCTS[i],false); fg.innerHTML = h; }
+    if(pg){ var h2=''; for(var j=0;j<PAID.length;j++) h2 += cardHTML(PAID[j],true); pg.innerHTML = h2; }
+  }
+
+  /* ---------- WHY ---------- */
+  function renderWhy(){
+    var box = el('whyList');
+    if(!box) return;
+    var items = WHY[lang];
+    var h = '';
+    for(var i=0;i<items.length;i++){
+      h += '<div class="feature reveal"><div class="feature-icon">' + items[i].icon + '</div><div><h4>' + items[i].t + '</h4><p>' + items[i].d + '</p></div></div>';
+    }
+    box.innerHTML = h;
+  }
+
+  /* ---------- BLOG ---------- */
+  function renderBlog(){
+    var grid = el('blogGrid');
+    if(!grid) return;
+    var h = '';
+    for(var i=0;i<ARTICLES.length;i++){
+      var a = ARTICLES[i][lang];
+      h += '<div class="blog-card reveal" data-idx="'+i+'">'
+        + '<div class="blog-meta">📅 ' + a.d + ' · ⏱ ' + a.read + '</div>'
+        + '<h3>' + a.title + '</h3>'
+        + '<p>' + a.excerpt + '</p>'
+        + '<span class="read-more">' + (lang==='fa'?'خواندن مقاله کامل ←':'Read Full Article →') + '</span></div>';
+    }
+    grid.innerHTML = h;
+    var cards = grid.querySelectorAll('.blog-card');
+    for(var k=0;k<cards.length;k++){
+      cards[k].addEventListener('click',function(){
+        openArticle(parseInt(this.getAttribute('data-idx'),10));
+      });
+    }
+  }
+  function openArticle(idx){
+    var a = ARTICLES[idx]; if(!a) return;
+    var L = a[lang];
+    el('mTitle').textContent = L.title;
+    el('mMeta').innerHTML = '📅 ' + L.d + ' &nbsp;·&nbsp; ⏱ ' + L.read;
+    el('mBody').innerHTML = L.body;
+    el('modalBg').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(){
+    el('modalBg').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  /* ---------- CONTACT ---------- */
+  function renderContact(){
+    var box = el('contactBox');
+    if(!box) return;
+    box.innerHTML =
+      '<div class="contact-item"><strong>📧 ' + (lang==='fa'?'ایمیل':'Email') + '</strong>mahquant.trading@gmail.com</div>'
+      + '<div class="contact-item"><strong>⏱ ' + (lang==='fa'?'زمان پاسخ':'Response Time') + '</strong>' + (lang==='fa'?'حداکثر ۴۸ ساعت کاری':'Within 48 business hours') + '</div>'
+      + '<div class="contact-item"><strong>🌐 ' + (lang==='fa'?'وب‌سایت':'Website') + '</strong>www.mahquant.com</div>'
+      + '<div class="contact-item"><strong>📲 ' + (lang==='fa'?'تلگرام':'Telegram') + '</strong><a href="https://t.me/MAHQuantTradingSystem" target="_blank" rel="noopener">@MAHQuantTradingSystem</a></div>';
+
+    var sbox = el('socialBox');
+    if(sbox){
+      var sh = '';
+      for(var s=0;s<SOCIALS.length;s++){
+        var key = SOCIALS[s].key;
+        sh += '<a class="social-icon" href="' + SOCIALS[s].url + '" target="_blank" rel="noopener" title="' + SOCIALS[s].label + '">' + ICONS[key] + '</a>';
+      }
+      sbox.innerHTML = sh;
+    }
+    var fbox = el('footerSocial');
+    if(fbox) fbox.innerHTML = sbox ? sbox.innerHTML : '';
+  }
+
+  /* ---------- SNOW ---------- */
+  var snowBox = null, idleTimer = null;
+  function buildSnow(){
+    snowBox = el('snow'); if(!snowBox) return;
+    var count = 45, chars = ['❄','❅','❆','•'];
+    for(var i=0;i<count;i++){
+      var f = document.createElement('div');
+      f.className = 'flake';
+      f.textContent = chars[Math.floor(Math.random()*chars.length)];
+      f.style.left = (Math.random()*100) + 'vw';
+      f.style.animationDuration = (Math.random()*6+5) + 's';
+      f.style.animationDelay = (Math.random()*8) + 's';
+      f.style.opacity = (Math.random()*0.6+0.35).toFixed(2);
+      f.style.fontSize = (Math.random()*12+8) + 'px';
+      snowBox.appendChild(f);
+    }
+  }
+  function goIdle(){ if(snowBox) snowBox.classList.remove('paused'); }
+  function onActivity(){
+    if(!snowBox) return;
+    snowBox.classList.add('paused');
+    if(idleTimer) clearTimeout(idleTimer);
+    idleTimer = setTimeout(goIdle, 20000);
+  }
+  function initSnow(){
+    buildSnow();
+    window.addEventListener('mousemove', onActivity, {passive:true});
+    window.addEventListener('mousedown', onActivity, {passive:true});
+    window.addEventListener('wheel', onActivity, {passive:true});
+    window.addEventListener('touchstart', onActivity, {passive:true});
+    window.addEventListener('keydown', onActivity);
+    onActivity();
+  }
+
+  /* ---------- SCROLL REVEAL ---------- */
+  var observer = null;
+  function observeReveals(){
+    var items = document.querySelectorAll('.reveal:not(.in)');
+    if(!('IntersectionObserver' in window)){
+      for(var i=0;i<items.length;i++) items[i].classList.add('in');
+      return;
+    }
+    if(!observer){
+      observer = new IntersectionObserver(function(entries){
+        for(var e=0;e<entries.length;e++){
+          if(entries[e].isIntersecting){
+            entries[e].target.classList.add('in');
+            observer.unobserve(entries[e].target);
+          }
+        }
+      },{threshold:0.12});
+    }
+    for(var j=0;j<items.length;j++) observer.observe(items[j]);
+  }
+
+  /* ---------- INIT ---------- */
+  function bindUI(){
+    var tb = el('themeBtn'); if(tb) tb.addEventListener('click', toggleTheme);
+    var lb = el('langBtn'); if(lb) lb.addEventListener('click', toggleLang);
+    var mc = el('modalClose'); if(mc) mc.addEventListener('click', closeModal);
+    var mb = el('modalBg');
+    if(mb) mb.addEventListener('click', function(e){ if(e.target===mb) closeModal(); });
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
+  }
+  function boot(){
+    applyTheme();
+    applyTexts();
+    bindUI();
+    renderProducts();
+    renderWhy();
+    renderBlog();
+    renderContact();
+    initSnow();
+    setTimeout(observeReveals, 100);
+  }
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+</script>
 
 </body>
 </html>
