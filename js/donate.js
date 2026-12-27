@@ -1,7 +1,6 @@
-/* MAHQuant — donation section (USDT QR + optional copyable address) */
+/* MAHQuant — donation section (USDT QR + copyable address) */
 (function(){
   'use strict';
-  /* اگر آدرس متنی کپی‌شدنی می‌خواهی، این دو رشته را پر کن؛ خالی = فقط QR */
   var ADDR = { trc20: "TJDvStMESz6QQTVMsnvCzVjD59NDbxbbF8", erc20: "0x1862775199154181D7250fb89e784aD3F6Da1992" };
 
   var TXT = {
@@ -36,6 +35,7 @@
    +'.donate-card img{width:180px;height:180px;background:#fff;padding:8px;border-radius:12px;border:1px solid var(--border)}'
    +'.donate-addr{font-family:Consolas,monospace;font-size:12.5px;word-break:break-all;direction:ltr;text-align:left;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:10px;margin-top:14px}'
    +'.donate-copy{margin-top:10px;background:var(--gold);color:#0a0e1a;border:0;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer;font-family:inherit}'
+   +'.donate-copy:hover{filter:brightness(1.1)}'
    +'.donate-scan{color:var(--muted);font-size:12.5px;margin-top:12px;line-height:1.6}'
    +'.donate-warn{color:#ff5c5c;font-size:13px;margin-top:22px;text-align:center}';
   document.head.appendChild(css);
