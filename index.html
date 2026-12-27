@@ -404,6 +404,7 @@ section{padding:60px 0}
     renderBlog();
     renderContact();
     observeReveals();
+    if(curArt >= 0 && el('modalBg').classList.contains('open')) openArticle(curArt);
   }
 
   /* ---------- PRODUCTS ---------- */
@@ -463,14 +464,28 @@ section{padding:60px 0}
       });
     }
   }
+  var curArt = -1;
   function openArticle(idx){
     var a = ARTICLES[idx]; if(!a) return;
+    curArt = idx;
     var L = a[lang];
     el('mTitle').textContent = L.title;
     el('mMeta').innerHTML = '📅 ' + L.d + ' &nbsp;·&nbsp; ⏱ ' + L.read;
     el('mBody').innerHTML = L.body;
     el('modalBg').classList.add('open');
     document.body.style.overflow = 'hidden';
+    loadFull(a.id, function(full){
+      if(curArt !== idx) return;
+      if(full && full[lang]) el('mBody').innerHTML = full[lang];
+    });
+  }
+  function loadFull(id, cb){
+    if(window.ARTFULL && ARTFULL[id]){ cb(ARTFULL[id]); return; }
+    var s = document.createElement('script');
+    s.src = 'blog/' + id + '.js';
+    s.onload = function(){ cb((window.ARTFULL && ARTFULL[id]) ? ARTFULL[id] : null); };
+    s.onerror = function(){ cb(null); };
+    document.head.appendChild(s);
   }
   function closeModal(){
     el('modalBg').classList.remove('open');
