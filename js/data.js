@@ -14,6 +14,7 @@ window.MAHQ = {
   en: {
     nav_home:"Home", nav_products:"Products", nav_paid:"Paid",
     nav_guides:"Guides", nav_about:"About Us", nav_contact:"Contact", nav_purchase:"Purchase",
+    hero_t3:"",
 
     hero_sub:"Where Strategy Meets Execution",
     hero_t1:"Where Trading Meets", hero_t2:"Intelligence", hero_t3:"",
@@ -77,6 +78,7 @@ window.MAHQ = {
   fa: {
     nav_home:"خانه", nav_products:"محصولات", nav_paid:"پولی",
     nav_guides:"راهنماها", nav_about:"درباره ما", nav_contact:"تماس", nav_purchase:"خرید",
+    hero_t3:"روبرو می‌شود",
 
     hero_sub:"جایی که استراتژی با اجرا روبرو می‌شود",
     hero_t1:"جایی که معامله با", hero_t2:"هوشمندی", hero_t3:"روبرو می‌شود",
