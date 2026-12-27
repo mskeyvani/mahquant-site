@@ -424,6 +424,7 @@ section{padding:60px 0}
     var link = (p.type === 'tv' && p.link) ? p.link : (p.pay || 'purchase.html');
     var btnText = (p.type === 'tv') ? T('btn_tv') : T('btn_buy');
     var html = '<div class="card reveal">'
+      + '<img class="card-img" data-pid="' + p.id + '" src="images/products/' + p.id + '.png" alt="' + L.name + '" loading="lazy" onerror="this.remove()">'
       + '<span class="card-tag">' + L.tag + '</span>'
       + '<h3>' + L.name + '</h3>'
       + '<p>' + L.d + '</p>';
@@ -597,6 +598,8 @@ section{padding:60px 0}
   }
 })();
 </script>
+
+<script src="js/gallery.js?v=1"></script>
 
 </body>
 </html>
