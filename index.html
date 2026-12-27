@@ -246,10 +246,12 @@ section{padding:60px 0}
 </div>
 </div>
 
+<!-- ✅ فایل متن کامل مقالات — مستقیم و بدون کش -->
 <script src="blog/articles-full.js?v=1"></script>
+
 <script>
 /* ============================================================
-   MAHQuant — ALL-IN-ONE (no external files needed)
+   MAHQuant — ALL-IN-ONE
    ============================================================ */
 (function(){
   'use strict';
@@ -345,14 +347,15 @@ section{padding:60px 0}
     fa:[{icon:"✓",t:"تست شده در بازارهای واقعی",d:"هر اندیکاتور و استراتژی با داده‌های تاریخی واقعی اعتبارسنجی می‌شود."},{icon:"⚙",t:"ابزارهای حرفه‌ای",d:"ساخته شده برای MT5 و TradingView با اجرای دقیق و مطمئن."},{icon:"◉",t:"عملکرد شفاف",d:"بدون سیگنال پنهان، بدون ادعای اغراق‌آمیز."},{icon:"↻",t:"به‌روزرسانی مداوم",d:"آپدیت رایگان و پشتیبانی اختصاصی برای همه محصولات."}]
   };
 
+  /* ✅ IDها دقیقاً مطابق کلیدهای blog/articles-full.js */
   var ARTICLES = [
-    {id:"pos-mgmt",en:{title:"How to Master Position Management in MT5",d:"2026-04-22",read:"25 min read",excerpt:"A practical guide to controlling risk across multiple positions on multiple symbols simultaneously.",body:"<p>Managing multiple positions across different symbols is one of the hardest challenges in active trading.</p><p>The MAHQuant Position Manager introduces three core controls: <strong>Global Stop Loss</strong>, <strong>Total Risk Limit</strong>, and <strong>Daily Loss Limit</strong>.</p><p>These three layers work independently and together, giving you full control over your capital at a glance.</p>"},fa:{title:"چگونه مدیریت پوزیشن را در MT5 حرفه‌ای یاد بگیریم",d:"۲۲ آوریل ۲۰۲۶",read:"۲۵ دقیقه مطالعه",excerpt:"راهنمای عملی کنترل ریسک در چند پوزیشن همزمان روی چند نماد.",body:"<p>مدیریت چند پوزیشن روی نمادهای مختلف یکی از سخت‌ترین چالش‌های معامله‌گری فعال است.</p><p>مدیر پوزیشن ماه‌کوانت سه کنترل اصلی معرفی می‌کند: <strong>حد ضرر سراسری</strong>، <strong>سقف ریسک کل</strong> و <strong>سقف ضرر روزانه</strong>.</p><p>این سه لایه مستقل و همزمان کار می‌کنند و کنترل کامل سرمایه را در یک نگاه به شما می‌دهند.</p>"}},
+    {id:"position-management-mt5",en:{title:"How to Master Position Management in MT5",d:"2026-04-22",read:"25 min read",excerpt:"A practical guide to controlling risk across multiple positions on multiple symbols simultaneously.",body:"<p>Managing multiple positions across different symbols is one of the hardest challenges in active trading.</p><p>The MAHQuant Position Manager introduces three core controls: <strong>Global Stop Loss</strong>, <strong>Total Risk Limit</strong>, and <strong>Daily Loss Limit</strong>.</p><p>These three layers work independently and together, giving you full control over your capital at a glance.</p>"},fa:{title:"چگونه مدیریت پوزیشن را در MT5 حرفه‌ای یاد بگیریم",d:"۲۲ آوریل ۲۰۲۶",read:"۲۵ دقیقه مطالعه",excerpt:"راهنمای عملی کنترل ریسک در چند پوزیشن همزمان روی چند نماد.",body:"<p>مدیریت چند پوزیشن روی نمادهای مختلف یکی از سخت‌ترین چالش‌های معامله‌گری فعال است.</p><p>مدیر پوزیشن ماه‌کوانت سه کنترل اصلی معرفی می‌کند: <strong>حد ضرر سراسری</strong>، <strong>سقف ریسک کل</strong> و <strong>سقف ضرر روزانه</strong>.</p><p>این سه لایه مستقل و همزمان کار می‌کنند و کنترل کامل سرمایه را در یک نگاه به شما می‌دهند.</p>"}},
     {id:"portfolio-risk",en:{title:"Complete Guide to Portfolio Risk Management",d:"2026-05-29",read:"20 min read",excerpt:"Control your entire capital at a glance.",body:"<p>Portfolio risk management is not about individual trades — it is about how all your open positions behave together as one system.</p><p>The key insight: correlation between positions matters more than the risk of each one.</p>"},fa:{title:"راهنمای کامل مدیریت ریسک پورتفوی",d:"۲۹ مه ۲۰۲۶",read:"۲۰ دقیقه مطالعه",excerpt:"کل سرمایه خود را در یک نگاه کنترل کنید.",body:"<p>مدیریت ریسک پورتفوی درباره تک‌تک معاملات نیست — بلکه درباره رفتار همه پوزیشن‌های باز شما به‌صورت یک سیستم واحد است.</p><p>نکته کلیدی: همبستگی بین پوزیشن‌ها مهم‌تر از ریسک هر یک است.</p>"}},
     {id:"trailing-stop",en:{title:"Ultimate Guide to Trailing Stop",d:"2026-05-29",read:"18 min read",excerpt:"Lock in profits without manual intervention.",body:"<p>A trailing stop is a moving exit that follows price in your favor and never moves against you.</p><p>The main types covered: fixed-point trailing, ATR-based trailing, and step trailing.</p>"},fa:{title:"راهنمای نهایی تریلینگ استاپ",d:"۲۹ مه ۲۰۲۶",read:"۱۸ دقیقه مطالعه",excerpt:"بدون دخالت دستی سود را قفل کنید.",body:"<p>تریلینگ استاپ یک خروج متحرک است که با قیمت در جهت سود شما حرکت می‌کند و هرگز خلاف جهت شما جابه‌جا نمی‌شود.</p><p>انواع اصلی: تریلینگ نقطه‌ای ثابت، تریلینگ مبتنی بر ATR و تریلینگ پله‌ای.</p>"}},
-    {id:"dca",en:{title:"MAHQuant Advanced DCA Trading Strategy",d:"2026-06-10",read:"15 min read",excerpt:"Smart Bitcoin accumulation in 4-year cycles.",body:"<p>Dollar-Cost Averaging (DCA) is the most robust strategy for Bitcoin accumulation — but naive DCA ignores market cycles.</p><p>The MAHQuant engine analyzes 12 years of historical data and produces three daily signals: BUY, SELL, and IDLE.</p>"},fa:{title:"استراتژی پیشرفته DCA ماه‌کوانت",d:"۱۰ ژوئن ۲۰۲۶",read:"۱۵ دقیقه مطالعه",excerpt:"انباشت هوشمند بیت‌کوین در چرخه‌های ۴ ساله.",body:"<p>خرید پله‌ای (DCA) پایدارترین استراتژی انباشت بیت‌کوین است — اما DCA ساده چرخه‌های بازار را نادیده می‌گیرد.</p><p>موتور MAHQuant با تحلیل ۱۲ سال داده تاریخی، سه سیگنال روزانه تولید می‌کند: BUY، SELL و IDLE.</p>"}},
-    {id:"renko",en:{title:"What Is Renko and How to Extract Valid Signals",d:"2026-07-26",read:"15 min read",excerpt:"Complete guide to Renko concepts and valid shadow detection.",body:"<p>Renko bricks filter out time and noise, showing only real price movement.</p><p>This guide explains what a valid shadow is and how the Renko Shadow Master Pro indicator automates this detection.</p>"},fa:{title:"رنکو چیست و چگونه سیگنال معتبر استخراج کنیم",d:"۲۶ ژوئیه ۲۰۲۶",read:"۱۵ دقیقه مطالعه",excerpt:"راهنمای کامل مفاهیم رنکو و تشخیص سایه معتبر.",body:"<p>آجرهای رنکو زمان و نویز را فیلتر می‌کنند و فقط حرکت واقعی قیمت را نشان می‌دهند.</p><p>این راهنما توضیح می‌دهد سایه معتبر چیست و چگونه اندیکاتور Renko Shadow Master Pro این تشخیص را خودکار می‌کند.</p>"}},
-    {id:"smc",en:{title:"Smart Money Concepts — Professional Market Structure Analysis",d:"2026-07-26",read:"16 min read",excerpt:"Master SMC with multi-timeframe analysis.",body:"<p>Smart Money Concepts describe how institutional order flow moves markets. The three pillars: <strong>BOS</strong>, <strong>CHoCH</strong>, and <strong>Order Blocks / FVG</strong>.</p><p>Multi-timeframe alignment is what separates high-probability setups from random entries.</p>"},fa:{title:"مفاهیم پول هوشمند (SMC) — تحلیل ساختار بازار",d:"۲۶ ژوئیه ۲۰۲۶",read:"۱۶ دقیقه مطالعه",excerpt:"با تحلیل چندتایم‌فریمی SMC را بیاموزید.",body:"<p>مفاهیم پول هوشمند رفتار جریان سفارش نهادی را توصیف می‌کند. سه ستون اصلی: <strong>BOS</strong>، <strong>CHoCH</strong> و <strong>Order Block / FVG</strong>.</p><p>هم‌راستایی چندتایم‌فریمی همان چیزی است که ستاپ‌های با احتمال بالا را از ورودهای تصادفی جدا می‌کند.</p>"}},
-    {id:"orb",en:{title:"ORB Strategy — Professional Breakout Trading with Opening Range",d:"2026-07-26",read:"12 min read",excerpt:"Master the Opening Range Breakout strategy.",body:"<p>The Opening Range Breakout (ORB) strategy marks the first 10–30 minutes of a session as the 'opening range'.</p><p>The High-Low Fractal Signal indicator confirms valid breakouts and filters fakeouts.</p>"},fa:{title:"استراتژی ORB — شکست رنج افتتاحیه",d:"۲۶ ژوئیه ۲۰۲۶",read:"۱۲ دقیقه مطالعه",excerpt:"استراتژی Opening Range Breakout را حرفه‌ای بیاموزید.",body:"<p>در استراتژی ORB، ۱۰ تا ۳۰ دقیقه اول سشن به‌عنوان «رنج افتتاحیه» علامت‌گذاری می‌شود.</p><p>اندیکاتور High-Low Fractal شکست‌های معتبر را تأیید و شکست‌های جعلی را فیلتر می‌کند.</p>"}}
+    {id:"dca-strategy",en:{title:"MAHQuant Advanced DCA Trading Strategy",d:"2026-06-10",read:"15 min read",excerpt:"Smart Bitcoin accumulation in 4-year cycles.",body:"<p>Dollar-Cost Averaging (DCA) is the most robust strategy for Bitcoin accumulation — but naive DCA ignores market cycles.</p><p>The MAHQuant engine analyzes 12 years of historical data and produces three daily signals: BUY, SELL, and IDLE.</p>"},fa:{title:"استراتژی پیشرفته DCA ماه‌کوانت",d:"۱۰ ژوئن ۲۰۲۶",read:"۱۵ دقیقه مطالعه",excerpt:"انباشت هوشمند بیت‌کوین در چرخه‌های ۴ ساله.",body:"<p>خرید پله‌ای (DCA) پایدارترین استراتژی انباشت بیت‌کوین است — اما DCA ساده چرخه‌های بازار را نادیده می‌گیرد.</p><p>موتور MAHQuant با تحلیل ۱۲ سال داده تاریخی، سه سیگنال روزانه تولید می‌کند: BUY، SELL و IDLE.</p>"}},
+    {id:"renko-signals",en:{title:"What Is Renko and How to Extract Valid Signals",d:"2026-07-26",read:"15 min read",excerpt:"Complete guide to Renko concepts and valid shadow detection.",body:"<p>Renko bricks filter out time and noise, showing only real price movement.</p><p>This guide explains what a valid shadow is and how the Renko Shadow Master Pro indicator automates this detection.</p>"},fa:{title:"رنکو چیست و چگونه سیگنال معتبر استخراج کنیم",d:"۲۶ ژوئیه ۲۰۲۶",read:"۱۵ دقیقه مطالعه",excerpt:"راهنمای کامل مفاهیم رنکو و تشخیص سایه معتبر.",body:"<p>آجرهای رنکو زمان و نویز را فیلتر می‌کنند و فقط حرکت واقعی قیمت را نشان می‌دهند.</p><p>این راهنما توضیح می‌دهد سایه معتبر چیست و چگونه اندیکاتور Renko Shadow Master Pro این تشخیص را خودکار می‌کند.</p>"}},
+    {id:"smc-concepts",en:{title:"Smart Money Concepts — Professional Market Structure Analysis",d:"2026-07-26",read:"16 min read",excerpt:"Master SMC with multi-timeframe analysis.",body:"<p>Smart Money Concepts describe how institutional order flow moves markets. The three pillars: <strong>BOS</strong>, <strong>CHoCH</strong>, and <strong>Order Blocks / FVG</strong>.</p><p>Multi-timeframe alignment is what separates high-probability setups from random entries.</p>"},fa:{title:"مفاهیم پول هوشمند (SMC) — تحلیل ساختار بازار",d:"۲۶ ژوئیه ۲۰۲۶",read:"۱۶ دقیقه مطالعه",excerpt:"با تحلیل چندتایم‌فریمی SMC را بیاموزید.",body:"<p>مفاهیم پول هوشمند رفتار جریان سفارش نهادی را توصیف می‌کند. سه ستون اصلی: <strong>BOS</strong>، <strong>CHoCH</strong> و <strong>Order Block / FVG</strong>.</p><p>هم‌راستایی چندتایم‌فریمی همان چیزی است که ستاپ‌های با احتمال بالا را از ورودهای تصادفی جدا می‌کند.</p>"}},
+    {id:"orb-strategy",en:{title:"ORB Strategy — Professional Breakout Trading with Opening Range",d:"2026-07-26",read:"12 min read",excerpt:"Master the Opening Range Breakout strategy.",body:"<p>The Opening Range Breakout (ORB) strategy marks the first 10–30 minutes of a session as the 'opening range'.</p><p>The High-Low Fractal Signal indicator confirms valid breakouts and filters fakeouts.</p>"},fa:{title:"استراتژی ORB — شکست رنج افتتاحیه",d:"۲۶ ژوئیه ۲۰۲۶",read:"۱۲ دقیقه مطالعه",excerpt:"استراتژی Opening Range Breakout را حرفه‌ای بیاموزید.",body:"<p>در استراتژی ORB، ۱۰ تا ۳۰ دقیقه اول سشن به‌عنوان «رنج افتتاحیه» علامت‌گذاری می‌شود.</p><p>اندیکاتور High-Low Fractal شکست‌های معتبر را تأیید و شکست‌های جعلی را فیلتر می‌کند.</p>"}}
   ];
 
   var SOCIALS = [
@@ -479,23 +482,10 @@ section{padding:60px 0}
     var L = a[lang];
     el('mTitle').textContent = L.title;
     el('mMeta').innerHTML = '📅 ' + L.d + ' &nbsp;·&nbsp; ⏱ ' + L.read;
+    /* ✅ اگر متن کامل موجود بود همان، وگرنه خلاصه */
     el('mBody').innerHTML = (window.ARTFULL && ARTFULL[a.id] && ARTFULL[a.id][lang]) ? ARTFULL[a.id][lang] : L.body;
     el('modalBg').classList.add('open');
     document.body.style.overflow = 'hidden';
-    loadFull(a.id, function(full){
-      if(curArt !== idx) return;
-      if(full && full[lang]) el('mBody').innerHTML = full[lang];
-    });
-  }
-  function loadFull(id, cb){
-    if(window.ARTFULL && ARTFULL[id]){ cb(ARTFULL[id]); return; }
-    if(window.ARTFULL_LOADING){ cb(null); return; }
-    window.ARTFULL_LOADING = true;
-    var s = document.createElement('script');
-    s.src = 'blog/articles-full.js?v=3';
-    s.onload = function(){ window.ARTFULL_LOADING = false; cb((window.ARTFULL && ARTFULL[id]) ? ARTFULL[id] : null); };
-    s.onerror = function(){ window.ARTFULL_LOADING = false; cb(null); };
-    document.head.appendChild(s);
   }
   function closeModal(){
     el('modalBg').classList.remove('open');
@@ -529,7 +519,7 @@ section{padding:60px 0}
   var snowBox = null, idleTimer = null;
   function buildSnow(){
     snowBox = el('snow'); if(!snowBox) return;
-    var count = 45, chars = ['❄','❅','❆','•'];
+    var count = 45, chars = ['❄','','❆','•'];
     for(var i=0;i<count;i++){
       var f = document.createElement('div');
       f.className = 'flake';
