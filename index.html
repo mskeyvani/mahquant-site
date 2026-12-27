@@ -246,6 +246,7 @@ section{padding:60px 0}
 </div>
 </div>
 
+<script src="blog/articles-full.js?v=1"></script>
 <script>
 /* ============================================================
    MAHQuant — ALL-IN-ONE (no external files needed)
@@ -478,7 +479,7 @@ section{padding:60px 0}
     var L = a[lang];
     el('mTitle').textContent = L.title;
     el('mMeta').innerHTML = '📅 ' + L.d + ' &nbsp;·&nbsp; ⏱ ' + L.read;
-    el('mBody').innerHTML = L.body;
+    el('mBody').innerHTML = (window.ARTFULL && ARTFULL[a.id] && ARTFULL[a.id][lang]) ? ARTFULL[a.id][lang] : L.body;
     el('modalBg').classList.add('open');
     document.body.style.overflow = 'hidden';
     loadFull(a.id, function(full){
