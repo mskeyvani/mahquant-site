@@ -55,6 +55,7 @@
     renderWhy();
     renderBlog();
     renderContact();
+    observeReveals();
   }
   
   function cardHTML(p, isPaid) {
