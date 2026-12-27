@@ -2,7 +2,7 @@
 (function(){
   'use strict';
   /* اگر آدرس متنی کپی‌شدنی می‌خواهی، این دو رشته را پر کن؛ خالی = فقط QR */
-  var ADDR = { trc20: "", erc20: "" };
+  var ADDR = { trc20: "TJDvStMESz6QQTVMsnvCzVjD59NDbxbbF8", erc20: "0x1862775199154181D7250fb89e784aD3F6Da1992" };
 
   var TXT = {
     en: {
