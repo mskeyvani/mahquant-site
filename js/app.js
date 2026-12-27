@@ -70,7 +70,8 @@
       var price = (lang === 'fa') ? (p.priceFa || p.price) : p.price;
       html += '<div class="card-price">' + price + '</div>';
     }
-    html += '<a class="card-link" href="' + link + '" target="_blank" rel="noopener">' + btnText + '</a></div>';
+    var tgt = (p.type === 'tv') ? ' target="_blank" rel="noopener"' : '';
+    html += '<a class="card-link" href="' + link + '"' + tgt + '>' + btnText + '</a></div>';
     return html;
   }
   
