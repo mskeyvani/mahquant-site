@@ -491,7 +491,7 @@ section{padding:60px 0}
     if(window.ARTFULL_LOADING){ cb(null); return; }
     window.ARTFULL_LOADING = true;
     var s = document.createElement('script');
-    s.src = 'blog/articles-full.js';
+    s.src = 'blog/articles-full.js?v=2';
     s.onload = function(){ window.ARTFULL_LOADING = false; cb((window.ARTFULL && ARTFULL[id]) ? ARTFULL[id] : null); };
     s.onerror = function(){ window.ARTFULL_LOADING = false; cb(null); };
     document.head.appendChild(s);
