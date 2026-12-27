@@ -232,9 +232,8 @@ nav .tbtn {
   font-size: 13px !important;
   min-width: 44px;
 }
-/* ---------- 20. LOGO SHINE EFFECT ---------- */
+/* ---------- 20. LOGO PULSE (heartbeat only) ---------- */
 .logo-shine {
-  position: relative;
   display: inline-block;
   animation: logoPulse 3.5s ease-in-out infinite;
 }
@@ -250,23 +249,4 @@ nav .tbtn {
       0 0 24px rgba(212,175,55,0.6),
       0 0 36px rgba(212,175,55,0.3);
   }
-}
-.logo-shine::after {
-  content: '';
-  position: absolute;
-  top: 0; left: -100%;
-  width: 60%; height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,224,102,0.5), transparent);
-  animation: logoSweep 4s ease-in-out infinite;
-  pointer-events: none;
-}
-@keyframes logoSweep {
-  0%, 100% { left: -100%; }
-  50% { left: 120%; }
-}
-
-/* ---------- 21. BIGGER LOGO IMAGE ---------- */
-nav .logo-img {
-  width: 52px !important;
-  height: 52px !important;
 }
