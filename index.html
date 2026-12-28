@@ -400,11 +400,11 @@ section{padding:60px 0}
   };
 
   var VIDEOS = {
-    "position-manager": ["F-1wRm6P89o"],
-    "rainbow": ["lm7AwDqpGdo"],
-    "trailedge": ["O13ovhSklas"],
-    "whale-sonar": ["AzR9ZT8BpT4","JJL8LN7CDf0","2ehIIJfwiSU"],
-    "btc-system": ["bf0QfhX7Mn8"]
+    "position-manager": { en:["F-1wRm6P89o"], fa:["jNVweLDXvgc"] },
+    "rainbow":          { en:["lm7AwDqpGdo"], fa:["37DMgdAs2TQ"] },
+    "trailedge":        { en:["O13ovhSklas"], fa:["1kjHhuNI4qo"] },
+    "whale-sonar":      { en:["AzR9ZT8BpT4","JJL8LN7CDf0","2ehIIJfwiSU"], fa:["-W5QWEmZ8mg","Z2xmPuDnYH8","_ifbuZO53M4"] },
+    "btc-system":       { en:["bf0QfhX7Mn8"], fa:["BZ9o-SShG_Y"] }
   };
 
   /* ---------- STATE ---------- */
@@ -467,7 +467,8 @@ section{padding:60px 0}
     }
     var tgt = (p.type === 'tv') ? ' target="_blank" rel="noopener"' : '';
     html += '<a class="card-link" href="' + link + '"' + tgt + '>' + btnText + '</a>';
-    var vids = VIDEOS[p.id] || [];
+    var vdata = VIDEOS[p.id] || {};
+    var vids = vdata[lang] || vdata.en || [];
     for(var v=0; v<vids.length; v++){
       var vlabel = (lang==='fa') ? (vids.length>1 ? '▶ ویدیو ' + (v+1) : '▶ تماشای ویدیو') : (vids.length>1 ? '▶ Video ' + (v+1) : '▶ Watch video');
       html += '<a class="card-video" href="https://www.youtube.com/watch?v=' + vids[v] + '" target="_blank" rel="noopener">' + vlabel + '</a>';
