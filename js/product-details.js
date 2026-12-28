@@ -42,7 +42,7 @@
       document.getElementById('pdTitle').textContent=cardRef.querySelector('h3').textContent;
       document.getElementById('pdTag').textContent=cardRef.querySelector('.card-tag').textContent;
       var hero=document.getElementById('pdHero');
-      hero.style.display=''; hero.src='images/products/'+pid+'.png';
+      hero.style.display=''; hero.alt=document.getElementById('pdTitle').textContent; hero.src='images/products/'+pid+'.png';
       var link=cardRef.querySelector('.card-link');
       var cta=document.getElementById('pdCta');
       cta.href=link.href; cta.textContent=link.textContent;
