@@ -40,7 +40,7 @@
       +'<div class="foot-col"><h3>'+t.follow+'</h3><div class="foot-social">'+soc+'</div></div>'
       +'</div>'
       +'<div class="foot-bottom"><p>'+t.tag1+'</p><p style="margin-top:6px">'+t.tag2+'</p>'
-      +'<div class="foot-legal"><a href="https://www.mahquant.com/purchase/terms-of-service">'+t.terms+'</a><a href="https://www.mahquant.com/purchase/risk-disclosure">'+t.risk+'</a></div>'
+      +'<div class="foot-legal"><a href="#" onclick="openLegalModal(\'terms\'); return false;">'+t.terms+'</a><a href="#" onclick="openLegalModal(\'risk\'); return false;">'+t.risk+'</a></div>'
       +'</div></div>';
   }
   render();
