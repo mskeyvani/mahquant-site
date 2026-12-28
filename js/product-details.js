@@ -20,7 +20,9 @@
    +'.pd-body b,.pd-body strong{color:var(--gold)}'
    +'.pd-cta{display:inline-block;margin-top:16px;padding:12px 26px;background:var(--gold);color:#0a0e1a;font-weight:700;border-radius:9px}'
    +'.pd-vids{margin-top:12px;display:flex;gap:12px;flex-wrap:wrap}'
-   +'.pd-vids a{color:#ff5c5c;font-weight:700;font-size:13.5px}';
+   +'.pd-vids a{color:#ff5c5c;font-weight:700;font-size:13.5px}'
+   +'.pd-guide{display:inline-block;margin-top:14px;color:#3ddc84;font-weight:700;font-size:14px}'
+   +'.pd-guide:hover{opacity:.8}';
   document.head.appendChild(css);
 
   var bg=document.createElement('div'); bg.className='pd-bg'; bg.id='pdBg';
@@ -29,6 +31,7 @@
     +'<span class="pd-tag" id="pdTag"></span><h2 id="pdTitle">MAHQuant</h2>'
     +'<div class="pd-body" id="pdBody"></div>'
     +'<div class="pd-vids" id="pdVids"></div>'
+    +'<a class="pd-guide" id="pdGuide" href="#" target="_blank" rel="noopener" style="display:none"></a>'
     +'<a class="pd-cta" id="pdCta" href="#"></a></div>';
   document.body.appendChild(bg);
 
@@ -50,6 +53,10 @@
       var vids=''; var vs=cardRef.querySelectorAll('.card-video');
       for(var i=0;i<vs.length;i++) vids+='<a href="'+vs[i].href+'" target="_blank" rel="noopener">'+vs[i].textContent+'</a>';
       document.getElementById('pdVids').innerHTML=vids;
+      var gEl=document.getElementById('pdGuide');
+      var gMap=(window.GUIDES&&GUIDES[pid])?GUIDES[pid]:null;
+      if(gMap){ gEl.style.display=''; gEl.href=(gMap[lang()]||gMap.en); gEl.textContent=(lang()==='fa'?'📥 دانلود راهنمای فارسی (PDF)':'📥 Download User Guide (PDF)'); }
+      else gEl.style.display='none';
     }
   }
   function open(p,card){ pid=p; cardRef=card; render(); bg.classList.add('open'); document.body.style.overflow='hidden'; }
