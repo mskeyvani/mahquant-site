@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Risk Disclosure — MAHQuant</title>
+<link rel="icon" type="image/png" href="images/Favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0e1a;--card:#131826;--border:#1e2538;--text:#e6e8f0;--muted:#a0aabf;--gold:#d4af37;--red:#ff5c5c}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Vazirmatn','Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.9}
+body.en{font-family:'Inter',sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:900px;margin:0 auto;padding:20px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--border);gap:12px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--gold);font-weight:800;font-size:20px}
+.logo img{width:38px;height:38px}
+.right{display:flex;gap:10px;align-items:center}
+.back{color:var(--muted);font-size:14px}.back:hover{color:var(--gold)}
+.tbtn{background:var(--card);border:1px solid var(--border);color:var(--gold);padding:7px 15px;border-radius:8px;cursor:pointer;font-weight:700;font-family:inherit}
+h1{font-size:30px;color:var(--gold);margin:26px 0 6px;line-height:1.4}
+.upd{color:var(--muted);font-size:13px;margin-bottom:22px}
+.box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:30px}
+.box h2{color:var(--gold);font-size:19px;margin:24px 0 10px}
+.box h2:first-child{margin-top:0}
+.box p{margin-bottom:12px}
+.box ul,.box ol{margin:0 0 14px;padding-inline-start:22px}
+.box li{margin-bottom:7px}
+.box b,.box strong{color:var(--gold)}
+.warnbox{border:1px solid var(--red);border-radius:12px;padding:16px;margin:0 0 20px;color:var(--text)}
+.warnbox b{color:var(--red)}
+.ack{border-top:1px solid var(--border);margin-top:26px;padding-top:18px;color:var(--muted);font-size:14px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+<a href="index.html" class="logo"><img src="images/logo.png" alt="MAHQuant"> MAHQuant</a>
+<div class="right">
+<button class="tbtn" id="gLang">EN</button>
+<a href="purchase.html" class="back" id="gBack">← بازگشت به خرید</a>
+</div>
+</div>
+<h1 id="gTitle"></h1>
+<div class="upd" id="gUpd"></div>
+<div class="box" id="gBox"></div>
+</div>
+<script>
+(function(){
+var qs=function(n){var m=new RegExp('[?&]'+n+'=([^&]*)').exec(location.search);return m?decodeURIComponent(m[1]):'';};
+var lang=qs('lang')||localStorage.getItem('MAHQ_LANG')||'fa';
+var T={
+en:{title:"MAHQuant — Risk Disclosure",upd:"Last updated: December 2026 · MAHQuant Trading System",back:"← Back to Purchase",body:
+"<h2>1. Not Financial Advice</h2><p>MAHQuant products provide signals, analytics, and automation tools for educational and informational purposes only. Nothing we publish is financial, investment, or trading advice, and no product guarantees profit.</p>"+
+"<h2>2. Past Performance Is Not Future Results</h2><p>Any backtest, historical result, or example shown in our tools, dashboards, or website reflects past market conditions only and does not predict or guarantee future performance.</p>"+
+"<h2>3. Capital at Risk</h2><p>Trading — including Bitcoin DCA, crypto, and leveraged MetaTrader products — can result in the loss of part or all of your capital. Never trade with money you cannot afford to lose.</p>"+
+"<h2>4. Your Own Decisions</h2><p>MAHQuant tools do not place trades on your behalf and do not connect to or access your exchange or brokerage funds. Every decision to buy, sell, or hold is yours alone, and you are fully responsible for the outcome.</p>"+
+"<h2>5. Backtest Before Live Use</h2><p>We strongly recommend that you test any strategy on demo accounts or with small position sizes before using it with real funds. Market conditions, fees, and slippage can change results significantly.</p>"+
+"<h2>6. No Liability for Losses</h2><p>MAHQuant is not responsible for trading losses, missed trades, system downtime, or third-party failures (exchanges, brokers, networks).</p>"+
+"<h2>7. Seek Independent Advice</h2><p>If you are unsure, consult a licensed financial advisor before trading.</p>"+
+"<p class='ack'>By using MAHQuant products you acknowledge that you have read this disclosure and understand the risks involved.</p>"},
+fa:{title:"MAHQuant — افشای ریسک",upd:"آخرین به‌روزرسانی: دسامبر ۲۰۲۶ · سیستم معاملاتی MAHQuant",back:"← بازگشت به خرید",body:
+"<h2>۱. توصیه‌ی مالی نیست</h2><p>محصولات MAHQuant سیگنال‌ها، تحلیل‌ها و ابزارهای اتوماسیون را صرفاً برای اهداف آموزشی و اطلاع‌رسانی ارائه می‌دهند. هیچ‌یک از آنچه منتشر می‌کنیم توصیه‌ی مالی، سرمایه‌گذاری یا معاملاتی نیست و هیچ محصولی سود را تضمین نمی‌کند.</p>"+
+"<h2>۲. عملکرد گذشته، نتایج آینده نیست</h2><p>هر بک‌تست، نتیجه‌ی تاریخی یا مثال نمایش‌داده‌شده در ابزارها، داشبوردها یا وب‌سایت ما تنها بازتاب‌دهنده‌ی شرایط گذشته‌ی بازار است و عملکرد آینده را پیش‌بینی یا تضمین نمی‌کند.</p>"+
+"<h2>۳. سرمایه در معرض ریسک</h2><p>معامله — شامل DCA بیت‌کوین، رمزارزها و محصولات اهرمی متاتریدر — می‌تواند به از دست رفتن بخشی یا تمام سرمایه‌ی شما منجر شود. هرگز با پولی که توان از دست دادنش را ندارید معامله نکنید.</p>"+
+"<h2>۴. تصمیمات شما</h2><p>ابزارهای MAHQuant به‌جای شما معامله‌ای باز نمی‌کنند و به صرافی یا موجودی حساب بروکری شما متصل یا دسترسی ندارند. هر تصمیم خرید، فروش یا نگهداری تنها از آنِ شماست و شما کاملاً مسئول نتیجه‌ی آن هستید.</p>"+
+"<h2>۵. قبل از استفاده‌ی واقعی، بک‌تست بگیرید</h2><p>قویاً توصیه می‌کنیم هر استراتژی را ابتدا روی حساب دمو یا با حجم‌های کوچک، پیش از استفاده با سرمایه‌ی واقعی تست کنید. شرایط بازار، کارمزدها و اسلیپیج می‌توانند نتایج را به‌طور چشمگیری تغییر دهند.</p>"+
+"<h2>۶. عدم مسئولیت در قبال ضررها</h2><p>MAHQuant مسئول ضررهای معاملاتی، معاملات از‌دست‌رفته، قطعی سیستم یا خرابی‌های اشخاص ثالث (صرافی‌ها، بروکرها، شبکه‌ها) نیست.</p>"+
+"<h2>۷. دریافت مشاوره‌ی مستقل</h2><p>در صورت تردید، پیش از معامله با یک مشاور مالی دارای مجوز مشورت کنید.</p>"+
+"<p class='ack'>با استفاده از محصولات MAHQuant تأیید می‌کنید که این افشا‌نامه را خوانده‌اید و ریسک‌های مربوطه را درک می‌کنید.</p>"}
+};
+function el(id){return document.getElementById(id);}
+function render(){
+var t=T[lang];
+document.body.classList.toggle('en',lang==='en');
+document.documentElement.lang=lang;
+document.documentElement.dir=(lang==='fa')?'rtl':'ltr';
+el('gLang').textContent=(lang==='fa')?'EN':'فا';
+el('gTitle').textContent=t.title;
+el('gUpd').textContent=t.upd;
+el('gBack').textContent=t.back;
+el('gBox').innerHTML=t.body;
+document.title=t.title+' — MAHQuant';
+}
+render();
+el('gLang').addEventListener('click',function(){lang=(lang==='fa')?'en':'fa';localStorage.setItem('MAHQ_LANG',lang);render();});
+})();
+</script>
+</body>
+</html>
