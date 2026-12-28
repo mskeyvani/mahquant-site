@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms of Service — MAHQuant</title>
+<link rel="icon" type="image/png" href="images/Favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0e1a;--card:#131826;--border:#1e2538;--text:#e6e8f0;--muted:#a0aabf;--gold:#d4af37}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Vazirmatn','Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.9}
+body.en{font-family:'Inter',sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:900px;margin:0 auto;padding:20px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--border);gap:12px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--gold);font-weight:800;font-size:20px}
+.logo img{width:38px;height:38px}
+.right{display:flex;gap:10px;align-items:center}
+.back{color:var(--muted);font-size:14px}.back:hover{color:var(--gold)}
+.tbtn{background:var(--card);border:1px solid var(--border);color:var(--gold);padding:7px 15px;border-radius:8px;cursor:pointer;font-weight:700;font-family:inherit}
+h1{font-size:30px;color:var(--gold);margin:26px 0 6px;line-height:1.4}
+.upd{color:var(--muted);font-size:13px;margin-bottom:22px}
+.box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:30px}
+.box h2{color:var(--gold);font-size:19px;margin:24px 0 10px}
+.box h2:first-child{margin-top:0}
+.box p{margin-bottom:12px}
+.box ul,.box ol{margin:0 0 14px;padding-inline-start:22px}
+.box li{margin-bottom:7px}
+.box b,.box strong{color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+<a href="index.html" class="logo"><img src="images/logo.png" alt="MAHQuant"> MAHQuant</a>
+<div class="right">
+<button class="tbtn" id="gLang">EN</button>
+<a href="purchase.html" class="back" id="gBack">← بازگشت به خرید</a>
+</div>
+</div>
+<h1 id="gTitle"></h1>
+<div class="upd" id="gUpd"></div>
+<div class="box" id="gBox"></div>
+</div>
+<script>
+(function(){
+var qs=function(n){var m=new RegExp('[?&]'+n+'=([^&]*)').exec(location.search);return m?decodeURIComponent(m[1]):'';};
+var lang=qs('lang')||localStorage.getItem('MAHQ_LANG')||'fa';
+var T={
+en:{title:"MAHQuant — Terms of Service",upd:"Last updated: December 2026 · MAHQuant Trading System",back:"← Back to Purchase",body:
+"<h2>1. Agreement</h2><p>By purchasing, downloading, or using any MAHQuant product (including MAHQuant BTC DCA, MAHQuant Whale Sonar, and MAHQuant MT5 tools), you agree to these Terms. If you do not agree, do not use the product.</p>"+
+"<h2>2. Digital Products & Delivery</h2><p>All products are delivered digitally. Licenses, activation keys, and template links are sent to the e-mail address you provide at checkout. Delivery is automatic once your payment is confirmed on the blockchain. Please allow a few minutes and check your spam folder.</p>"+
+"<h2>3. License Scope</h2><p>Each license is for personal use only, tied to the e-mail (and, where applicable, the MetaTrader Account ID) registered at purchase. You may not resell, redistribute, share, or publicly publish the product files, source code, or your license key.</p>"+
+"<h2>4. Payment</h2><p>Payments are accepted in USDT on the TRC20 (Tron) or ERC20 (Ethereum) network. You must send the exact invoice amount on the exact network shown at checkout. Sending the wrong token, the wrong network, or an incorrect amount may result in permanent loss of funds and is not recoverable. Network fees are your responsibility.</p>"+
+"<h2>5. Refunds</h2><p>Because products are digital and delivered instantly, purchases are generally non-refundable. However, if a license key or file is not delivered, is invalid, or does not work as described, contact us at mahquant.trading@gmail.com and we will repair the issue or refund the purchase.</p>"+
+"<h2>6. Changes to Pricing & Plans</h2><p>MAHQuant may change product prices, plans, or features at any time. Existing licenses remain valid for their stated duration.</p>"+
+"<h2>7. Limitation of Liability</h2><p>To the maximum extent permitted by law, MAHQuant is not liable for any trading losses, missed opportunities, or indirect damages arising from the use of our tools. You use them at your own risk.</p>"+
+"<h2>8. Intellectual Property</h2><p>All product files, code, dashboards, and branding remain the property of MAHQuant.</p>"+
+"<h2>9. Termination</h2><p>We may revoke a license if it is shared, abused, or obtained fraudulently.</p>"+
+"<h2>10. Contact & Governing Terms</h2><p>Questions about these Terms: mahquant.trading@gmail.com. MAHQuant may update these Terms; the current version is always the one published on this page.</p>"},
+fa:{title:"MAHQuant — شرایط استفاده",upd:"آخرین به‌روزرسانی: دسامبر ۲۰۲۶ · سیستم معاملاتی MAHQuant",back:"← بازگشت به خرید",body:
+"<h2>۱. توافق</h2><p>با خرید، دانلود یا استفاده از هر یک از محصولات MAHQuant (شامل MAHQuant BTC DCA، MAHQuant Whale Sonar و ابزارهای MT5 ماه‌کوانت)، این شرایط را می‌پذیرید. در صورت عدم پذیرش، از محصول استفاده نکنید.</p>"+
+"<h2>۲. محصولات دیجیتال و تحویل</h2><p>همه‌ی محصولات به‌صورت دیجیتال تحویل داده می‌شوند. لایسنس‌ها، کلیدهای فعال‌سازی و لینک‌های قالب به آدرس ایمیلی که در چک‌اوت وارد می‌کنید ارسال می‌شوند. تحویل پس از تأیید پرداخت شما روی بلاکچین، به‌صورت خودکار انجام می‌شود. لطفاً چند دقیقه صبر کنید و پوشه‌ی اسپم خود را نیز بررسی نمایید.</p>"+
+"<h2>۳. دامنه‌ی لایسنس</h2><p>هر لایسنس فقط برای استفاده‌ی شخصی است و به ایمیل (و در صورت کاربرد، شناسه‌ی حساب MetaTrader) ثبت‌شده در زمان خرید متصل می‌شود. شما مجاز به فروش مجدد، بازنشر، اشتراک‌گذاری یا انتشار عمومی فایل‌های محصول، کد منبع یا کلید لایسنس خود نیستید.</p>"+
+"<h2>۴. پرداخت</h2><p>پرداخت‌ها با USDT روی شبکه‌ی TRC20 (ترون) یا ERC20 (اتریوم) پذیرفته می‌شوند. باید دقیقاً مبلغ فاکتور را روی همان شبکه‌ی نمایش‌داده‌شده در چک‌اوت ارسال کنید. ارسال توکن اشتباه، شبکه‌ی اشتباه یا مبلغ نادرست می‌تواند به از دست رفتن دائمی وجه منجر شود و قابل بازیابی نیست. کارمزدهای شبکه بر عهده‌ی شماست.</p>"+
+"<h2>۵. بازگشت وجه</h2><p>از آنجا که محصولات دیجیتال و با تحویل آنی هستند، خریدها عموماً غیرقابل‌استرداداند. با این حال، اگر کلید لایسنس یا فایل تحویل داده نشد، نامعتبر بود یا آن‌طور که توصیف شده کار نکرد، با ما به آدرس mahquant.trading@gmail.com تماس بگیرید تا مشکل را رفع کنیم یا وجه خرید را بازگردانیم.</p>"+
+"<h2>۶. تغییرات قیمت‌گذاری و پلن‌ها</h2><p>MAHQuant می‌تواند قیمت‌ها، پلن‌ها یا ویژگی‌های محصول را در هر زمان تغییر دهد. لایسنس‌های موجود برای مدت مقرر خود معتبر باقی می‌مانند.</p>"+
+"<h2>۷. محدودیت مسئولیت</h2><p>تا حداکثر حد مجاز قانونی، MAHQuant مسئول هیچ‌گونه ضرر معاملاتی، فرصت از‌دست‌رفته یا خسارت غیرمستقیم ناشی از استفاده از ابزارهای ما نیست. استفاده از آن‌ها با مسئولیت خودتان است.</p>"+
+"<h2>۸. مالکیت فکری</h2><p>تمامی فایل‌های محصول، کد، داشبوردها و برندینگ، متعلق به MAHQuant باقی می‌ماند.</p>"+
+"<h2>۹. فسخ</h2><p>در صورتی که لایسنسی به اشتراک گذاشته شود، از آن سوءاستفاده شود یا به‌صورت متقلبانه به‌دست آمده باشد، می‌توانیم آن را باطل کنیم.</p>"+
+"<h2>۱۰. تماس و شرایط حاکم</h2><p>سؤالات درباره‌ی این شرایط: mahquant.trading@gmail.com. ممکن است MAHQuant این شرایط را به‌روز کند؛ نسخه‌ی جاری همیشه همان نسخه‌ای است که در این صفحه منتشر شده است.</p>"}
+};
+function el(id){return document.getElementById(id);}
+function render(){
+var t=T[lang];
+document.body.classList.toggle('en',lang==='en');
+document.documentElement.lang=lang;
+document.documentElement.dir=(lang==='fa')?'rtl':'ltr';
+el('gLang').textContent=(lang==='fa')?'EN':'فا';
+el('gTitle').textContent=t.title;
+el('gUpd').textContent=t.upd;
+el('gBack').textContent=t.back;
+el('gBox').innerHTML=t.body;
+document.title=t.title+' — MAHQuant';
+}
+render();
+el('gLang').addEventListener('click',function(){lang=(lang==='fa')?'en':'fa';localStorage.setItem('MAHQ_LANG',lang);render();});
+})();
+</script>
+</body>
+</html>
