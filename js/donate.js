@@ -31,7 +31,7 @@
    +'.card-donate:hover{opacity:.8}'
    +'.donate-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:34px}'
    +'.donate-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:26px;text-align:center}'
-   +'.donate-card h4{color:var(--gold);font-size:16px;margin-bottom:14px}'
+   +'.donate-card h3{color:var(--gold);font-size:16px;margin-bottom:14px}'
    +'.donate-card img{width:180px;height:180px;background:#fff;padding:8px;border-radius:12px;border:1px solid var(--border)}'
    +'.donate-addr{font-family:Consolas,monospace;font-size:12.5px;word-break:break-all;direction:ltr;text-align:left;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:10px;margin-top:14px}'
    +'.donate-copy{margin-top:10px;background:var(--gold);color:#0a0e1a;border:0;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer;font-family:inherit}'
@@ -50,7 +50,7 @@
 
   function card(net, label, addr){
     var t=TXT[lang()];
-    var h='<div class="donate-card"><h4>'+label+'</h4>'
+    var h='<div class="donate-card"><h3>'+label+'</h3>'
       +'<img src="images/donate/usdt-'+net+'.png" alt="QR '+net+'" onerror="this.style.display=\'none\'">'
       +'<div class="donate-scan">'+t.scan+'</div>';
     if(addr){
