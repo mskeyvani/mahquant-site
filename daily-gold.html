@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Gold Live — MAHQuant</title>
+<link rel="icon" type="image/png" href="images/Favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0e1a;--card:#131826;--border:#1e2538;--text:#e6e8f0;--muted:#a0aabf;--gold:#d4af37}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Vazirmatn','Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+body.en{font-family:'Inter',sans-serif;direction:ltr}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:20px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--border)}
+.logo{display:flex;align-items:center;gap:10px;color:var(--gold);font-weight:800;font-size:20px}
+.logo img{width:38px;height:38px}
+.back{color:var(--muted);font-size:14px}.back:hover{color:var(--gold)}
+h1{font-size:30px;margin:26px 0 6px;color:var(--gold)}
+.sub{color:var(--muted);margin-bottom:22px}
+.chart{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;height:520px}
+.tg{margin-top:26px;background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.tg iframe{width:100%;height:600px;border:0;background:#fff}
+.btn{display:inline-block;margin-top:18px;padding:12px 26px;background:var(--gold);color:#0a0e1a;font-weight:700;border-radius:9px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+<a href="index.html" class="logo"><img src="images/logo.png" alt="MAHQuant"> MAHQuant</a>
+<a href="index.html" class="back" id="back">← بازگشت به خانه</a>
+</div>
+<h1 id="t">دیلی گلد — تحلیل زنده طلا</h1>
+<p class="sub" id="s">نمودار زنده XAU/USD + تحلیل‌های روزانه کانال تلگرام</p>
+<div class="chart"><div id="tv_gold" style="height:100%"></div></div>
+<a class="btn" id="tgbtn" href="https://t.me/MAHQuantDailyGoldAnalysis" target="_blank" rel="noopener">کانال دیلی گلد در تلگرام</a>
+<div class="tg"><iframe src="https://t.me/s/MAHQuantDailyGoldAnalysis" title="Daily Gold Telegram"></iframe></div>
+</div>
+<script src="https://s3.tradingview.com/tv.js"></script>
+<script>
+new TradingView.widget({autosize:true,symbol:"OANDA:XAUUSD",interval:"60",timezone:"Etc/UTC",theme:"dark",style:"1",locale:"en",toolbar_bg:"#0d1220",enable_publishing:false,allow_symbol_change:true,container_id:"tv_gold"});
+var en=(localStorage.getItem('MAHQ_LANG')||'fa')==='en';
+if(en){document.body.classList.add('en');document.documentElement.lang='en';document.documentElement.dir='ltr';
+document.getElementById('t').textContent='Daily Gold — Live Gold Analysis';
+document.getElementById('s').textContent='Live XAU/USD chart + daily analysis from the Telegram channel';
+document.getElementById('back').textContent='← Back to Home';
+document.getElementById('tgbtn').textContent='Daily Gold channel on Telegram';}
+</script>
+</body>
+</html>
