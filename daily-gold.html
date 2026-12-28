@@ -19,6 +19,8 @@ a{color:inherit;text-decoration:none}
 .top .right{display:flex;gap:10px;align-items:center}
 .back{color:var(--muted);font-size:14px}.back:hover{color:var(--gold)}
 .tbtn{background:var(--card);border:1px solid var(--border);color:var(--gold);padding:7px 15px;border-radius:8px;cursor:pointer;font-weight:700;font-family:inherit}
+.yt-row{margin:20px 0;display:flex;gap:12px;flex-wrap:wrap}
+.yt-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;background:#ff5c5c;color:#fff;font-weight:700;border-radius:10px;text-decoration:none;font-size:14px}
 h1{font-size:32px;margin:28px 0 8px;color:var(--gold);line-height:1.4}
 .sub{color:var(--muted);margin-bottom:14px}
 .join{color:var(--gold);font-weight:700}
@@ -58,29 +60,36 @@ h1{font-size:32px;margin:28px 0 8px;color:var(--gold);line-height:1.4}
 </head>
 <body>
 <div class="wrap">
-<div class="top">
-<a href="index.html" class="logo"><img src="images/logo.png" alt="MAHQuant"> MAHQuant</a>
-<div class="right">
-<button class="tbtn" id="gLang">EN</button>
-<a href="index.html" class="back" id="gBack">← بازگشت</a>
-</div>
-</div>
-<h1 id="gTitle">تحلیل روزانه طلا و بینش بازار | MAHQuant</h1>
-<p class="sub" id="gSub">بینش دقیق تکنیکال و فاندامنتال روزانه بازار طلا (XAU/USD)، شامل سطوح کلیدی حمایت/مقاومت و سناریوهای هوشمند معاملاتی موتور MAHQuant. گزارش کامل روزانه را در کانال تلگرام دریافت کنید.</p>
-<a class="join" href="https://t.me/MAHQuantDailyGoldAnalysis" target="_blank" rel="noopener">📱 <span id="gJoin">عضویت در کانال دیلی گلد</span></a>
+  <div class="top">
+    <a href="index.html" class="logo"><img src="images/logo.png" alt="MAHQuant"> MAHQuant</a>
+    <div class="right">
+      <button class="tbtn" id="gLang">EN</button>
+      <a href="index.html" class="back" id="gBack">← بازگشت</a>
+    </div>
+  </div>
 
-<div class="banner">
-<img src="images/logo.png" alt="MAHQuant">
-<h2 id="bTitle">MAHQuant Daily Gold Analysis</h2>
-<div class="fa-sub" id="bSub">تحلیل روزانه طلا</div>
-<div class="date" id="bDate"></div>
-</div>
+  <div class="yt-row">
+    <a id="ytBtn" class="yt-btn" href="https://www.youtube.com/watch?v=V0l-G_qxDUQ" target="_blank" rel="noopener">
+      ▶ <span id="ytLabel">تماشای ویدیو تحلیل طلا</span>
+    </a>
+  </div>
 
-<div class="stats" id="gStats"></div>
-<div class="chart"><div id="tv_gold" style="height:100%"></div></div>
-<div class="rep" id="gReport"></div>
-<p class="warn" id="gWarn"></p>
-<a class="btn" id="gTgBtn" href="https://t.me/MAHQuantDailyGoldAnalysis" target="_blank" rel="noopener">کانال دیلی گلد در تلگرام</a>
+  <h1 id="gTitle">تحلیل روزانه طلا و بینش بازار | MAHQuant</h1>
+  <p class="sub" id="gSub">بینش دقیق تکنیکال و فاندامنتال روزانه بازار طلا (XAU/USD)، شامل سطوح کلیدی حمایت/مقاومت و سناریوهای هوشمند معاملاتی موتور MAHQuant. گزارش کامل روزانه را در کانال تلگرام دریافت کنید.</p>
+  <a class="join" href="https://t.me/MAHQuantDailyGoldAnalysis" target="_blank" rel="noopener">📱 <span id="gJoin">عضویت در کانال دیلی گلد</span></a>
+
+  <div class="banner">
+    <img src="images/logo.png" alt="MAHQuant">
+    <h2 id="bTitle">MAHQuant Daily Gold Analysis</h2>
+    <div class="fa-sub" id="bSub">تحلیل روزانه طلا</div>
+    <div class="date" id="bDate"></div>
+  </div>
+
+  <div class="stats" id="gStats"></div>
+  <div class="chart"><div id="tv_gold" style="height:100%"></div></div>
+  <div class="rep" id="gReport"></div>
+  <p class="warn" id="gWarn"></p>
+  <a class="btn" id="gTgBtn" href="https://t.me/MAHQuantDailyGoldAnalysis" target="_blank" rel="noopener">کانال دیلی گلد در تلگرام</a>
 </div>
 
 <script src="js/gold-report.js?v=1"></script>
@@ -90,8 +99,8 @@ h1{font-size:32px;margin:28px 0 8px;color:var(--gold);line-height:1.4}
   var G=window.GOLD;
   var lang=localStorage.getItem('MAHQ_LANG')||'fa';
   var L={
-    en:{title:"Daily Gold Analysis & Market Insights | MAHQuant",sub:"Access precise daily technical and fundamental insights for the Gold (XAU/USD) market, featuring key support/resistance levels and smart trading scenarios powered by the MAHQuant engine. Stay ahead of the market and receive your comprehensive daily report directly in our Telegram channel.",join:"Join the Daily Gold channel",back:"← Back",bSub:"Daily Gold Analysis",current:"Current Price",change:"Change",high:"Today's High",low:"Today's Low",pivot:"Daily Pivot",intro:"🌸 Introduction",fund:"🌍 Fundamental Context",levels:"📍 Key Levels",res:"🔴 Resistances",sup:"🟢 Supports",scen:"📌 Scenarios",bull:"📈 Bullish Scenario",bear:"📉 Bearish Scenario",safeBuy:"✅ Safe BUY Zones:",safeSell:"✅ Safe SELL Zones:",tg:"Daily Gold channel on Telegram"},
-    fa:{title:"تحلیل روزانه طلا و بینش بازار | MAHQuant",sub:"بینش دقیق تکنیکال و فاندامنتال روزانه بازار طلا (XAU/USD)، شامل سطوح کلیدی حمایت/مقاومت و سناریوهای هوشمند معاملاتی موتور MAHQuant. جلوتر از بازار بمانید و گزارش کامل روزانه را در کانال تلگرام دریافت کنید.",join:"عضویت در کانال دیلی گلد",back:"← بازگشت",bSub:"تحلیل روزانه طلا",current:"قیمت فعلی",change:"تغییر",high:"سقف امروز",low:"کف امروز",pivot:"پیوت روزانه",intro:"🌸 مقدمه",fund:"🌍 زمینه فاندامنتال",levels:"📍 سطوح کلیدی",res:"🔴 مقاومت‌ها",sup:"🟢 حمایت‌ها",scen:"📌 سناریوها",bull:"📈 سناریوی صعودی",bear:"📉 سناریوی نزولی",safeBuy:"✅ نواحی امن خرید:",safeSell:"✅ نواحی امن فروش:",tg:"کانال دیلی گلد در تلگرام"}
+    en:{title:"Daily Gold Analysis & Market Insights | MAHQuant",sub:"Access precise daily technical and fundamental insights for the Gold (XAU/USD) market, featuring key support/resistance levels and smart trading scenarios powered by the MAHQuant engine. Stay ahead of the market and receive your comprehensive daily report directly in our Telegram channel.",join:"Join the Daily Gold channel",back:"← Back",bSub:"Daily Gold Analysis",current:"Current Price",change:"Change",high:"Today's High",low:"Today's Low",pivot:"Daily Pivot",intro:"🌸 Introduction",fund:"🌍 Fundamental Context",levels:"📍 Key Levels",res:"🔴 Resistances",sup:"🟢 Supports",scen:"📌 Scenarios",bull:"📈 Bullish Scenario",bear:"📉 Bearish Scenario",safeBuy:"✅ Safe BUY Zones:",safeSell:"✅ Safe SELL Zones:",tg:"Daily Gold channel on Telegram",ytLabel:"Watch Daily Gold Analysis",ytEn:"https://www.youtube.com/watch?v=zHz6drR3ReU",ytFa:"https://www.youtube.com/watch?v=V0l-G_qxDUQ"},
+    fa:{title:"تحلیل روزانه طلا و بینش بازار | MAHQuant",sub:"بینش دقیق تکنیکال و فاندامنتال روزانه بازار طلا (XAU/USD)، شامل سطوح کلیدی حمایت/مقاومت و سناریوهای هوشمند معاملاتی موتور MAHQuant. جلوتر از بازار بمانید و گزارش کامل روزانه را در کانال تلگرام دریافت کنید.",join:"عضویت در کانال دیلی گلد",back:"← بازگشت",bSub:"تحلیل روزانه طلا",current:"قیمت فعلی",change:"تغییر",high:"سقف امروز",low:"کف امروز",pivot:"پیوت روزانه",intro:"🌸 مقدمه",fund:"🌍 زمینه فاندامنتال",levels:"📍 سطوح کلیدی",res:"🔴 مقاومت‌ها",sup:"🟢 حمایت‌ها",scen:"📌 سناریوها",bull:"📈 سناریوی صعودی",bear:"📉 سناریوی نزولی",safeBuy:"✅ نواحی امن خرید:",safeSell:"✅ نواحی امن فروش:",tg:"کانال دیلی گلد در تلگرام",ytLabel:"تماشای ویدیو تحلیل طلا",ytEn:"https://www.youtube.com/watch?v=zHz6drR3ReU",ytFa:"https://www.youtube.com/watch?v=V0l-G_qxDUQ"}
   };
   function el(id){return document.getElementById(id);}
   function render(){
@@ -100,10 +109,16 @@ h1{font-size:32px;margin:28px 0 8px;color:var(--gold);line-height:1.4}
     document.documentElement.lang=lang;
     document.documentElement.dir=(lang==='fa')?'rtl':'ltr';
     el('gLang').textContent=(lang==='fa')?'EN':'فا';
-    el('gTitle').textContent=t.title; el('gSub').textContent=t.sub;
-    el('gJoin').textContent=t.join; el('gBack').textContent=t.back;
-    el('bSub').textContent=t.bSub; el('bDate').textContent=G.date[lang];
-    el('gTgBtn').textContent=t.tg; el('gWarn').textContent='⚠️ '+r.warn;
+    el('gTitle').textContent=t.title;
+    el('gSub').textContent=t.sub;
+    el('gJoin').textContent=t.join;
+    el('gBack').textContent=t.back;
+    el('bSub').textContent=t.bSub;
+    el('bDate').textContent=G.date[lang];
+    el('gTgBtn').textContent=t.tg;
+    el('gWarn').textContent='⚠️ '+r.warn;
+    el('ytLabel').textContent=t.ytLabel;
+    el('ytBtn').href=(lang==='en')?t.ytEn:t.ytFa;
     el('gStats').innerHTML=
       '<div class="stat"><div class="lbl">'+t.current+'</div><div class="val">'+G.stats.current+'</div></div>'
      +'<div class="stat"><div class="lbl">'+t.change+'</div><div class="val down">'+G.stats.change+'</div></div>'
