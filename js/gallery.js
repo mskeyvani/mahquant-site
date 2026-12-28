@@ -18,7 +18,7 @@
   box.className='mq-lightbox'; box.id='mqLightbox';
   box.innerHTML='<button class="mq-lb-btn mq-lb-close" id="mqLbClose">✕</button>'
     +'<button class="mq-lb-btn mq-lb-prev" id="mqLbPrev">‹</button>'
-    +'<img id="mqLbImg" src="" alt="">'
+    +'<img id="mqLbImg" src="" alt="MAHQuant product screenshot">'
     +'<button class="mq-lb-btn mq-lb-next" id="mqLbNext">›</button>'
     +'<div class="mq-lb-count" id="mqLbCount"></div>';
   document.body.appendChild(box);
