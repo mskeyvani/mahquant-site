@@ -25,8 +25,8 @@
 
   var bg=document.createElement('div'); bg.className='pd-bg'; bg.id='pdBg';
   bg.innerHTML='<div class="pd-box"><button class="pd-close" id="pdClose">✕</button>'
-    +'<img class="pd-hero" id="pdHero" src="" alt="" onerror="this.style.display=\'none\'">'
-    +'<span class="pd-tag" id="pdTag"></span><h2 id="pdTitle"></h2>'
+    +'<img class="pd-hero" id="pdHero" src="" alt="MAHQuant product preview" onerror="this.style.display=\'none\'">'
+    +'<span class="pd-tag" id="pdTag"></span><h2 id="pdTitle">MAHQuant</h2>'
     +'<div class="pd-body" id="pdBody"></div>'
     +'<div class="pd-vids" id="pdVids"></div>'
     +'<a class="pd-cta" id="pdCta" href="#"></a></div>';
