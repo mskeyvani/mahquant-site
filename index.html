@@ -85,6 +85,8 @@ section.alt{background:var(--bg2)}
 .card-video:hover{opacity:.8}
 .card-demo{display:inline-block;margin-top:10px;color:#39d0d8;font-size:13.5px;font-weight:700}
 .card-demo:hover{opacity:.8}
+.card-guide{display:inline-block;margin-top:10px;margin-inline-end:12px;color:#3ddc84;font-size:13.5px;font-weight:700}
+.card-guide:hover{opacity:.8}
 
 .feature-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:30px}
 .feature{display:flex;gap:16px;align-items:flex-start}
@@ -407,6 +409,10 @@ section{padding:60px 0}
     "btc-system":       { en:["bf0QfhX7Mn8"], fa:["BZ9o-SShG_Y"] }
   };
 
+  var GUIDES = {
+    "position-manager": { en:"docs/position-manager-guide-en.pdf", fa:"docs/position-manager-guide-fa.pdf" }
+  };
+
   /* ---------- STATE ---------- */
   var lang = localStorage.getItem('MAHQ_LANG') || 'fa';
   var theme = localStorage.getItem('MAHQ_THEME') || 'dark';
@@ -478,6 +484,10 @@ section{padding:60px 0}
       html += '<a class="card-demo" href="' + dhref + '">◉ ' + (lang==='fa'?'پیش‌نمایش زنده':'Live preview') + '</a>';
     }
     html += '<button class="card-details" data-pid="' + p.id + '">' + (lang==='fa'?'📄 توضیحات کامل':'📄 Full details') + '</button>';
+    var gd = GUIDES[p.id];
+    if(gd){
+      html += '<a class="card-guide" href="' + (gd[lang] || gd.en) + '" target="_blank" rel="noopener">' + (lang==='fa'?'📥 دانلود راهنمای فارسی':'📥 Download User Guide') + '</a>';
+    }
     if(!isPaid){
       html += '<a class="card-donate" href="#donate">♥ ' + (lang==='fa'?'حمایت از ما':'Support us') + '</a>';
     }
@@ -651,7 +661,7 @@ section{padding:60px 0}
 <script src="js/donate.js?v=3"></script>
 <script src="js/article-images.js?v=2"></script>
 <script src="js/products-full.js?v=5"></script>
-<script src="js/product-details.js?v=3"></script>
+<script src="js/product-details.js?v=4"></script>
 <script src="js/footer.js?v=3"></script>
 
 </body>
