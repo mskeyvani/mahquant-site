@@ -25,7 +25,7 @@
 
   var L={list:[],i:0};
   function show(){
-    document.getElementById('mqLbImg').src=L.list[L.i];
+    var lbIm=document.getElementById('mqLbImg'); lbIm.alt='MAHQuant '+(L.pid||'product')+' screenshot '+(L.i+1); lbIm.src=L.list[L.i];
     document.getElementById('mqLbCount').textContent=(L.i+1)+' / '+L.list.length;
     var m=L.list.length>1;
     document.getElementById('mqLbPrev').style.display=m?'':'none';
@@ -34,6 +34,7 @@
   function open(pid){
     var base='images/products/'+pid;
     var cand=[base+'.png',base+'.jpg',base+'-2.png',base+'-2.jpg',base+'-3.png',base+'-3.jpg'];
+    L.pid=pid;
     var ok={},left=cand.length;
     function done(){
       if(--left>0) return;
