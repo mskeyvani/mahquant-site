@@ -3,7 +3,7 @@
   'use strict';
   var css=document.createElement('style');
   css.textContent='.foot-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:28px;margin:30px 0 10px;text-align:start}'
-   +'.foot-col h5{color:var(--gold);font-size:13px;margin-bottom:12px;letter-spacing:1.5px;text-transform:uppercase}'
+   +'.foot-col h4{color:var(--gold);font-size:13px;margin-bottom:12px;letter-spacing:1.5px;text-transform:uppercase}'
    +'.foot-col a{display:block;color:var(--muted);font-size:14px;margin-bottom:9px;transition:color .2s}'
    +'.foot-col a:hover{color:var(--gold)}'
    +'.foot-social{display:flex;gap:14px;flex-wrap:wrap}'
@@ -34,10 +34,10 @@
     foot.innerHTML='<div class="container">'
       +'<img src="images/logo.png" alt="MAHQuant" class="footer-logo">'
       +'<div class="foot-cols">'
-      +'<div class="foot-col"><h5>'+t.products+'</h5><a href="#products">'+t.free+'</a><a href="#paid">'+t.paid+'</a><a href="purchase.html">'+t.purchase+'</a></div>'
-      +'<div class="foot-col"><h5>'+t.guides+'</h5><a href="#blog">'+t.blog+'</a><a href="daily-gold.html">'+t.daily+'</a></div>'
-      +'<div class="foot-col"><h5>'+t.connect+'</h5><a href="#contact">'+t.contact+'</a><a href="#donate">'+t.support+'</a><a href="https://t.me/MAHQuantTradingSystem" target="_blank" rel="noopener">'+t.telegram+'</a></div>'
-      +'<div class="foot-col"><h5>'+t.follow+'</h5><div class="foot-social">'+soc+'</div></div>'
+      +'<div class="foot-col"><h4>'+t.products+'</h4><a href="#products">'+t.free+'</a><a href="#paid">'+t.paid+'</a><a href="purchase.html">'+t.purchase+'</a></div>'
+      +'<div class="foot-col"><h4>'+t.guides+'</h4><a href="#blog">'+t.blog+'</a><a href="daily-gold.html">'+t.daily+'</a></div>'
+      +'<div class="foot-col"><h4>'+t.connect+'</h4><a href="#contact">'+t.contact+'</a><a href="#donate">'+t.support+'</a><a href="https://t.me/MAHQuantTradingSystem" target="_blank" rel="noopener">'+t.telegram+'</a></div>'
+      +'<div class="foot-col"><h4>'+t.follow+'</h4><div class="foot-social">'+soc+'</div></div>'
       +'</div>'
       +'<div class="foot-bottom"><p>'+t.tag1+'</p><p style="margin-top:6px">'+t.tag2+'</p>'
       +'<div class="foot-legal"><a href="https://www.mahquant.com/purchase/terms-of-service">'+t.terms+'</a><a href="https://www.mahquant.com/purchase/risk-disclosure">'+t.risk+'</a></div>'
