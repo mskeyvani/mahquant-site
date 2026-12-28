@@ -13,7 +13,7 @@
     var i=parseInt(card.getAttribute('data-idx'),10);
     if(isNaN(i)||!IDS[i]) return;
     var im=document.createElement('img');
-    im.className='blog-thumb'; im.loading='lazy'; im.alt='';
+    im.className='blog-thumb'; im.loading='lazy'; im.alt=(card.querySelector('h3')?card.querySelector('h3').textContent:'MAHQuant article');
     im.src='images/blog/'+IDS[i]+'.png';
     im.onerror=function(){ this.remove(); };
     card.insertBefore(im, card.firstChild);
@@ -37,7 +37,7 @@
     if(!modal) return;
     var old=modal.querySelector('.modal-hero'); if(old) old.remove();
     var im=document.createElement('img');
-    im.className='modal-hero'; im.alt='';
+    im.className='modal-hero'; im.alt=(document.getElementById('mTitle').textContent||'MAHQuant article');
     im.src='images/blog/'+IDS[cur]+'.png';
     im.onerror=function(){ this.remove(); };
     modal.insertBefore(im, modal.firstChild);
