@@ -138,6 +138,22 @@ footer a{color:var(--gold)}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
 .reveal.in{opacity:1;transform:translateY(0)}
 
+.legal-modal-bg{position:fixed;inset:0;background:rgba(4,7,14,.82);backdrop-filter:blur(4px);display:none;z-index:10001;align-items:flex-start;justify-content:center;padding:32px 16px;overflow:auto}
+.legal-modal-bg.open{display:flex}
+.legal-modal{background:var(--bg);border:1px solid var(--border);border-radius:16px;max-width:860px;width:100%;padding:42px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.5);max-height:calc(100vh - 64px);overflow-y:auto}
+.legal-modal-close{position:absolute;top:16px;inset-inline-end:16px;background:var(--card);border:1px solid var(--border);color:var(--text);width:38px;height:38px;border-radius:9px;cursor:pointer;font-size:16px;transition:border-color .2s}
+.legal-modal-close:hover{border-color:var(--gold);color:var(--gold)}
+.legal-modal h2{color:var(--gold);font-size:26px;margin-bottom:8px;line-height:1.4}
+.legal-modal .upd{color:var(--muted);font-size:13px;margin-bottom:24px}
+.legal-modal h3{color:var(--gold);font-size:18px;margin:22px 0 10px}
+.legal-modal h3:first-of-type{margin-top:0}
+.legal-modal p{margin-bottom:12px;line-height:1.85}
+.legal-modal ul{margin:0 0 14px;padding-inline-start:22px}
+.legal-modal li{margin-bottom:7px;line-height:1.75}
+.legal-modal strong,.legal-modal b{color:var(--gold)}
+.legal-modal a{color:var(--gold);text-decoration:underline}
+.legal-switch{background:var(--card);border:1px solid var(--border);color:var(--gold);padding:7px 15px;border-radius:8px;cursor:pointer;font-weight:700;font-family:inherit;font-size:13px;margin-bottom:18px}
+.legal-switch:hover{border-color:var(--gold)}
 @media(max-width:820px){
 .hero{padding:80px 0 60px}
 .hero h1{font-size:34px}
@@ -257,8 +273,8 @@ section{padding:60px 0}
 <p style="margin-top:8px" data-i18n="foot2"></p>
 <div class="foot-links">
 <a href="purchase.html" data-i18n="nav_purchase"></a>
-<a href="terms-of-service.html" data-i18n="foot_tos"></a>
-<a href="risk-disclosure.html" data-i18n="foot_risk"></a>
+<a href="#" onclick="openLegalModal('terms'); return false;" data-i18n="foot_tos"></a>
+<a href="#" onclick="openLegalModal('risk'); return false;" data-i18n="foot_risk"></a>
 </div>
 <div class="social-row" id="footerSocial"></div>
 </div>
@@ -629,6 +645,90 @@ section{padding:60px 0}
     for(var j=0;j<items.length;j++) observer.observe(items[j]);
   }
 
+  /* ---------- LEGAL MODALS (Terms & Risk Disclosure) ---------- */
+  var LEGAL = {
+    terms: {
+      en: {
+        title: "MAHQuant — Terms of Service",
+        upd: "Last updated: December 2026 · MAHQuant Trading System",
+        body:
+          "<h3>1. Agreement</h3><p>By purchasing, downloading, or using any MAHQuant product (including MAHQuant BTC DCA, MAHQuant Whale Sonar, and MAHQuant MT5 tools), you agree to these Terms. If you do not agree, do not use the product.</p>" +
+          "<h3>2. Digital Products & Delivery</h3><p>All products are delivered digitally. Licenses, activation keys, and template links are sent to the e-mail address you provide at checkout. Delivery is automatic once your payment is confirmed on the blockchain. Please allow a few minutes and check your spam folder.</p>" +
+          "<h3>3. License Scope</h3><p>Each license is for personal use only, tied to the e-mail (and, where applicable, the MetaTrader Account ID) registered at purchase. You may not resell, redistribute, share, or publicly publish the product files, source code, or your license key.</p>" +
+          "<h3>4. Payment</h3><p>Payments are accepted in USDT on the TRC20 (Tron) or ERC20 (Ethereum) network. You must send the exact invoice amount on the exact network shown at checkout. Sending the wrong token, the wrong network, or an incorrect amount may result in permanent loss of funds and is not recoverable. Network fees are your responsibility.</p>" +
+          "<h3>5. Refunds</h3><p>Because products are digital and delivered instantly, purchases are generally non-refundable. However, if a license key or file is not delivered, is invalid, or does not work as described, contact us at mahquant.trading@gmail.com and we will repair the issue or refund the purchase.</p>" +
+          "<h3>6. Changes to Pricing & Plans</h3><p>MAHQuant may change product prices, plans, or features at any time. Existing licenses remain valid for their stated duration.</p>" +
+          "<h3>7. Limitation of Liability</h3><p>To the maximum extent permitted by law, MAHQuant is not liable for any trading losses, missed opportunities, or indirect damages arising from the use of our tools. You use them at your own risk.</p>" +
+          "<h3>8. Intellectual Property</h3><p>All product files, code, dashboards, and branding remain the property of MAHQuant.</p>" +
+          "<h3>9. Termination</h3><p>We may revoke a license if it is shared, abused, or obtained fraudulently.</p>" +
+          "<h3>10. Contact & Governing Terms</h3><p>Questions about these Terms: mahquant.trading@gmail.com. MAHQuant may update these Terms; the current version is always the one published on this page.</p>"
+      },
+      fa: {
+        title: "MAHQuant — شرایط استفاده",
+        upd: "آخرین به‌روزرسانی: دسامبر ۲۰۲۶ · سیستم معاملاتی MAHQuant",
+        body:
+          "<h3>۱. توافق</h3><p>با خرید، دانلود یا استفاده از هر یک از محصولات MAHQuant (شامل MAHQuant BTC DCA، MAHQuant Whale Sonar و ابزارهای MT5 ماه‌کوانت)، این شرایط را می‌پذیرید. در صورت عدم پذیرش، از محصول استفاده نکنید.</p>" +
+          "<h3>۲. محصولات دیجیتال و تحویل</h3><p>همه‌ی محصولات به‌صورت دیجیتال تحویل داده می‌شوند. لایسنس‌ها، کلیدهای فعال‌سازی و لینک‌های قالب به آدرس ایمیلی که در چک‌اوت وارد می‌کنید ارسال می‌شوند. تحویل پس از تأیید پرداخت شما روی بلاکچین، به‌صورت خودکار انجام می‌شود. لطفاً چند دقیقه صبر کنید و پوشه‌ی اسپم خود را نیز بررسی نمایید.</p>" +
+          "<h3>۳. دامنه‌ی لایسنس</h3><p>هر لایسنس فقط برای استفاده‌ی شخصی است و به ایمیل (و در صورت کاربرد، شناسه‌ی حساب MetaTrader) ثبت‌شده در زمان خرید متصل می‌شود. شما مجاز به فروش مجدد، بازنشر، اشتراک‌گذاری یا انتشار عمومی فایل‌های محصول، کد منبع یا کلید لایسنس خود نیستید.</p>" +
+          "<h3>۴. پرداخت</h3><p>پرداخت‌ها با USDT روی شبکه‌ی TRC20 (ترون) یا ERC20 (اتریوم) پذیرفته می‌شوند. باید دقیقاً مبلغ فاکتور را روی همان شبکه‌ی نمایش‌داده‌شده در چک‌اوت ارسال کنید. ارسال توکن اشتباه، شبکه‌ی اشتباه یا مبلغ نادرست می‌تواند به از دست رفتن دائمی وجه منجر شود و قابل بازیابی نیست. کارمزدهای شبکه بر عهده‌ی شماست.</p>" +
+          "<h3>۵. بازگشت وجه</h3><p>از آنجا که محصولات دیجیتال و با تحویل آنی هستند، خریدها عموماً غیرقابل‌استرداداند. با این حال، اگر کلید لایسنس یا فایل تحویل داده نشد، نامعتبر بود یا آن‌طور که توصیف شده کار نکرد، با ما به آدرس mahquant.trading@gmail.com تماس بگیرید تا مشکل را رفع کنیم یا وجه خرید را بازگردانیم.</p>" +
+          "<h3>۶. تغییرات قیمت‌گذاری و پلن‌ها</h3><p>MAHQuant می‌تواند قیمت‌ها، پلن‌ها یا ویژگی‌های محصول را در هر زمان تغییر دهد. لایسنس‌های موجود برای مدت مقرر خود معتبر باقی می‌مانند.</p>" +
+          "<h3>۷. محدودیت مسئولیت</h3><p>تا حداکثر حد مجاز قانونی، MAHQuant مسئول هیچ‌گونه ضرر معاملاتی، فرصت از‌دست‌رفته یا خسارت غیرمستقیم ناشی از استفاده از ابزارهای ما نیست. استفاده از آن‌ها با مسئولیت خودتان است.</p>" +
+          "<h3>۸. مالکیت فکری</h3><p>تمامی فایل‌های محصول، کد، داشبوردها و برندینگ، متعلق به MAHQuant باقی می‌ماند.</p>" +
+          "<h3>۹. فسخ</h3><p>در صورتی که لایسنسی به اشتراک گذاشته شود، از آن سوءاستفاده شود یا به‌صورت متقلبانه به‌دست آمده باشد، می‌توانیم آن را باطل کنیم.</p>" +
+          "<h3>۱۰. تماس و شرایط حاکم</h3><p>سؤالات درباره‌ی این شرایط: mahquant.trading@gmail.com. ممکن است MAHQuant این شرایط را به‌روز کند؛ نسخه‌ی جاری همیشه همان نسخه‌ای است که در این صفحه منتشر شده است.</p>"
+      }
+    },
+    risk: {
+      en: {
+        title: "MAHQuant — Risk Disclosure",
+        upd: "Last updated: December 2026 · MAHQuant Trading System",
+        body:
+          "<h3>1. Not Financial Advice</h3><p>MAHQuant products provide signals, analytics, and automation tools for educational and informational purposes only. Nothing we publish is financial, investment, or trading advice, and no product guarantees profit.</p>" +
+          "<h3>2. Past Performance Is Not Future Results</h3><p>Any backtest, historical result, or example shown in our tools, dashboards, or website reflects past market conditions only and does not predict or guarantee future performance.</p>" +
+          "<h3>3. Capital at Risk</h3><p>Trading — including Bitcoin DCA, crypto, and leveraged MetaTrader products — can result in the loss of part or all of your capital. Never trade with money you cannot afford to lose.</p>" +
+          "<h3>4. Your Own Decisions</h3><p>MAHQuant tools do not place trades on your behalf and do not connect to or access your exchange or brokerage funds. Every decision to buy, sell, or hold is yours alone, and you are fully responsible for the outcome.</p>" +
+          "<h3>5. Backtest Before Live Use</h3><p>We strongly recommend that you test any strategy on demo accounts or with small position sizes before using it with real funds. Market conditions, fees, and slippage can change results significantly.</p>" +
+          "<h3>6. No Liability for Losses</h3><p>MAHQuant is not responsible for trading losses, missed trades, system downtime, or third-party failures (exchanges, brokers, networks).</p>" +
+          "<h3>7. Seek Independent Advice</h3><p>If you are unsure, consult a licensed financial advisor before trading.</p>" +
+          "<p style='margin-top:20px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:14px;'>By using MAHQuant products you acknowledge that you have read this disclosure and understand the risks involved.</p>"
+      },
+      fa: {
+        title: "MAHQuant — افشای ریسک",
+        upd: "آخرین به‌روزرسانی: دسامبر ۲۰۲۶ · سیستم معاملاتی MAHQuant",
+        body:
+          "<h3>۱. توصیه‌ی مالی نیست</h3><p>محصولات MAHQuant سیگنال‌ها، تحلیل‌ها و ابزارهای اتوماسیون را صرفاً برای اهداف آموزشی و اطلاع‌رسانی ارائه می‌دهند. هیچ‌یک از آنچه منتشر می‌کنیم توصیه‌ی مالی، سرمایه‌گذاری یا معاملاتی نیست و هیچ محصولی سود را تضمین نمی‌کند.</p>" +
+          "<h3>۲. عملکرد گذشته، نتایج آینده نیست</h3><p>هر بک‌تست، نتیجه‌ی تاریخی یا مثال نمایش‌داده‌شده در ابزارها، داشبوردها یا وب‌سایت ما تنها بازتاب‌دهنده‌ی شرایط گذشته‌ی بازار است و عملکرد آینده را پیش‌بینی یا تضمین نمی‌کند.</p>" +
+          "<h3>۳. سرمایه در معرض ریسک</h3><p>معامله — شامل DCA بیت‌کوین، رمزارزها و محصولات اهرمی متاتریدر — می‌تواند به از دست رفتن بخشی یا تمام سرمایه‌ی شما منجر شود. هرگز با پولی که توان از دست دادنش را ندارید معامله نکنید.</p>" +
+          "<h3>۴. تصمیمات شما</h3><p>ابزارهای MAHQuant به‌جای شما معامله‌ای باز نمی‌کنند و به صرافی یا موجودی حساب بروکری شما متصل یا دسترسی ندارند. هر تصمیم خرید، فروش یا نگهداری تنها از آنِ شماست و شما کاملاً مسئول نتیجه‌ی آن هستید.</p>" +
+          "<h3>۵. قبل از استفاده‌ی واقعی، بک‌تست بگیرید</h3><p>قویاً توصیه می‌کنیم هر استراتژی را ابتدا روی حساب دمو یا با حجم‌های کوچک، پیش از استفاده با سرمایه‌ی واقعی تست کنید. شرایط بازار، کارمزدها و اسلیپیج می‌توانند نتایج را به‌طور چشمگیری تغییر دهند.</p>" +
+          "<h3>۶. عدم مسئولیت در قبال ضررها</h3><p>MAHQuant مسئول ضررهای معاملاتی، معاملات از‌دست‌رفته، قطعی سیستم یا خرابی‌های اشخاص ثالث (صرافی‌ها، بروکرها، شبکه‌ها) نیست.</p>" +
+          "<h3>۷. دریافت مشاوره‌ی مستقل</h3><p>در صورت تردید، پیش از معامله با یک مشاور مالی دارای مجوز مشورت کنید.</p>" +
+          "<p style='margin-top:20px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:14px;'>با استفاده از محصولات MAHQuant تأیید می‌کنید که این افشا‌نامه را خوانده‌اید و ریسک‌های مربوطه را درک می‌کنید.</p>"
+      }
+    }
+  };
+  var legalLangs = { terms: (localStorage.getItem('MAHQ_LANG') || 'fa'), risk: (localStorage.getItem('MAHQ_LANG') || 'fa') };
+
+  function renderLegal(which){
+    var l = legalLangs[which];
+    var data = LEGAL[which][l];
+    el('legal' + (which==='terms'?'Terms':'Risk') + 'Title').textContent = data.title;
+    el('legal' + (which==='terms'?'Terms':'Risk') + 'Upd').textContent = data.upd;
+    el('legal' + (which==='terms'?'Terms':'Risk') + 'Body').innerHTML = data.body;
+    el('legal' + (which==='terms'?'Terms':'Risk') + 'Lang').textContent = (l==='fa') ? 'EN' : 'فا';
+  }
+  function openLegal(which){
+    legalLangs[which] = lang;
+    renderLegal(which);
+    el('legal' + (which==='terms'?'Terms':'Risk') + 'Bg').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLegal(which){
+    el('legal' + (which==='terms'?'Terms':'Risk') + 'Bg').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  window.openLegalModal = openLegal;
   /* ---------- INIT ---------- */
   function bindUI(){
     var tb = el('themeBtn'); if(tb) tb.addEventListener('click', toggleTheme);
@@ -636,7 +736,15 @@ section{padding:60px 0}
     var mc = el('modalClose'); if(mc) mc.addEventListener('click', closeModal);
     var mb = el('modalBg');
     if(mb) mb.addEventListener('click', function(e){ if(e.target===mb) closeModal(); });
-    document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ closeModal(); closeLegal('terms'); closeLegal('risk'); } });
+
+    /* Legal modals */
+    var tc = el('legalTermsClose'); if(tc) tc.addEventListener('click', function(){ closeLegal('terms'); });
+    var rc = el('legalRiskClose'); if(rc) rc.addEventListener('click', function(){ closeLegal('risk'); });
+    var tb = el('legalTermsBg'); if(tb) tb.addEventListener('click', function(e){ if(e.target===tb) closeLegal('terms'); });
+    var rb = el('legalRiskBg'); if(rb) rb.addEventListener('click', function(e){ if(e.target===rb) closeLegal('risk'); });
+    var tl = el('legalTermsLang'); if(tl) tl.addEventListener('click', function(){ legalLangs.terms = (legalLangs.terms==='fa')?'en':'fa'; renderLegal('terms'); });
+    var rl = el('legalRiskLang'); if(rl) rl.addEventListener('click', function(){ legalLangs.risk = (legalLangs.risk==='fa')?'en':'fa'; renderLegal('risk'); });
   }
   function boot(){
     applyTheme();
@@ -657,12 +765,31 @@ section{padding:60px 0}
 })();
 </script>
 
+<div class="legal-modal-bg" id="legalTermsBg">
+  <div class="legal-modal">
+    <button class="legal-modal-close" id="legalTermsClose">✕</button>
+    <button class="legal-switch" id="legalTermsLang">EN</button>
+    <h2 id="legalTermsTitle"></h2>
+    <div class="upd" id="legalTermsUpd"></div>
+    <div id="legalTermsBody"></div>
+  </div>
+</div>
+
+<div class="legal-modal-bg" id="legalRiskBg">
+  <div class="legal-modal">
+    <button class="legal-modal-close" id="legalRiskClose">✕</button>
+    <button class="legal-switch" id="legalRiskLang">EN</button>
+    <h2 id="legalRiskTitle"></h2>
+    <div class="upd" id="legalRiskUpd"></div>
+    <div id="legalRiskBody"></div>
+  </div>
+</div>
 <script src="js/gallery.js?v=3"></script>
 <script src="js/donate.js?v=3"></script>
 <script src="js/article-images.js?v=2"></script>
 <script src="js/products-full.js?v=5"></script>
 <script src="js/product-details.js?v=4"></script>
-<script src="js/footer.js?v=3"></script>
+<script src="js/footer.js?v=4"></script>
 
 </body>
 </html>
