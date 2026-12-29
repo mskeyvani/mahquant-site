@@ -20,15 +20,29 @@
 <div class="wrap">
   <div class="top-bar">
     <a href="index.html" class="logo"><img src="images/logo.png" alt="MAHQuant"> MAHQuant</a>
-    <a href="index.html" class="back">← Back to Home</a>
+    <a href="index.html" class="back" id="backLink">← Back to Home</a>
   </div>
   <iframe id="checkoutFrame" src="https://mskeyvani.github.io/mahquant-checkout/" title="MAHQuant Checkout"></iframe>
-  <script>
-  (function(){
-    var l = localStorage.getItem('MAHQ_LANG') || 'en';
-    document.getElementById('checkoutFrame').src = 'https://mskeyvani.github.io/mahquant-checkout/?lang=' + l;
-  })();
-  </script>
 </div>
+<script>
+(function(){
+  var l = localStorage.getItem('MAHQ_LANG') || 'en';
+  function shell(lang){
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang==='fa') ? 'rtl' : 'ltr';
+    document.getElementById('backLink').textContent = (lang==='fa') ? 'بازگشت به خانه' : '← Back to Home';
+  }
+  shell(l);
+  document.getElementById('checkoutFrame').src = 'https://mskeyvani.github.io/mahquant-checkout/?lang=' + l;
+  window.addEventListener('message', function(e){
+    if(e.origin !== 'https://mskeyvani.github.io') return;
+    var d = e.data;
+    if(d && d.type==='MAHQ_LANG' && (d.lang==='fa' || d.lang==='en')){
+      localStorage.setItem('MAHQ_LANG', d.lang);
+      shell(d.lang); /* فقط پوسته؛ iframe ریلود نمی‌شود تا پرداخت قطع نشود */
+    }
+  });
+})();
+</script>
 </body>
 </html>
