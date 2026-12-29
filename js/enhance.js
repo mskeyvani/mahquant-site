@@ -63,6 +63,20 @@ function init(){
     else if(mm.classList.contains('open')) placeMenu();
   });
 
+   /* ---------- 1.5) لید انگلیسیِ فشرده در موبایل (دوخطی) ---------- */
+  var leadEl=document.querySelector('.hero p.lead');
+  var LEAD_FULL_EN="We are a specialized research and development studio dedicated to building professional-grade tools for traders, quantitative analysts, and systematic investors.";
+  var LEAD_SHORT_EN="Professional-grade tools for traders, quantitative analysts & systematic investors.";
+  var mqNarrow=window.matchMedia('(max-width:640px)');
+  function fixLead(){
+    if(!leadEl||lang()!=='en') return;
+    var want=mqNarrow.matches?LEAD_SHORT_EN:LEAD_FULL_EN;
+    if(leadEl.textContent!==want) leadEl.textContent=want;
+  }
+  if(mqNarrow.addEventListener) mqNarrow.addEventListener('change',fixLead);
+  else if(mqNarrow.addListener) mqNarrow.addListener(fixLead);
+  fixLead();
+
   /* ---------- 2) نوار آمار واقعی ---------- */
   var strip=document.createElement('div'); strip.className='stat-strip';
   heroC.appendChild(strip);
@@ -123,7 +137,7 @@ function init(){
   /* هماهنگی با سوییچ زبان */
   var lb=el('langBtn');
   if(lb) lb.addEventListener('click',function(){
-    setTimeout(function(){ renderStats(); if(mm.classList.contains('open')) buildMenu(); },0);
+    setTimeout(function(){ renderStats(); fixLead(); if(mm.classList.contains('open')) buildMenu(); },0);
   });
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
