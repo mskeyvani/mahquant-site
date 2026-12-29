@@ -22,7 +22,13 @@
     <a href="index.html" class="logo"><img src="images/logo.png" alt="MAHQuant"> MAHQuant</a>
     <a href="index.html" class="back">← Back to Home</a>
   </div>
-  <iframe src="https://mskeyvani.github.io/mahquant-checkout/" title="MAHQuant Checkout"></iframe>
+  <iframe id="checkoutFrame" src="https://mskeyvani.github.io/mahquant-checkout/" title="MAHQuant Checkout"></iframe>
+  <script>
+  (function(){
+    var l = localStorage.getItem('MAHQ_LANG') || 'en';
+    document.getElementById('checkoutFrame').src = 'https://mskeyvani.github.io/mahquant-checkout/?lang=' + l;
+  })();
+  </script>
 </div>
 </body>
 </html>
