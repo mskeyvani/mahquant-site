@@ -1,7 +1,7 @@
 /* MAHQuant Analytics — first-party, cookieless, ~2KB. DNT honored. */
 (function(){
 "use strict";
-var ENDPOINT='https://script.google.com/macros/s/AKfycbxIYvqG_wliaP2hDo2k6TfJf_ICAQAPeFFdalEE8x9wjfnr7pVPhM2alqfB3SRV27fayQ/exec?view=dash&key=9f4c2a7e8b1d6f3a0c5e9b2d7f1a4c8e6b3d9f2a5c7e1b8d4f6a9c0e3b5d7f1a';
+var ENDPOINT='https://script.google.com/macros/s/AKfycbxIYvqG_wliaP2hDo2k6TfJf_ICAQAPeFFdalEE8x9wjfnr7pVPhM2alqfB3SRV27fayQ/exec';
 var SITE_KEY='mqsite';
 if(ENDPOINT.indexOf('PASTE_')===0) return;
 var h=location.hostname;
