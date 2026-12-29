@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, follow">
+<title>404 — Page Not Found | MAHQuant</title>
+<link rel="icon" type="image/png" href="/images/Favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0e1a;--card:#131826;--border:#1e2538;--text:#e6e8f0;--muted:#a0aabf;--gold:#d4af37;--cyan:#39d0d8;--green:#3ddc84}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;line-height:1.7}
+body.fa{font-family:'Vazirmatn','Inter',sans-serif}
+body::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 400px at 50% 30%,rgba(212,175,55,.14),transparent 70%),radial-gradient(500px 380px at 80% 80%,rgba(57,208,216,.08),transparent 70%),radial-gradient(460px 340px at 15% 75%,rgba(61,220,132,.07),transparent 70%);pointer-events:none}
+.p{position:absolute;bottom:-12px;border-radius:50%;opacity:0;animation:rise linear infinite;pointer-events:none}
+@keyframes rise{0%{transform:translateY(0);opacity:0}12%{opacity:.7}88%{opacity:.5}100%{transform:translateY(-105vh);opacity:0}}
+.p:nth-child(1){left:8%;width:5px;height:5px;background:var(--gold);animation-duration:11s}
+.p:nth-child(2){left:18%;width:3px;height:3px;background:var(--cyan);animation-duration:14s;animation-delay:2s}
+.p:nth-child(3){left:29%;width:6px;height:6px;background:var(--gold);animation-duration:9s;animation-delay:4s}
+.p:nth-child(4){left:41%;width:4px;height:4px;background:var(--green);animation-duration:13s;animation-delay:1s}
+.p:nth-child(5){left:52%;width:3px;height:3px;background:var(--gold);animation-duration:16s;animation-delay:5s}
+.p:nth-child(6){left:63%;width:5px;height:5px;background:var(--cyan);animation-duration:10s;animation-delay:3s}
+.p:nth-child(7){left:72%;width:4px;height:4px;background:var(--gold);animation-duration:12s;animation-delay:6s}
+.p:nth-child(8){left:83%;width:6px;height:6px;background:var(--green);animation-duration:15s;animation-delay:2.5s}
+.p:nth-child(9){left:91%;width:3px;height:3px;background:var(--gold);animation-duration:9.5s;animation-delay:4.5s}
+.p:nth-child(10){left:35%;width:4px;height:4px;background:var(--cyan);animation-duration:17s;animation-delay:7s}
+.card{position:relative;z-index:2;background:rgba(19,24,38,.82);border:1px solid var(--border);border-radius:20px;padding:48px 44px;max-width:560px;width:calc(100% - 40px);text-align:center;backdrop-filter:blur(10px);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.logo{width:56px;height:56px;object-fit:contain;margin-bottom:10px}
+.brand{color:var(--gold);font-weight:800;font-size:19px;letter-spacing:1px;margin-bottom:18px}
+.num{font-size:110px;font-weight:800;line-height:1;background:linear-gradient(100deg,var(--gold),#f5e6a8 45%,var(--gold) 70%,var(--cyan));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 5s ease-in-out infinite;margin-bottom:8px}
+@keyframes shine{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+h1{font-size:23px;font-weight:700;margin-bottom:10px}
+.sub{color:var(--muted);font-size:14.5px;margin-bottom:28px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 26px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:linear-gradient(135deg,#e3b62a,#c99711);color:#0a0e1a}
+.btn-gold:hover{box-shadow:0 10px 26px rgba(212,175,55,.3)}
+.btn-line{border:1.5px solid var(--gold);color:var(--gold)}
+.btn-line:hover{background:rgba(212,175,55,.1)}
+.foot{margin-top:26px;font-size:12.5px;color:var(--muted)}
+.foot a{color:var(--gold);text-decoration:none}
+.foot a:hover{text-decoration:underline}
+.lang{position:absolute;top:16px;inset-inline-end:16px;background:var(--card);border:1px solid var(--border);color:var(--gold);padding:6px 15px;border-radius:18px;cursor:pointer;font-weight:700;font-size:12.5px;font-family:inherit;z-index:3}
+.lang:hover{border-color:var(--gold)}
+@media(max-width:520px){.card{padding:36px 22px}.num{font-size:84px}h1{font-size:19px}}
+@media (prefers-reduced-motion: reduce){.p,.num{animation:none}}
+</style>
+</head>
+<body>
+<span class="p"></span><span class="p"></span><span class="p"></span><span class="p"></span><span class="p"></span>
+<span class="p"></span><span class="p"></span><span class="p"></span><span class="p"></span><span class="p"></span>
+<button class="lang" id="langBtn" type="button">فا</button>
+<div class="card">
+  <img class="logo" src="/images/logo.png" alt="MAHQuant">
+  <div class="brand">MAHQuant</div>
+  <div class="num">404</div>
+  <h1 id="tTitle">This page drifted off the chart</h1>
+  <p class="sub" id="tSub">The address may be mistyped, or the page has moved. Everything important is one click away.</p>
+  <div class="btns">
+    <a class="btn btn-gold" href="/" id="bHome">Back to Home</a>
+    <a class="btn btn-line" href="/#products" id="bProd">Products</a>
+    <a class="btn btn-line" href="/purchase.html" id="bBuy">Purchase</a>
+  </div>
+  <div class="foot"><span id="tHelp">Need help?</span> <a href="https://t.me/MAHQuantTradingSystem" target="_blank" rel="noopener">Telegram</a> · <a href="mailto:mahquant.trading@gmail.com">mahquant.trading@gmail.com</a></div>
+</div>
+<script>
+(function(){
+var T={
+ en:{title:"This page drifted off the chart",sub:"The address may be mistyped, or the page has moved. Everything important is one click away.",home:"Back to Home",prod:"Products",buy:"Purchase",help:"Need help?",doc:"404 — Page Not Found | MAHQuant"},
+ fa:{title:"این صفحه از چارت خارج شد",sub:"ممکن است آدرس اشتباه تایپ شده باشد یا صفحه جابه‌جا شده باشد. همه‌چیزِ مهم یک کلیک دورتر است.",home:"بازگشت به خانه",prod:"محصولات",buy:"خرید",help:"کمک می‌خواهید؟",doc:"۴۰۴ — صفحه پیدا نشد | MAHQuant"}
+};
+var lang;
+try{ lang=localStorage.getItem("MAHQ_LANG"); }catch(e){}
+if(lang!=="fa"&&lang!=="en") lang="en";
+function el(id){return document.getElementById(id);}
+function render(){
+ var x=T[lang];
+ document.documentElement.lang=lang;
+ document.documentElement.dir=(lang==="fa")?"rtl":"ltr";
+ document.body.classList.toggle("fa",lang==="fa");
+ document.title=x.doc;
+ el("langBtn").textContent=(lang==="fa")?"EN":"فا";
+ el("tTitle").textContent=x.title; el("tSub").textContent=x.sub;
+ el("bHome").textContent=x.home; el("bProd").textContent=x.prod; el("bBuy").textContent=x.buy;
+ el("tHelp").textContent=x.help;
+}
+el("langBtn").addEventListener("click",function(){ lang=(lang==="fa")?"en":"fa"; try{localStorage.setItem("MAHQ_LANG",lang);}catch(e){} render(); });
+render();
+})();
+</script>
+</body>
+</html>
