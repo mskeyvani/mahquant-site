@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,10 +7,10 @@
 <link rel="icon" type="image/png" href="images/Favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0e1a;--bg2:#0d1220;--card:#131826;--border:#1e2538;--text:#e6e8f0;--muted:#a0aabf;--gold:#d4af37;--gold2:#f5c518;--red:#ff5c5c;--green:#3ddc84}
+:root{--bg:#0a0e1a;--bg2:#0d1220;--card:#131826;--border:#1e2538;--text:#e6e8f0;--muted:#a0aabf;--gold:#d4af37;--red:#ff5c5c;--green:#3ddc84}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Vazirmatn','Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.8}
-body.en{font-family:'Inter',sans-serif}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.8}
+body.fa{font-family:'Vazirmatn','Inter',sans-serif}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1100px;margin:0 auto;padding:20px}
 .top{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--border);gap:12px}
@@ -24,38 +24,15 @@ a{color:inherit;text-decoration:none}
 h1{font-size:32px;margin:28px 0 8px;color:var(--gold);line-height:1.4}
 .sub{color:var(--muted);margin-bottom:14px}
 .join{color:var(--gold);font-weight:700}
-.banner{margin:26px 0;background:linear-gradient(135deg,var(--gold2),#e0a800);border-radius:18px;padding:34px;text-align:center;color:#0a0e1a;box-shadow:0 16px 40px rgba(245,197,24,.25)}
-.banner img{width:84px;height:84px;border-radius:12px;background:#0B1F3A;padding:6px}
-.banner h2{font-size:26px;margin:14px 0 4px;font-weight:800}
-.banner .fa-sub{font-size:15px;opacity:.85}
-.banner .date{margin-top:10px;font-size:14px;font-weight:600}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:22px 0}
-.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center}
-.stat .lbl{color:var(--muted);font-size:12.5px;margin-bottom:6px}
-.stat .val{font-size:20px;font-weight:800;direction:ltr}
-.stat .val.down{color:var(--red)}
+.live-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0 10px}
+.live-note{color:var(--green);font-size:13.5px;font-weight:600}
+.refresh-btn{background:var(--card);border:1px solid var(--border);color:var(--gold);padding:7px 16px;border-radius:8px;cursor:pointer;font-weight:700;font-size:13px;font-family:inherit}
+.refresh-btn:hover{border-color:var(--gold)}
+.gold-frame{background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin:0 0 22px}
+.gold-frame iframe{display:block;width:100%;height:1780px;border:0;background:var(--bg2)}
 .chart{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;height:480px;margin:22px 0}
-.rep{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px;margin:22px 0}
-.rep h3{color:var(--gold);font-size:19px;margin:22px 0 10px}
-.rep h3:first-child{margin-top:0}
-.rep p{color:var(--text);margin-bottom:10px}
-.rep b{color:var(--gold)}
-.levels{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:14px 0}
-.lv{border:1px solid var(--border);border-radius:12px;padding:16px}
-.lv h4{font-size:15px;margin-bottom:10px}
-.lv.res h4{color:var(--red)}.lv.sup h4{color:var(--green)}
-.lv .row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--border);direction:ltr;font-weight:600}
-.lv .row:last-child{border-bottom:0}
-.scen{border:1px solid var(--border);border-radius:12px;padding:16px;margin:12px 0}
-.scen.bull{border-inline-start:4px solid var(--green)}
-.scen.bear{border-inline-start:4px solid var(--red)}
-.scen h4{font-size:16px;margin-bottom:8px}
-.scen .zones{color:var(--muted);font-size:14px;margin-top:8px}
-.scen .zones b{color:var(--green)}
-.scen.bear .zones b{color:var(--red)}
-.warn{color:var(--red);font-size:14px;margin-top:16px;text-align:center}
 .btn{display:inline-block;margin:18px 0;padding:12px 26px;background:var(--gold);color:#0a0e1a;font-weight:700;border-radius:9px}
-@media(max-width:700px){.levels{grid-template-columns:1fr}h1{font-size:25px}}
+@media(max-width:700px){h1{font-size:25px}.gold-frame iframe{height:2500px}}
 </style>
 </head>
 <body>
@@ -63,49 +40,59 @@ h1{font-size:32px;margin:28px 0 8px;color:var(--gold);line-height:1.4}
   <div class="top">
     <a href="index.html" class="logo"><img src="images/logo.png" alt="MAHQuant"> MAHQuant</a>
     <div class="right">
-      <button class="tbtn" id="gLang">EN</button>
-      <a href="index.html" class="back" id="gBack">← بازگشت</a>
+      <button class="tbtn" id="gLang">فا</button>
+      <a href="index.html" class="back" id="gBack">← Back</a>
     </div>
   </div>
 
   <div class="yt-row">
-    <a id="ytBtn" class="yt-btn" href="https://www.youtube.com/watch?v=V0l-G_qxDUQ" target="_blank" rel="noopener">
-      ▶ <span id="ytLabel">تماشای ویدیو تحلیل طلا</span>
+    <a id="ytBtn" class="yt-btn" href="https://www.youtube.com/watch?v=zHz6drR3ReU" target="_blank" rel="noopener">
+      ▶ <span id="ytLabel">Watch Daily Gold Analysis</span>
     </a>
   </div>
 
-  <h1 id="gTitle">تحلیل روزانه طلا و بینش بازار | MAHQuant</h1>
-  <p class="sub" id="gSub">بینش دقیق تکنیکال و فاندامنتال روزانه بازار طلا (XAU/USD)، شامل سطوح کلیدی حمایت/مقاومت و سناریوهای هوشمند معاملاتی موتور MAHQuant. گزارش کامل روزانه را در کانال تلگرام دریافت کنید.</p>
-  <a class="join" href="https://t.me/MAHQuantDailyGoldAnalysis" target="_blank" rel="noopener">📱 <span id="gJoin">عضویت در کانال دیلی گلد</span></a>
+  <h1 id="gTitle">Daily Gold Analysis & Market Insights | MAHQuant</h1>
+  <p class="sub" id="gSub"></p>
+  <a class="join" href="https://t.me/MAHQuantDailyGoldAnalysis" target="_blank" rel="noopener">📱 <span id="gJoin"></span></a>
 
-  <div class="banner">
-    <img src="images/logo.png" alt="MAHQuant">
-    <h2 id="bTitle">MAHQuant Daily Gold Analysis</h2>
-    <div class="fa-sub" id="bSub">تحلیل روزانه طلا</div>
-    <div class="date" id="bDate"></div>
+  <div class="live-row">
+    <span class="live-note" id="liveNote"></span>
+    <button class="refresh-btn" id="refreshBtn"></button>
+  </div>
+  <div class="gold-frame">
+    <iframe id="goldFrame" title="MAHQuant Daily Gold Analysis — live report" src=""></iframe>
   </div>
 
-  <div class="stats" id="gStats"></div>
   <div class="chart"><div id="tv_gold" style="height:100%"></div></div>
-  <div class="rep" id="gReport"></div>
-  <p class="warn" id="gWarn"></p>
-  <a class="btn" id="gTgBtn" href="https://t.me/MAHQuantDailyGoldAnalysis" target="_blank" rel="noopener">کانال دیلی گلد در تلگرام</a>
+  <a class="btn" id="gTgBtn" href="https://t.me/MAHQuantDailyGoldAnalysis" target="_blank" rel="noopener"></a>
 </div>
 
-<script src="js/gold-report.js?v=1"></script>
 <script src="https://s3.tradingview.com/tv.js"></script>
 <script>
 (function(){
-  var G=window.GOLD;
-  var lang=localStorage.getItem('MAHQ_LANG')||'fa';
+  var BASE='https://script.google.com/macros/s/AKfycbzprdUyCtKmLUK8ODB5_sFaA7hS5jjDpLP-Uu9pYonoeuF9zGTUYocohBMvbiLAnZdg/exec';
+  var lang=localStorage.getItem('MAHQ_LANG')||'en';
   var L={
-    en:{title:"Daily Gold Analysis & Market Insights | MAHQuant",sub:"Access precise daily technical and fundamental insights for the Gold (XAU/USD) market, featuring key support/resistance levels and smart trading scenarios powered by the MAHQuant engine. Stay ahead of the market and receive your comprehensive daily report directly in our Telegram channel.",join:"Join the Daily Gold channel",back:"← Back",bSub:"Daily Gold Analysis",current:"Current Price",change:"Change",high:"Today's High",low:"Today's Low",pivot:"Daily Pivot",intro:"🌸 Introduction",fund:"🌍 Fundamental Context",levels:"📍 Key Levels",res:"🔴 Resistances",sup:"🟢 Supports",scen:"📌 Scenarios",bull:"📈 Bullish Scenario",bear:"📉 Bearish Scenario",safeBuy:"✅ Safe BUY Zones:",safeSell:"✅ Safe SELL Zones:",tg:"Daily Gold channel on Telegram",ytLabel:"Watch Daily Gold Analysis",ytEn:"https://www.youtube.com/watch?v=zHz6drR3ReU",ytFa:"https://www.youtube.com/watch?v=V0l-G_qxDUQ"},
-    fa:{title:"تحلیل روزانه طلا و بینش بازار | MAHQuant",sub:"بینش دقیق تکنیکال و فاندامنتال روزانه بازار طلا (XAU/USD)، شامل سطوح کلیدی حمایت/مقاومت و سناریوهای هوشمند معاملاتی موتور MAHQuant. جلوتر از بازار بمانید و گزارش کامل روزانه را در کانال تلگرام دریافت کنید.",join:"عضویت در کانال دیلی گلد",back:"← بازگشت",bSub:"تحلیل روزانه طلا",current:"قیمت فعلی",change:"تغییر",high:"سقف امروز",low:"کف امروز",pivot:"پیوت روزانه",intro:"🌸 مقدمه",fund:"🌍 زمینه فاندامنتال",levels:"📍 سطوح کلیدی",res:"🔴 مقاومت‌ها",sup:"🟢 حمایت‌ها",scen:"📌 سناریوها",bull:"📈 سناریوی صعودی",bear:"📉 سناریوی نزولی",safeBuy:"✅ نواحی امن خرید:",safeSell:"✅ نواحی امن فروش:",tg:"کانال دیلی گلد در تلگرام",ytLabel:"تماشای ویدیو تحلیل طلا",ytEn:"https://www.youtube.com/watch?v=zHz6drR3ReU",ytFa:"https://www.youtube.com/watch?v=V0l-G_qxDUQ"}
+    en:{title:"Daily Gold Analysis & Market Insights | MAHQuant",
+        sub:"Access precise daily technical and fundamental insights for the Gold (XAU/USD) market, featuring key support/resistance levels and smart trading scenarios powered by the MAHQuant engine. Stay ahead of the market and receive your comprehensive daily report directly in our Telegram channel.",
+        join:"Join the Daily Gold channel",back:"← Back",
+        note:"🟢 Live report — updates on every page refresh",refresh:"🔄 Refresh report",
+        tg:"Daily Gold channel on Telegram",ytLabel:"Watch Daily Gold Analysis",
+        yt:"https://www.youtube.com/watch?v=zHz6drR3ReU"},
+    fa:{title:"تحلیل روزانه طلا و بینش بازار | MAHQuant",
+        sub:"بینش دقیق تکنیکال و فاندامنتال روزانه بازار طلا (XAU/USD)، شامل سطوح کلیدی حمایت/مقاومت و سناریوهای هوشمند معاملاتی موتور MAHQuant. جلوتر از بازار بمانید و گزارش کامل روزانه را در کانال تلگرام دریافت کنید.",
+        join:"عضویت در کانال دیلی گلد",back:"← بازگشت",
+        note:"🟢 گزارش زنده — با هر بار رفرش صفحه به‌روز می‌شود",refresh:"🔄 رفرش گزارش",
+        tg:"کانال دیلی گلد در تلگرام",ytLabel:"تماشای ویدیو تحلیل طلا",
+        yt:"https://www.youtube.com/watch?v=V0l-G_qxDUQ"}
   };
   function el(id){return document.getElementById(id);}
+  function loadFrame(){
+    el('goldFrame').src=BASE+'?lang='+lang+'&t='+Date.now();
+  }
   function render(){
-    var t=L[lang], r=G[lang];
-    document.body.classList.toggle('en',lang==='en');
+    var t=L[lang];
+    document.body.classList.toggle('fa',lang==='fa');
     document.documentElement.lang=lang;
     document.documentElement.dir=(lang==='fa')?'rtl':'ltr';
     el('gLang').textContent=(lang==='fa')?'EN':'فا';
@@ -113,30 +100,16 @@ h1{font-size:32px;margin:28px 0 8px;color:var(--gold);line-height:1.4}
     el('gSub').textContent=t.sub;
     el('gJoin').textContent=t.join;
     el('gBack').textContent=t.back;
-    el('bSub').textContent=t.bSub;
-    el('bDate').textContent=G.date[lang];
     el('gTgBtn').textContent=t.tg;
-    el('gWarn').textContent='⚠️ '+r.warn;
+    el('liveNote').textContent=t.note;
+    el('refreshBtn').textContent=t.refresh;
     el('ytLabel').textContent=t.ytLabel;
-    el('ytBtn').href=(lang==='en')?t.ytEn:t.ytFa;
-    el('gStats').innerHTML=
-      '<div class="stat"><div class="lbl">'+t.current+'</div><div class="val">'+G.stats.current+'</div></div>'
-     +'<div class="stat"><div class="lbl">'+t.change+'</div><div class="val down">'+G.stats.change+'</div></div>'
-     +'<div class="stat"><div class="lbl">'+t.high+'</div><div class="val">'+G.stats.high+'</div></div>'
-     +'<div class="stat"><div class="lbl">'+t.low+'</div><div class="val">'+G.stats.low+'</div></div>'
-     +'<div class="stat"><div class="lbl">'+t.pivot+'</div><div class="val">'+G.stats.pivot+'</div></div>';
-    var res='',sup='';
-    for(var i=0;i<3;i++){ res+='<div class="row"><span>R'+(i+1)+'</span><span>'+G.r[i]+'</span></div>'; sup+='<div class="row"><span>S'+(i+1)+'</span><span>'+G.s[i]+'</span></div>'; }
-    el('gReport').innerHTML=
-      '<h3>'+t.intro+'</h3><p>'+r.intro+'</p>'
-     +'<h3>'+t.fund+'</h3><p>'+r.fund+'</p>'
-     +'<h3>'+t.levels+'</h3><div class="levels"><div class="lv res"><h4>'+t.res+'</h4>'+res+'</div><div class="lv sup"><h4>'+t.sup+'</h4>'+sup+'</div></div>'
-     +'<h3>'+t.scen+'</h3>'
-     +'<div class="scen bull"><h4>'+t.bull+'</h4><p>'+r.bull+'</p><div class="zones">'+t.safeBuy+' <b>'+r.bullZones+'</b></div></div>'
-     +'<div class="scen bear"><h4>'+t.bear+'</h4><p>'+r.bear+'</p><div class="zones">'+t.safeSell+' <b>'+r.bearZones+'</b></div></div>';
+    el('ytBtn').href=t.yt;
+    loadFrame();
   }
   render();
   el('gLang').addEventListener('click',function(){ lang=(lang==='fa')?'en':'fa'; localStorage.setItem('MAHQ_LANG',lang); render(); });
+  el('refreshBtn').addEventListener('click',loadFrame);
   new TradingView.widget({autosize:true,symbol:"OANDA:XAUUSD",interval:"60",timezone:"Etc/UTC",theme:"dark",style:"1",locale:"en",toolbar_bg:"#0d1220",enable_publishing:false,allow_symbol_change:true,container_id:"tv_gold"});
 })();
 </script>
