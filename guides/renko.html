@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Is Renko & How to Extract Valid Signals — MAHQuant Guide</title>
+<meta name="description" content="Renko charts ignore time and filter market noise. Learn brick size, valid lower/upper shadows, ATR filtering, and how Renko Shadow Master Pro generates precise BUY/SELL signals with automatic Entry, Stop Loss and 3 Take-Profits.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0a0e1a">
+<link rel="canonical" href="https://mahquant.com/guides/renko">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MAHQuant">
+<meta property="og:title" content="What Is Renko & How to Extract Valid Signals">
+<meta property="og:description" content="Brick mechanics, valid shadows, ATR filters and precise BUY/SELL signals — a complete practical Renko guide by MAHQuant.">
+<meta property="og:url" content="https://mahquant.com/guides/renko">
+<meta property="og:image" content="https://mahquant.com/images/logo-large.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fa_IR">
+<meta property="article:published_time" content="2026-07-26">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/images/Favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"What Is Renko & How to Extract Valid Signals","description":"Renko charts ignore time and filter market noise. Learn brick size, valid shadows, ATR filtering and precise BUY/SELL signals with Renko Shadow Master Pro.","image":"https://mahquant.com/images/logo-large.png","datePublished":"2026-07-26","dateModified":"2026-12-30","inLanguage":"en","articleSection":"Trading Education","keywords":"Renko, Renko chart, brick size, shadow signals, ATR filter, BUY SELL signals, Renko Shadow Master Pro, TradingView","author":{"@type":"Organization","name":"MAHQuant Trading System","url":"https://mahquant.com/"},"publisher":{"@type":"Organization","name":"MAHQuant Trading System","logo":{"@type":"ImageObject","url":"https://mahquant.com/images/logo-large.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://mahquant.com/guides/renko"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mahquant.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://mahquant.com/#blog"},{"@type":"ListItem","position":3,"name":"Renko Guide","item":"https://mahquant.com/guides/renko"}]}
+</script>
+<script>
+/* زبان و تم را قبل از رندر اعمال کن تا پرش نداشته باشیم */
+try{
+  if(localStorage.getItem('MAHQ_LANG')==='fa'){document.documentElement.lang='fa';document.documentElement.dir='rtl';document.documentElement.classList.add('fa');}
+  if(localStorage.getItem('MAHQ_THEME')==='light'){document.documentElement.classList.add('light');}
+}catch(e){}
+</script>
+<style>
+:root{--bg:#0a0e1a;--bg2:#0d1220;--card:#131826;--border:#1e2538;--text:#e6e8f0;--muted:#a0aabf;--gold:#d4af37;--gold-soft:rgba(212,175,55,.14);--bull:#3ddc84;--bear:#ff5c5c;--amber:#f0b429;--cyan:#39d0d8;--violet:#a78bfa}
+html.light{--bg:#f7f8fb;--bg2:#eef1f6;--card:#fff;--border:#dde3ec;--text:#1a2035;--muted:#5a6478;--gold:#a8860b;--gold-soft:rgba(168,134,11,.10);--bull:#0a7a2f;--bear:#c62828;--amber:#9a6b00;--cyan:#0e7490;--violet:#6d5bd0}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.85;transition:background .35s,color .35s;overflow-x:hidden}
+html.fa body{font-family:'Vazirmatn','Inter',sans-serif}
+a{color:inherit;text-decoration:none}
+[id]{scroll-margin-top:96px}
+::selection{background:var(--gold);color:#0a0e1a}
+*{scrollbar-width:thin;scrollbar-color:var(--gold) var(--bg2)}
+*::-webkit-scrollbar{width:10px;height:8px}
+*::-webkit-scrollbar-track{background:var(--bg2)}
+*::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold),#c99711);border-radius:8px;border:2px solid var(--bg2)}
+*::-webkit-scrollbar-thumb:hover{background:var(--cyan)}
+
+#readProgress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--cyan) 60%,var(--bull));z-index:1002;box-shadow:0 0 12px rgba(212,175,55,.5)}
+.aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(640px 380px at 12% -4%,rgba(212,175,55,.13),transparent 65%),radial-gradient(560px 360px at 92% 12%,rgba(57,208,216,.10),transparent 65%),radial-gradient(700px 420px at 55% 112%,rgba(61,220,132,.08),transparent 68%),radial-gradient(460px 300px at 78% 78%,rgba(167,139,250,.07),transparent 70%)}
+.aurora::after{content:"";position:absolute;inset:-30%;background:conic-gradient(from 0deg,transparent 0deg,rgba(212,175,55,.06) 70deg,transparent 140deg,rgba(57,208,216,.05) 220deg,transparent 300deg);animation:aur 60s linear infinite}
+@keyframes aur{to{transform:rotate(360deg)}}
+html.light .aurora{opacity:.6}
+
+.nav{position:sticky;top:0;z-index:1000;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-in{max-width:1160px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--gold);font-weight:800;font-size:19px;letter-spacing:.5px}
+.logo img{width:38px;height:38px;object-fit:contain}
+.nav-guides{color:var(--muted);font-size:13.5px;font-weight:600}
+.nav-guides:hover{color:var(--gold)}
+.nav-sp{flex:1}
+.tbtn{background:var(--card);border:1px solid var(--border);color:var(--gold);padding:7px 14px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:700;font-family:inherit;transition:border-color .2s}
+.tbtn:hover{border-color:var(--gold)}
+.nav-cta{background:linear-gradient(135deg,#e3b62a,#c99711);color:#0a0e1a;padding:8px 16px;border-radius:9px;font-weight:800;font-size:13.5px;white-space:nowrap;transition:transform .2s,box-shadow .2s}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(212,175,55,.35)}
+
+.hero{max-width:1160px;margin:0 auto;padding:52px 22px 26px}
+.crumbs{font-size:12.5px;color:var(--muted);margin-bottom:18px;display:flex;gap:8px;flex-wrap:wrap}
+.crumbs a:hover{color:var(--gold)}
+.crumbs b{color:var(--gold);font-weight:600}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 45%,var(--border));background:var(--gold-soft);padding:6px 14px;border-radius:20px;margin-bottom:16px}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(212,175,55,.18)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:36px;align-items:center}
+h1{font-size:clamp(28px,4.4vw,42px);font-weight:800;line-height:1.25;margin-bottom:14px}
+h1 .hl{background:linear-gradient(100deg,var(--gold),#f5e6a8 55%,var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+html.light h1 .hl{background-image:linear-gradient(100deg,#8a6d08,#c9a227 55%,#8a6d08)}
+.stand{color:var(--muted);font-size:16px;max-width:60ch;margin-bottom:18px}
+.meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.meta .chip{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:5px 13px}
+.meta .chip i{width:7px;height:7px;border-radius:50%;background:var(--cyan)}
+.meta .chip.lv i{background:var(--bull)}
+.copybtn{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--border);color:var(--gold);border-radius:18px;padding:5px 14px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:border-color .2s}
+.copybtn:hover{border-color:var(--gold)}
+.hero-art{position:relative}
+.hero-art svg{width:100%;max-width:520px;display:block;margin:0 auto;filter:drop-shadow(0 18px 40px rgba(0,0,0,.35))}
+.bk{opacity:0;animation:bkIn .5s ease forwards}
+@keyframes bkIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.buyPulse{animation:bp 1.8s ease-in-out infinite;transform-origin:center}
+@keyframes bp{0%,100%{opacity:1}50%{opacity:.45}}
+
+.shell{max-width:1160px;margin:0 auto;padding:14px 22px 60px;display:grid;grid-template-columns:236px minmax(0,1fr);gap:44px;align-items:start}
+.toc{position:sticky;top:92px}
+.toc-t{font-size:11.5px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.toc a{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;font-size:13.5px;color:var(--muted);border:1px solid transparent;transition:all .2s;line-height:1.5}
+.toc a b{flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;background:var(--bg2);border:1px solid var(--border);color:var(--muted);transition:all .2s}
+.toc a:hover{color:var(--gold)}
+.toc a.on{color:var(--gold);background:var(--gold-soft);border-color:color-mix(in srgb,var(--gold) 40%,var(--border))}
+.toc a.on b{background:linear-gradient(135deg,#e3b62a,#c99711);border-color:transparent;color:#0a0e1a}
+
+.art{min-width:0}
+.art-fa{display:none}
+html.fa .art-en{display:none}
+html.fa .art-fa{display:block}
+.art section{margin-bottom:46px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+h2{font-size:24px;font-weight:800;color:var(--gold);margin-bottom:14px;display:flex;align-items:center;gap:12px;line-height:1.4}
+h2 .no{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--muted);border:1px solid var(--border);background:var(--bg2);border-radius:8px;padding:3px 9px;letter-spacing:1px}
+h3{font-size:17.5px;font-weight:700;margin:20px 0 8px;color:var(--text)}
+.art p{margin-bottom:13px;font-size:15.5px;color:var(--text)}
+.art p b,.art p strong{color:var(--gold)}
+.art ul,.art ol{margin:0 0 14px;padding-inline-start:22px}
+.art li{margin-bottom:7px;font-size:15px}
+.art li::marker{color:var(--gold)}
+code{font-family:Consolas,monospace;font-size:.92em;background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:1px 7px;direction:ltr;unicode-bidi:embed}
+.callout{background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 35%,var(--border));border-inline-start:4px solid var(--gold);border-radius:12px;padding:14px 18px;margin:16px 0;font-size:14.5px;line-height:1.9}
+.callout b{color:var(--gold)}
+.pairs{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.pair{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 16px;font-size:13px}
+.pair b{display:block;color:var(--gold);font-size:14px}
+.pair span{color:var(--muted)}
+.benefits{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:16px 0}
+.benefit{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:16px;transition:border-color .2s,transform .2s}
+.benefit:hover{border-color:var(--gold);transform:translateY(-3px)}
+.benefit i{display:inline-flex;width:34px;height:34px;border-radius:10px;align-items:center;justify-content:center;background:var(--gold-soft);color:var(--gold);margin-bottom:9px;font-style:normal;font-weight:800}
+.benefit b{display:block;font-size:14.5px;margin-bottom:4px}
+.benefit span{font-size:13px;color:var(--muted);line-height:1.7}
+.sig2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.sig{border-radius:14px;padding:18px;border:1px solid var(--border);background:var(--card);position:relative;overflow:hidden}
+.sig::before{content:"";position:absolute;top:0;left:0;right:0;height:3px}
+.sig.buy::before{background:linear-gradient(90deg,var(--bull),transparent)}
+.sig.sell::before{background:linear-gradient(90deg,var(--bear),transparent)}
+.sig .tag{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;border-radius:16px;padding:4px 13px;margin-bottom:10px}
+.sig.buy .tag{background:color-mix(in srgb,var(--bull) 14%,transparent);color:var(--bull);border:1px solid color-mix(in srgb,var(--bull) 40%,transparent)}
+.sig.sell .tag{background:color-mix(in srgb,var(--bear) 12%,transparent);color:var(--bear);border:1px solid color-mix(in srgb,var(--bear) 40%,transparent)}
+.sig svg{display:block;margin:6px 0 10px}
+.sig b{display:block;font-size:15px;margin-bottom:5px}
+.sig p{font-size:13.5px;color:var(--muted);margin:0}
+.tbl{overflow-x:auto;border:1px solid var(--border);border-radius:12px;margin:16px 0;background:var(--card)}
+.tbl table{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}
+.tbl th{background:var(--gold-soft);color:var(--gold);font-weight:700;text-align:start;padding:11px 16px;border-bottom:1px solid var(--border)}
+.tbl td{padding:10px 16px;border-bottom:1px solid var(--border);vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:nth-child(even) td{background:color-mix(in srgb,var(--bg2) 55%,transparent)}
+.steps{counter-reset:st}
+.stepc{position:relative;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-bottom:14px;padding-inline-start:64px}
+.stepc::before{counter-increment:st;content:counter(st);position:absolute;inset-inline-start:16px;top:18px;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#e3b62a,#c99711);color:#0a0e1a;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+html.fa .stepc::before{content:counter(st,persian)}
+.stepc h3{margin-top:0}
+.ticket{background:var(--card);border:1px solid color-mix(in srgb,var(--bull) 40%,var(--border));border-radius:16px;overflow:hidden;margin:18px 0;box-shadow:0 14px 34px rgba(0,0,0,.25)}
+html.light .ticket{box-shadow:0 14px 34px rgba(26,32,53,.1)}
+.ticket-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border);background:linear-gradient(90deg,color-mix(in srgb,var(--bull) 10%,transparent),transparent);flex-wrap:wrap}
+.ticket-h b{font-size:16px}
+.ticket-h .side{display:inline-flex;align-items:center;gap:7px;background:color-mix(in srgb,var(--bull) 15%,transparent);color:var(--bull);border:1px solid color-mix(in srgb,var(--bull) 45%,transparent);font-weight:800;font-size:12.5px;border-radius:16px;padding:4px 14px}
+.ticket-h small{color:var(--muted);font-size:12px}
+.ticket-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;background:var(--border)}
+.ticket-g div{background:var(--card);padding:13px 16px;text-align:center}
+.ticket-g span{display:block;font-size:11.5px;color:var(--muted);margin-bottom:3px}
+.ticket-g b{font-size:16.5px;font-family:Consolas,monospace;direction:ltr}
+.ticket-g .en b{color:var(--gold)}
+.ticket-g .sl b{color:var(--bear)}
+.ticket-g .tp b{color:var(--bull)}
+.timeline{margin:16px 0;padding-inline-start:6px}
+.tl{position:relative;padding-inline-start:26px;padding-bottom:14px;font-size:14.5px}
+.tl::before{content:"";position:absolute;inset-inline-start:5px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 3px color-mix(in srgb,var(--cyan) 22%,transparent)}
+.tl::after{content:"";position:absolute;inset-inline-start:9px;top:20px;bottom:-2px;width:1px;background:linear-gradient(180deg,var(--border),transparent)}
+.tl:last-child::after{display:none}
+.tl.hit::before{background:var(--bull);box-shadow:0 0 0 3px color-mix(in srgb,var(--bull) 25%,transparent)}
+.tl b{color:var(--gold)}
+.checks{display:grid;gap:10px;margin:16px 0}
+.check{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:13px 16px;font-size:14.5px}
+.check svg{flex:0 0 auto;color:var(--bull);margin-top:3px}
+.check b{color:var(--gold)}
+.pull{border-inline-start:4px solid var(--gold);background:var(--gold-soft);border-radius:12px;padding:18px 22px;font-size:16.5px;font-weight:600;font-style:italic;color:var(--text);margin:20px 0;line-height:1.9}
+
+.demo{background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;position:relative}
+.demo::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--cyan) 45%,var(--bull) 80%,var(--violet))}
+.demo-head{padding:18px 22px 4px}
+.demo-head h2{margin-bottom:6px}
+.demo-head p{font-size:13.5px;color:var(--muted);margin-bottom:4px}
+.simnote{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--amber);background:color-mix(in srgb,var(--amber) 10%,transparent);border:1px solid color-mix(in srgb,var(--amber) 35%,transparent);border-radius:14px;padding:3px 12px;margin:6px 0 4px}
+.simnote i{width:6px;height:6px;border-radius:50%;background:var(--amber)}
+.demo-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 22px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg2)}
+.ctl{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--muted);font-weight:600}
+.ctl output{color:var(--gold);font-weight:800;font-size:13px;min-width:58px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:150px;height:5px;border-radius:4px;background:linear-gradient(90deg,var(--gold),var(--cyan));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:var(--gold);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--gold);cursor:grab}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--gold);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--gold);cursor:grab}
+select{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-family:inherit;font-size:13px;cursor:pointer}
+select:focus{outline:none;border-color:var(--gold)}
+.tgl{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--border);color:var(--muted);border-radius:18px;padding:6px 13px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s}
+.tgl i{width:8px;height:8px;border-radius:50%;background:var(--border);transition:background .2s}
+.tgl.on{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 50%,var(--border))}
+.tgl.on i{background:var(--bull)}
+.dbtn{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:9px;padding:7px 14px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s}
+.dbtn:hover{border-color:var(--gold);color:var(--gold)}
+.dbtn.gold{background:linear-gradient(135deg,#e3b62a,#c99711);border-color:transparent;color:#0a0e1a}
+.dbtn.gold:hover{color:#0a0e1a;box-shadow:0 6px 16px rgba(212,175,55,.3)}
+.demo-stage{position:relative;height:290px;direction:ltr}
+.demo-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pdot{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--amber);transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 0 0 0 color-mix(in srgb,var(--amber) 50%,transparent);animation:pd 1.7s infinite}
+@keyframes pd{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--amber) 45%,transparent)}70%{box-shadow:0 0 0 12px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.demo-stats{display:flex;gap:10px;flex-wrap:wrap;padding:12px 22px;border-top:1px solid var(--border);font-size:12.5px;color:var(--muted)}
+.demo-stats b{color:var(--gold)}
+.demo-stats .gr b{color:var(--bull)}
+.demo-stats span{display:inline-flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:4px 13px}
+
+.cta-wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin:22px 0}
+.cta-card{background:var(--card);border:1px solid color-mix(in srgb,var(--gold) 45%,var(--border));border-radius:16px;padding:24px;position:relative;overflow:hidden}
+.cta-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--cyan))}
+.cta-card .ptag{display:inline-block;background:var(--gold-soft);color:var(--gold);font-size:11.5px;font-weight:800;border-radius:14px;padding:3px 12px;margin-bottom:10px;letter-spacing:.5px}
+.cta-card h3{margin:0 0 8px;font-size:19px}
+.cta-card p{font-size:14px;color:var(--muted);margin-bottom:16px}
+.cta-btn{display:inline-block;background:linear-gradient(135deg,#e3b62a,#c99711);color:#0a0e1a;font-weight:800;font-size:14px;padding:12px 24px;border-radius:10px;transition:transform .2s,box-shadow .2s}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(212,175,55,.35)}
+.cta-btn.line{background:transparent;border:1.5px solid var(--bull);color:var(--bull)}
+.cta-btn.line:hover{background:color-mix(in srgb,var(--bull) 10%,transparent);box-shadow:none}
+.cta-card.free{border-color:color-mix(in srgb,var(--bull) 40%,var(--border))}
+.cta-card.free::before{background:linear-gradient(90deg,var(--bull),transparent)}
+.cta-card.free .ptag{background:color-mix(in srgb,var(--bull) 12%,transparent);color:var(--bull)}
+.support{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:18px 22px;margin-top:4px}
+.support b{color:var(--gold);display:block;margin-bottom:10px;font-size:15px}
+.support ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.support li{display:flex;gap:10px;align-items:center;font-size:14px}
+.support li i{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.support a{color:var(--gold);text-decoration:underline}
+.moreguides{display:flex;justify-content:space-between;align-items:center;gap:14px;background:var(--card);border:1px dashed color-mix(in srgb,var(--gold) 45%,var(--border));border-radius:14px;padding:16px 22px;margin-top:26px;flex-wrap:wrap}
+.moreguides span{font-size:14.5px;color:var(--muted)}
+.moreguides a{color:var(--gold);font-weight:800;font-size:14px}
+.moreguides a:hover{text-decoration:underline}
+
+footer{border-top:1px solid var(--border);padding:34px 22px;text-align:center;color:var(--muted);font-size:13px}
+footer img{width:44px;height:44px;object-fit:contain;margin-bottom:8px}
+.f-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:10px 0}
+.f-links a{color:var(--gold);font-weight:600}
+.f-links a:hover{text-decoration:underline}
+#toTop{position:fixed;bottom:24px;inset-inline-end:24px;width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--gold);color:var(--gold);cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:all .25s;z-index:900;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{transform:translateY(-3px)}
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--card);border:1px solid var(--bull);color:var(--bull);font-weight:700;font-size:13.5px;padding:10px 22px;border-radius:24px;opacity:0;pointer-events:none;transition:all .25s;z-index:1001;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.ent{opacity:0;transform:translateY(18px);animation:entIn .7s ease forwards}
+.ent.d1{animation-delay:.08s}.ent.d2{animation-delay:.16s}.ent.d3{animation-delay:.24s}.ent.d4{animation-delay:.34s}
+@keyframes entIn{to{opacity:1;transform:none}}
+
+@media(max-width:980px){
+.hero-grid{grid-template-columns:1fr}
+.hero-art{order:-1}
+.hero-art svg{max-width:420px}
+.shell{grid-template-columns:1fr;gap:20px}
+.toc{position:static;display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+.toc-t{display:none}
+.toc a{flex:0 0 auto;border:1px solid var(--border);background:var(--card);border-radius:18px;padding:7px 14px;font-size:12.5px}
+.toc a b{display:none}
+.cta-wrap{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+.nav-in{padding:10px 14px;gap:10px}
+.nav-guides{display:none}
+.logo span{display:none}
+.hero{padding:34px 16px 18px}
+.shell{padding:8px 16px 46px}
+h2{font-size:20px}
+.sig2{grid-template-columns:1fr}
+.demo-stage{height:230px}
+.demo-bar{gap:10px;padding:12px 14px}
+input[type=range]{width:110px}
+.stepc{padding-inline-start:56px}
+}
+@media (prefers-reduced-motion: reduce){
+.aurora::after,.bk,.buyPulse,.pdot,.ent{animation:none!important}
+.bk,.ent{opacity:1;transform:none}
+.rv{opacity:1;transform:none;transition:none}
+html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div id="readProgress"></div>
+<div class="aurora" aria-hidden="true"></div>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a href="/" class="logo"><img src="/images/logo.png" alt="MAHQuant"><span>MAHQuant</span></a>
+    <a href="/index.html#blog" class="nav-guides" data-i18n="allGuides"></a>
+    <div class="nav-sp"></div>
+    <button class="tbtn" id="langBtn" type="button">فا</button>
+    <button class="tbtn" id="themeBtn" type="button">☀</button>
+    <a class="nav-cta" href="https://www.tradingview.com/script/TH5tHnT3-MAHQuant-IND-RenkoShadow-v1-0/" target="_blank" rel="noopener" data-i18n="navCta"></a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="crumbs ent"><a href="/" data-i18n="home"></a><span>/</span><a href="/index.html#blog" data-i18n="guides"></a><span>/</span><b data-i18n="crumb"></b></div>
+  <div class="hero-grid">
+    <div>
+      <span class="kicker ent d1"><i></i><span data-i18n="kicker"></span></span>
+      <h1 class="ent d2 art-en">What Is <span class="hl">Renko</span> &amp; How to Extract Valid Signals</h1>
+      <h1 class="ent d2 art-fa"><span class="hl">رنکو</span> چیست و چگونه سیگنال معتبر استخراج کنیم</h1>
+      <p class="stand ent d3 art-en">Renko removes time and noise from your chart. Learn brick mechanics, valid shadows and ATR filtering — then see how Renko Shadow Master Pro turns them into precise BUY/SELL signals with automatic Entry, Stop Loss and 3 Take-Profits.</p>
+      <p class="stand ent d3 art-fa">رنکو زمان و نویز را از چارت شما حذف می‌کند. مکانیک آجرها، سایه‌های معتبر و فیلتر ATR را یاد بگیرید — و ببینید Renko Shadow Master Pro چطور آن‌ها را به سیگنال‌های دقیق BUY/SELL با ورود، حد ضرر و ۳ حد سود خودکار تبدیل می‌کند.</p>
+      <div class="meta ent d4">
+        <span class="chip"><i></i><span data-i18n="date"></span></span>
+        <span class="chip"><i></i><span data-i18n="read"></span></span>
+        <span class="chip lv"><i></i><span data-i18n="level"></span></span>
+        <button class="copybtn" id="copyLink" type="button"><svg viewBox="0 0 24 24" width="13" height="13"><path fill="currentColor" d="M3.9 12a3.1 3.1 0 0 1 3.1-3.1h4V7H7a5 5 0 0 0 0 10h4v-1.9H7A3.1 3.1 0 0 1 3.9 12zM8 13h8v-2H8v2zm9-6h-4v1.9h4a3.1 3.1 0 0 1 0 6.2h-4V17h4a5 5 0 0 0 0-10z"/></svg><span data-i18n="copy"></span></button>
+      </div>
+    </div>
+    <div class="hero-art ent d3" id="heroArt" aria-hidden="true">
+      <svg viewBox="0 0 330 205" fill="none">
+        <line x1="10" y1="190" x2="320" y2="190" stroke="var(--border)" stroke-width="1"/>
+        <line x1="10" y1="120" x2="320" y2="120" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 6"/>
+        <line x1="10" y1="50" x2="320" y2="50" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 6"/>
+        <rect class="bk" style="animation-delay:.05s" x="30"  y="150" width="24" height="24" rx="3" fill="var(--bull)" opacity=".9"/>
+        <rect class="bk" style="animation-delay:.12s" x="56"  y="124" width="24" height="24" rx="3" fill="var(--bull)" opacity=".9"/>
+        <rect class="bk" style="animation-delay:.19s" x="82"  y="98"  width="24" height="24" rx="3" fill="var(--bull)" opacity=".9"/>
+        <rect class="bk" style="animation-delay:.26s" x="108" y="72"  width="24" height="24" rx="3" fill="var(--bull)" opacity=".9"/>
+        <rect class="bk" style="animation-delay:.33s" x="134" y="98"  width="24" height="24" rx="3" fill="var(--bear)" opacity=".85"/>
+        <rect class="bk" style="animation-delay:.40s" x="160" y="124" width="24" height="24" rx="3" fill="var(--bear)" opacity=".85"/>
+        <line class="bk" style="animation-delay:.5s" x1="198" y1="122" x2="198" y2="170" stroke="var(--amber)" stroke-width="2.5" stroke-linecap="round"/>
+        <circle class="bk" style="animation-delay:.5s" cx="198" cy="170" r="3.5" fill="var(--amber)"/>
+        <rect class="bk" style="animation-delay:.58s" x="186" y="98" width="24" height="24" rx="3" fill="var(--bull)"/>
+        <rect class="bk" style="animation-delay:.66s" x="212" y="72" width="24" height="24" rx="3" fill="var(--bull)" opacity=".9"/>
+        <rect class="bk" style="animation-delay:.74s" x="238" y="46" width="24" height="24" rx="3" fill="var(--bull)" opacity=".9"/>
+        <rect class="bk" style="animation-delay:.82s" x="264" y="20" width="24" height="24" rx="3" fill="var(--bull)" opacity=".75"/>
+        <g class="buyPulse">
+          <rect x="176" y="180" width="44" height="19" rx="9.5" fill="var(--bull)"/>
+          <text x="198" y="193.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" fill="#06281a">BUY</text>
+        </g>
+        <text x="316" y="16" text-anchor="end" font-family="Inter,sans-serif" font-size="8.5" letter-spacing="2" fill="var(--muted)" opacity=".7">RENKO</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="toc" id="toc">
+    <div class="toc-t" data-i18n="tocT"></div>
+  </aside>
+
+  <main class="art">
+
+    <!-- ══════════ بخش اول — انگلیسی ══════════ -->
+    <div class="art-en" id="artEn1">
+      <section id="en-intro" class="rv">
+        <h2><span class="no">01</span>Introduction</h2>
+        <p>Have you ever looked at a chart and seen a thousand candles — none of which mean anything? Market noise, meaningless candles, and false signals everywhere?</p>
+        <p>The solution is the <strong>Renko chart</strong>. Unlike traditional candlestick charts, Renko <strong>ignores time</strong> and is built purely on <strong>price movement</strong>. A new brick forms only when price has moved by a defined amount.</p>
+        <p>The result: a clean chart, free of noise, with clearer signals.</p>
+      </section>
+
+      <section id="en-what" class="rv">
+        <h2><span class="no">02</span>What Is Renko?</h2>
+        <p>Renko is a chart type built from price movement, not time. Its rules are simple:</p>
+        <ul>
+          <li>A new brick forms <strong>only</strong> when price moves by the <code>brick size</code></li>
+          <li>Bricks are always drawn at a 45° angle</li>
+          <li>Green bricks are bullish; red bricks are bearish</li>
+          <li>Time has no meaning on this chart at all</li>
+        </ul>
+        <div class="callout"><b>Example — brick size 10 pips:</b> price moves from 1.1000 to 1.1010 → a new green brick. It reaches 1.1020 → another green brick. It pulls back to 1.1015 → <b>no brick forms</b>, because price only moved 5 pips.</div>
+        <h3>Typical brick sizes per market</h3>
+        <div class="pairs">
+          <div class="pair"><b>EURUSD</b><span>5–10 pips</span></div>
+          <div class="pair"><b>XAUUSD (Gold)</b><span>$1–2</span></div>
+          <div class="pair"><b>BTCUSD</b><span>$50–100</span></div>
+        </div>
+      </section>
+
+      <section id="en-why" class="rv">
+        <h2><span class="no">03</span>Why Renko Is Great for Signals</h2>
+        <div class="benefits">
+          <div class="benefit"><i>1</i><b>Noise removal</b><span>Meaningless candles and small fluctuations disappear from view.</span></div>
+          <div class="benefit"><i>2</i><b>Obvious trends</b><span>Same-colored brick runs make the trend instantly readable.</span></div>
+          <div class="benefit"><i>3</i><b>Cleaner levels</b><span>Support and resistance become cleaner and more reliable.</span></div>
+          <div class="benefit"><i>4</i><b>Precise signals</b><span>Entries and exits are identified with far more clarity.</span></div>
+        </div>
+      </section>
+
+      <section id="en-shadows" class="rv">
+        <h2><span class="no">04</span>Shadows — the Key to Valid Signals</h2>
+        <p>A shadow in Renko means price made a meaningful move — but <strong>not enough to complete a full brick</strong>. That failed move is information:</p>
+        <div class="sig2">
+          <div class="sig buy">
+            <span class="tag">● BUY signal</span>
+            <svg viewBox="0 0 120 74" width="120" height="74"><rect x="46" y="8" width="26" height="26" rx="3" fill="var(--bull)"/><line x1="59" y1="34" x2="59" y2="62" stroke="var(--amber)" stroke-width="2.5" stroke-linecap="round"/><circle cx="59" cy="62" r="3" fill="var(--amber)"/><path d="M92 52V26m0 0-7 7m7-7 7 7" stroke="var(--bull)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+            <b>Lower shadow</b>
+            <p>Price pushed down but failed to form a full bearish brick — a sign of bearish failure or strong support. Renko Shadow Master Pro emits a <b>BUY</b>.</p>
+          </div>
+          <div class="sig sell">
+            <span class="tag">● SELL signal</span>
+            <svg viewBox="0 0 120 74" width="120" height="74"><rect x="46" y="40" width="26" height="26" rx="3" fill="var(--bear)"/><line x1="59" y1="40" x2="59" y2="12" stroke="var(--amber)" stroke-width="2.5" stroke-linecap="round"/><circle cx="59" cy="12" r="3" fill="var(--amber)"/><path d="M92 22v26m0 0-7-7m7 7 7-7" stroke="var(--bear)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+            <b>Upper shadow</b>
+            <p>Price pushed up but failed to complete a bullish brick — a sign of bullish failure or strong resistance. The indicator emits a <b>SELL</b>.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ══════════ بخش اول — فارسی ══════════ -->
+    <div class="art-fa" id="artFa1">
+      <section id="fa-intro" class="rv">
+        <h2><span class="no">۰۱</span>مقدمه</h2>
+        <p>تا حالا شده به چارت نگاه کنی و هزار تا کندل ببینی که هیچ کدام معنی خاصی ندارند؟ نویز بازار، کندل‌های بی‌معنی، و سیگنال‌های اشتباه؟</p>
+        <p>راه حل، <strong>چارت رنکو</strong> است. چارت رنکو، برخلاف چارت‌های کندلی معمولی، <strong>زمان را نادیده می‌گیرد</strong> و فقط بر اساس <strong>حرکت قیمت</strong> ساخته می‌شود. یعنی فقط وقتی یک آجر (brick) جدید تشکیل می‌شود که قیمت به اندازه مشخصی حرکت کرده باشد.</p>
+        <p>نتیجه: چارتی تمیز، بدون نویز، و با سیگنال‌های واضح‌تر.</p>
+      </section>
+
+      <section id="fa-what" class="rv">
+        <h2><span class="no">۰۲</span>رنکو چیست؟</h2>
+        <p>رنکو یک نوع چارت است که بر اساس حرکت قیمت ساخته می‌شود، نه زمان. قوانین ساده رنکو:</p>
+        <ul>
+          <li>یک آجر جدید <strong>فقط</strong> وقتی تشکیل می‌شود که قیمت به اندازه <code>brick size</code> حرکت کند</li>
+          <li>آجرها همیشه با زاویه ۴۵ درجه رسم می‌شوند</li>
+          <li>آجر سبز صعودی و آجر قرمز نزولی است</li>
+          <li>زمان در این چارت اصلاً معنی ندارد</li>
+        </ul>
+        <div class="callout"><b>مثال — اندازه آجر ۱۰ پیپ:</b> قیمت از ۱.۱۰۰۰ به ۱.۱۰۱۰ می‌رسد ← یک آجر سبز جدید. به ۱.۱۰۲۰ می‌رسد ← یک آجر سبز دیگر. به ۱.۱۰۱۵ برمی‌گردد ← <b>هیچ آجری تشکیل نمی‌شود</b>، چون فقط ۵ پیپ حرکت کرده است.</div>
+        <h3>اندازه آجر مناسب هر بازار</h3>
+        <div class="pairs">
+          <div class="pair"><b>EURUSD</b><span>۵–۱۰ پیپ</span></div>
+          <div class="pair"><b>XAUUSD (طلا)</b><span>۱–۲ دلار</span></div>
+          <div class="pair"><b>BTCUSD</b><span>۵۰–۱۰۰ دلار</span></div>
+        </div>
+      </section>
+
+      <section id="fa-why" class="rv">
+        <h2><span class="no">۰۳</span>چرا رنکو برای سیگنال‌گیری عالی است؟</h2>
+        <div class="benefits">
+          <div class="benefit"><i>۱</i><b>حذف نویز</b><span>کندل‌های بی‌معنی و نوسانات کوچک از دید حذف می‌شوند.</span></div>
+          <div class="benefit"><i>۲</i><b>روندهای واضح</b><span>آجرهای هم‌رنگ، روند را فوراً خوانا می‌کنند.</span></div>
+          <div class="benefit"><i>۳</i><b>سطوح پاک‌تر</b><span>حمایت و مقاومت پاک‌تر و معتبرتر می‌شوند.</span></div>
+          <div class="benefit"><i>۴</i><b>سیگنال دقیق‌تر</b><span>ورود و خروج با وضوح بیشتری شناسایی می‌شود.</span></div>
+        </div>
+      </section>
+
+      <section id="fa-shadows" class="rv">
+        <h2><span class="no">۰۴</span>سایه‌ها؛ کلید سیگنال‌های معتبر</h2>
+        <p>سایه در رنکو یعنی قیمت حرکت قابل توجهی کرده — اما <strong>نه به اندازه تشکیل یک آجر کامل</strong>. همان حرکتِ ناتمام، اطلاعات است:</p>
+        <div class="sig2">
+          <div class="sig buy">
+            <span class="tag">● سیگنال BUY</span>
+            <svg viewBox="0 0 120 74" width="120" height="74"><rect x="46" y="8" width="26" height="26" rx="3" fill="var(--bull)"/><line x1="59" y1="34" x2="59" y2="62" stroke="var(--amber)" stroke-width="2.5" stroke-linecap="round"/><circle cx="59" cy="62" r="3" fill="var(--amber)"/><path d="M92 52V26m0 0-7 7m7-7 7 7" stroke="var(--bull)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+            <b>سایه پایینی</b>
+            <p>قیمت پایین رفته اما نتوانسته آجر نزولی کامل بسازد — نشانه شکست نزولی یا حمایت قوی. اندیکاتور Renko Shadow Master Pro سیگنال <b>BUY</b> می‌دهد.</p>
+          </div>
+          <div class="sig sell">
+            <span class="tag">● سیگنال SELL</span>
+            <svg viewBox="0 0 120 74" width="120" height="74"><rect x="46" y="40" width="26" height="26" rx="3" fill="var(--bear)"/><line x1="59" y1="40" x2="59" y2="12" stroke="var(--amber)" stroke-width="2.5" stroke-linecap="round"/><circle cx="59" cy="12" r="3" fill="var(--amber)"/><path d="M92 22v26m0 0-7-7m7 7 7-7" stroke="var(--bear)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+            <b>سایه بالایی</b>
+            <p>قیمت بالا رفته اما نتوانسته آجر صعودی کامل بسازد — نشانه شکست صعودی یا مقاومت قوی. اندیکاتور سیگنال <b>SELL</b> می‌دهد.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ══════════ دموی زنده — مشترک ══════════ -->
+    <section id="demo" class="rv">
+      <div class="demo">
+        <div class="demo-head">
+          <h2><span class="no">05</span><span data-i18n="demoT"></span></h2>
+          <p data-i18n="demoSub"></p>
+          <span class="simnote"><i></i><span data-i18n="sim"></span></span>
+        </div>
+        <div class="demo-bar">
+          <label class="ctl"><span data-i18n="brick"></span><input type="range" id="ctlBrick" min="2" max="20" step="1" value="10"><output id="brickVal"></output></label>
+          <label class="ctl"><span data-i18n="rev"></span><select id="ctlRev"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></label>
+          <button class="tgl on" id="tglLine" type="button"><i></i><span data-i18n="line"></span></button>
+          <button class="tgl on" id="tglShadow" type="button"><i></i><span data-i18n="shad"></span></button>
+          <button class="dbtn gold" id="btnPath" type="button" data-i18n="newPath"></button>
+          <button class="dbtn" id="btnReset" type="button" data-i18n="reset"></button>
+        </div>
+        <div class="demo-stage" id="stage">
+          <canvas id="cv"></canvas>
+          <div class="pdot" id="pdot" hidden></div>
+        </div>
+        <div class="demo-stats">
+          <span><b id="stCandles">120</b> <span data-i18n="candles"></span></span>
+          <span>→ <b id="stBricks">–</b> <span data-i18n="bricksU"></span></span>
+          <span class="gr"><b id="stFiltered">–</b> <span data-i18n="filtered"></span></span>
+        </div>
+        <noscript><p style="padding:14px 22px;color:var(--muted);font-size:13px">This interactive demo needs JavaScript. / این دمو به جاوااسکریپت نیاز دارد.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ══════════ بخش دوم — انگلیسی ══════════ -->
+    <div class="art-en" id="artEn2">
+      <section id="en-steps" class="rv">
+        <h2><span class="no">06</span>Step-by-Step: Signals with Renko Shadow Master Pro</h2>
+        <div class="steps">
+          <div class="stepc">
+            <h3>Install &amp; set the brick size</h3>
+            <p>Add <a href="https://www.tradingview.com/script/TH5tHnT3-MAHQuant-IND-RenkoShadow-v1-0/" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline"><b>MAHQuant Renko Shadow Master Pro</b></a> to your chart, then match the brick size to your market: EURUSD 5–10 pips · Gold $1–2 · BTCUSD $50–100.</p>
+          </div>
+          <div class="stepc">
+            <h3>Enable the filters</h3>
+            <div class="tbl"><table>
+              <tr><th>Filter</th><th>What it does</th></tr>
+              <tr><td><b>ATR Filter</b></td><td>Only considers shadows larger than 10% of ATR</td></tr>
+              <tr><td><b>Trend Filter</b></td><td>Signals in the direction of the main trend only</td></tr>
+              <tr><td><b>Color Confirmation</b></td><td>Requires consecutive same-color brick confirmation</td></tr>
+              <tr><td><b>Signal Filter</b></td><td>Prevents duplicate signals</td></tr>
+            </table></div>
+          </div>
+          <div class="stepc">
+            <h3>Receive the signal</h3>
+            <p><b>BUY:</b> valid lower shadow + bullish trend confirmation.<br><b>SELL:</b> valid upper shadow + bearish trend confirmation.</p>
+          </div>
+          <div class="stepc">
+            <h3>Manage the trade</h3>
+            <p>The indicator automatically provides the exact <b>Entry</b>, a <b>Stop Loss</b> below the shadow (BUY) or above it (SELL), and <b>3 Take-Profit levels</b> with different risk/reward ratios.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="en-example" class="rv">
+        <h2><span class="no">07</span>Real-World Example</h2>
+        <p><b>Setup:</b> EURUSD · brick size 10 pips · ATR 20 pips · ATR filter 10% (minimum valid shadow = 2 pips).</p>
+        <div class="timeline">
+          <div class="tl">Price moves from 1.1000 to 1.1008 → an <b>8-pip lower shadow</b> forms</div>
+          <div class="tl">8 pips &gt; 2 pips (10% of ATR) → the shadow is <b>valid</b></div>
+          <div class="tl">The current trend is bullish → the <b>trend filter confirms</b></div>
+          <div class="tl">Two consecutive green bricks before → <b>color confirmation</b></div>
+          <div class="tl hit"><b>BUY signal</b> appears on the chart</div>
+        </div>
+        <div class="ticket">
+          <div class="ticket-h"><b>EURUSD</b><span class="side">● BUY</span><small>Brick 10 pips · ATR 20 · Filter 10%</small></div>
+          <div class="ticket-g">
+            <div class="en"><span>Entry</span><b>1.1008</b></div>
+            <div class="sl"><span>Stop Loss</span><b>1.1000</b></div>
+            <div class="tp"><span>TP 1</span><b>1.1020</b></div>
+            <div class="tp"><span>TP 2</span><b>1.1030</b></div>
+            <div class="tp"><span>TP 3</span><b>1.1040</b></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="en-settings" class="rv">
+        <h2><span class="no">08</span>Recommended Settings &amp; Golden Tips</h2>
+        <div class="tbl"><table>
+          <tr><th>Setting</th><th>Recommended value</th></tr>
+          <tr><td>ATR Filter</td><td><b>10–15%</b></td></tr>
+          <tr><td>Trend Filter</td><td>Enabled</td></tr>
+          <tr><td>Color Confirmation</td><td>Enabled (2 bricks)</td></tr>
+          <tr><td>Signal Filter</td><td>Enabled</td></tr>
+          <tr><td>TP Levels</td><td>3 levels</td></tr>
+          <tr><td>TP Ratios</td><td>1:1 · 1:2 · 1:3</td></tr>
+        </table></div>
+        <div class="checks">
+          <div class="check"><svg viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span><b>Always backtest</b> — every pair and timeframe needs its own settings.</span></div>
+          <div class="check"><svg viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span><b>Use the trend filter</b> — counter-trend signals carry more risk.</span></div>
+          <div class="check"><svg viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span><b>Ignore very small shadows</b> — they may be pure noise.</span></div>
+          <div class="check"><svg viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span><b>Start with small volume</b> — until you know the indicator's behavior.</span></div>
+        </div>
+      </section>
+
+      <section id="en-conclusion" class="rv">
+        <h2><span class="no">09</span>Conclusion</h2>
+        <p>Renko is an excellent tool for removing noise and seeing the true structure of the market. With <b>Renko Shadow Master Pro</b> you can identify valid shadows and receive precise BUY/SELL signals with automatic Entry, Stop Loss and Take-Profit levels.</p>
+        <div class="pull">“Renko means removing noise and seeing the market's true structure. Follow the signals, not your emotions.”</div>
+      </section>
+    </div>
+
+    <!-- ══════════ بخش دوم — فارسی ══════════ -->
+    <div class="art-fa" id="artFa2">
+      <section id="fa-steps" class="rv">
+        <h2><span class="no">۰۶</span>گام‌به‌گام: سیگنال‌گیری با Renko Shadow Master Pro</h2>
+        <div class="steps">
+          <div class="stepc">
+            <h3>نصب و تنظیم اندازه آجر</h3>
+            <p><a href="https://www.tradingview.com/script/TH5tHnT3-MAHQuant-IND-RenkoShadow-v1-0/" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline"><b>MAHQuant Renko Shadow Master Pro</b></a> را به چارت اضافه کنید و اندازه آجر را متناسب با بازار تنظیم کنید: EURUSD ۵–۱۰ پیپ · طلا ۱–۲ دلار · BTCUSD ۵۰–۱۰۰ دلار.</p>
+          </div>
+          <div class="stepc">
+            <h3>فیلترها را فعال کنید</h3>
+            <div class="tbl"><table>
+              <tr><th>فیلتر</th><th>کاربرد</th></tr>
+              <tr><td><b>ATR Filter</b></td><td>فقط سایه‌های بزرگ‌تر از ۱۰٪ ATR را در نظر می‌گیرد</td></tr>
+              <tr><td><b>Trend Filter</b></td><td>سیگنال‌ها فقط در جهت روند اصلی</td></tr>
+              <tr><td><b>Color Confirmation</b></td><td>نیاز به تأیید آجرهای هم‌رنگ متوالی دارد</td></tr>
+              <tr><td><b>Signal Filter</b></td><td>از سیگنال‌های تکراری جلوگیری می‌کند</td></tr>
+            </table></div>
+          </div>
+          <div class="stepc">
+            <h3>سیگنال را دریافت کنید</h3>
+            <p><b>BUY:</b> سایه پایینی معتبر + تأیید روند صعودی.<br><b>SELL:</b> سایه بالایی معتبر + تأیید روند نزولی.</p>
+          </div>
+          <div class="stepc">
+            <h3>معامله را مدیریت کنید</h3>
+            <p>اندیکاتور به‌صورت خودکار <b>نقطه ورود دقیق</b>، <b>حد ضرر</b> زیر سایه (BUY) یا بالای آن (SELL)، و <b>۳ حد سود</b> با نسبت‌های ریسک/پاداش مختلف ارائه می‌دهد.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="fa-example" class="rv">
+        <h2><span class="no">۰۷</span>مثال عملی</h2>
+        <p><b>تنظیمات:</b> EURUSD · اندازه آجر ۱۰ پیپ · ATR ۲۰ پیپ · فیلتر ATR ۱۰٪ (حداقل سایه معتبر = ۲ پیپ).</p>
+        <div class="timeline">
+          <div class="tl">قیمت از ۱.۱۰۰۰ به ۱.۱۰۰۸ می‌رسد ← یک <b>سایه پایینی ۸ پیپی</b> تشکیل می‌شود</div>
+          <div class="tl">۸ پیپ &gt; ۲ پیپ (۱۰٪ ATR) ← سایه <b>معتبر</b> است</div>
+          <div class="tl">روند فعلی صعودی است ← <b>فیلتر روند تأیید می‌کند</b></div>
+          <div class="tl">دو آجر سبز متوالی قبل از آن ← <b>تأیید رنگ</b></div>
+          <div class="tl hit"><b>سیگنال BUY</b> روی چارت ظاهر می‌شود</div>
+        </div>
+        <div class="ticket">
+          <div class="ticket-h"><b>EURUSD</b><span class="side">● BUY</span><small>آجر ۱۰ پیپ · ATR ۲۰ · فیلتر ۱۰٪</small></div>
+          <div class="ticket-g">
+            <div class="en"><span>ورود</span><b>1.1008</b></div>
+            <div class="sl"><span>حد ضرر</span><b>1.1000</b></div>
+            <div class="tp"><span>حد سود ۱</span><b>1.1020</b></div>
+            <div class="tp"><span>حد سود ۲</span><b>1.1030</b></div>
+            <div class="tp"><span>حد سود ۳</span><b>1.1040</b></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="fa-settings" class="rv">
+        <h2><span class="no">۰۸</span>تنظیمات پیشنهادی و نکات طلایی</h2>
+        <div class="tbl"><table>
+          <tr><th>تنظیم</th><th>مقدار پیشنهادی</th></tr>
+          <tr><td>ATR Filter</td><td><b>۱۰–۱۵٪</b></td></tr>
+          <tr><td>Trend Filter</td><td>فعال</td></tr>
+          <tr><td>Color Confirmation</td><td>فعال (۲ آجر)</td></tr>
+          <tr><td>Signal Filter</td><td>فعال</td></tr>
+          <tr><td>سطوح حد سود</td><td>۳ سطح</td></tr>
+          <tr><td>نسبت‌های حد سود</td><td>۱:۱ · ۱:۲ · ۱:۳</td></tr>
+        </table></div>
+        <div class="checks">
+          <div class="check"><svg viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span><b>حتماً بک‌تست کنید</b> — هر جفت‌ارز و تایم‌فریمی تنظیمات مخصوص خود را دارد.</span></div>
+          <div class="check"><svg viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span><b>از فیلتر روند استفاده کنید</b> — سیگنال‌های خلاف روند ریسک بیشتری دارند.</span></div>
+          <div class="check"><svg viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span><b>سایه‌های خیلی کوچک را نادیده بگیرید</b> — ممکن است نویز باشند.</span></div>
+          <div class="check"><svg viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span><b>با حجم کم شروع کنید</b> — تا به رفتار اندیکاتور عادت کنید.</span></div>
+        </div>
+      </section>
+
+      <section id="fa-conclusion" class="rv">
+        <h2><span class="no">۰۹</span>نتیجه‌گیری</h2>
+        <p>رنکو ابزاری فوق‌العاده برای حذف نویز و مشاهده ساختار واقعی بازار است. با <b>Renko Shadow Master Pro</b> می‌توانید سایه‌های معتبر را شناسایی کنید و سیگنال‌های دقیق BUY/SELL را با ورود، حد ضرر و حد سود خودکار دریافت کنید.</p>
+        <div class="pull">«رنکو یعنی حذف نویز و دیدن واقعیت بازار. سیگنال‌ها را دنبال کن، نه احساسات را.»</div>
+      </section>
+    </div>
+
+    <!-- ══════════ کارت‌های اقدام — مشترک ══════════ -->
+    <div class="cta-wrap rv">
+      <div class="cta-card">
+        <span class="ptag">TradingView</span>
+        <h3>Renko Shadow Master Pro</h3>
+        <p data-i18n="ctaDesc"></p>
+        <a class="cta-btn" href="https://www.tradingview.com/script/TH5tHnT3-MAHQuant-IND-RenkoShadow-v1-0/" target="_blank" rel="noopener" data-i18n="ctaBtn"></a>
+      </div>
+      <div class="cta-card free">
+        <span class="ptag" data-i18n="freeTag"></span>
+        <h3 data-i18n="freeT"></h3>
+        <p data-i18n="freeDesc"></p>
+        <a class="cta-btn line" href="/purchase.html?product=positionmanager&plan=free" data-i18n="freeBtn"></a>
+      </div>
+    </div>
+    <div class="support rv">
+      <b data-i18n="supT"></b>
+      <ul>
+        <li><i style="background:var(--gold)"></i><span data-i18n="sup1"></span></li>
+        <li><i style="background:var(--cyan)"></i><span data-i18n="sup2"></span></li>
+        <li><i style="background:var(--bull)"></i><span data-i18n="sup3"></span></li>
+      </ul>
+    </div>
+    <div class="moreguides rv">
+      <span data-i18n="moreT"></span>
+      <a href="/index.html#blog" data-i18n="moreBtn"></a>
+    </div>
+
+  </main>
+</div>
+
+<footer>
+  <img src="/images/logo.png" alt="MAHQuant">
+  <div class="f-links">
+    <a href="/" data-i18n="home"></a>
+    <a href="/index.html#blog" data-i18n="guides"></a>
+    <a href="/my-licenses.html" data-i18n="portal"></a>
+    <a href="/purchase.html" data-i18n="buy"></a>
+    <a href="https://t.me/MAHQuantTradingSystem" target="_blank" rel="noopener">Telegram</a>
+  </div>
+  <div><span data-i18n="sup"></span>: <a href="mailto:mahquant.trading@gmail.com" style="color:var(--gold)">mahquant.trading@gmail.com</a></div>
+  <div style="margin-top:6px">© <span id="yr"></span> MAHQuant Trading System</div>
+</footer>
+
+<button id="toTop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 5l-8 8 1.4 1.4L11 8.8V20h2V8.8l5.6 5.6L19 13z"/></svg></button>
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var CANON='https://mahquant.com/guides/renko';
+var TV='https://www.tradingview.com/script/TH5tHnT3-MAHQuant-IND-RenkoShadow-v1-0/';
+function el(i){return document.getElementById(i);}
+function isFa(){return document.documentElement.classList.contains('fa');}
+function faN(n){return isFa()?String(n).replace(/[0-9]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[+d];}):String(n);}
+
+var T={
+en:{allGuides:"← All guides",navCta:"Get the indicator",home:"Home",guides:"Guides",crumb:"Renko Guide",
+ kicker:"MAHQuant Research · Trading Guide",date:"July 26, 2026",read:"15 min read",level:"Beginner → Pro",copy:"Copy link",copied:"Link copied ✓",
+ tocT:"On this page",
+ demoT:"Live demo: brick size filters noise",demoSub:"Drag the brick size and watch candles collapse into clean bricks. The amber wick is a shadow — a move that failed to complete a brick.",
+ sim:"Simulated data for education — not live market data",
+ brick:"Brick size",rev:"Reversal",line:"Price line",shad:"Shadows",newPath:"New path",reset:"Reset",
+ candles:"candles",bricksU:"bricks",filtered:"noise filtered",pips:"pips",
+ ctaDesc:"Shadow-based signal indicator: valid shadow detection, precise BUY/SELL with automatic Entry, SL and 3 TP levels.",ctaBtn:"View on TradingView →",
+ freeTag:"FREE",freeT:"MAHQuant Position Manager",freeDesc:"Manage every trade with professional risk control — completely free.",freeBtn:"Get free license →",
+ supT:"Support us",sup1:'Add the indicator to your <a href="'+TV+'" target="_blank" rel="noopener">TradingView favorites</a> ⭐',sup2:'Leave a comment on the <a href="'+TV+'" target="_blank" rel="noopener">script page</a>',sup3:'Join our <a href="https://t.me/MAHQuantTradingSystem" target="_blank" rel="noopener">Telegram channel</a> for updates',
+ moreT:"Want more? SMC, ORB, DCA, risk management and more — in the Guides library.",moreBtn:"Browse all guides →",
+ portal:"My Licenses",buy:"Purchase",sup:"Support",
+ title:"What Is Renko & How to Extract Valid Signals — MAHQuant Guide",
+ desc:"Renko charts ignore time and filter market noise. Learn brick size, valid shadows, ATR filtering and precise BUY/SELL signals with Renko Shadow Master Pro."},
+fa:{allGuides:"همه راهنماها ←",navCta:"دریافت اندیکاتور",home:"خانه",guides:"راهنماها",crumb:"راهنمای رنکو",
+ kicker:"پژوهش ماه‌کوانت · راهنمای معاملاتی",date:"۲۶ ژوئیه ۲۰۲۶",read:"۱۵ دقیقه مطالعه",level:"مبتدی ← حرفه‌ای",copy:"کپی لینک",copied:"لینک کپی شد ✓",
+ tocT:"در این صفحه",
+ demoT:"دموی زنده: اندازه آجر نویز را حذف می‌کند",demoSub:"اندازه آجر را بکشید و ببینید کندل‌ها چطور به آجرهای تمیز تبدیل می‌شوند. خط کهربایی یک سایه است — حرکتی که به آجر کامل نرسید.",
+ sim:"داده شبیه‌سازی‌شده برای آموزش — داده زنده بازار نیست",
+ brick:"اندازه آجر",rev:"برگشت",line:"خط قیمت",shad:"سایه‌ها",newPath:"مسیر جدید",reset:"بازنشانی",
+ candles:"کندل",bricksU:"آجر",filtered:"نویز حذف‌شده",pips:"پیپ",
+ ctaDesc:"اندیکاتور سیگنال مبتنی بر سایه: تشخیص سایه معتبر، BUY/SELL دقیق با ورود، حد ضرر و ۳ حد سود خودکار.",ctaBtn:"مشاهده در تریدینگ‌ویو ←",
+ freeTag:"رایگان",freeT:"مدیر پوزیشن MAHQuant",freeDesc:"هر معامله را با کنترل ریسک حرفه‌ای مدیریت کنید — کاملاً رایگان.",freeBtn:"دریافت لایسنس رایگان ←",
+ supT:"حمایت از ما",sup1:'اندیکاتور را به <a href="'+TV+'" target="_blank" rel="noopener">فیوریت‌های تریدینگ‌ویو</a> اضافه کنید ⭐',sup2:'در <a href="'+TV+'" target="_blank" rel="noopener">صفحه اسکریپت</a> کامنت بگذارید',sup3:'برای به‌روزرسانی‌ها عضو <a href="https://t.me/MAHQuantTradingSystem" target="_blank" rel="noopener">کانال تلگرام</a> شوید',
+ moreT:"بیشتر می‌خواهید؟ SMC، ORB، DCA، مدیریت ریسک و بیشتر — در کتابخانه راهنماها.",moreBtn:"مشاهده همه راهنماها ←",
+ portal:"لایسنس‌های من",buy:"خرید",sup:"پشتیبانی",
+ title:"رنکو چیست و چگونه سیگنال معتبر استخراج کنیم — راهنمای MAHQuant",
+ desc:"چارت رنکو زمان را نادیده می‌گیرد و نویز بازار را حذف می‌کند. اندازه آجر، سایه‌های معتبر، فیلتر ATR و سیگنال‌های دقیق BUY/SELL با Renko Shadow Master Pro را یاد بگیرید."}
+};
+function t(){return T[isFa()?'fa':'en'];}
+
+var SECS=[
+ {k:"intro",en:"Introduction",fa:"مقدمه"},
+ {k:"what",en:"What is Renko?",fa:"رنکو چیست؟"},
+ {k:"why",en:"Why Renko",fa:"چرا رنکو؟"},
+ {k:"shadows",en:"Shadows",fa:"سایه‌ها"},
+ {k:"demo",en:"Live demo",fa:"دموی زنده",shared:true},
+ {k:"steps",en:"Step-by-step",fa:"گام‌به‌گام"},
+ {k:"example",en:"Example",fa:"مثال عملی"},
+ {k:"settings",en:"Settings & tips",fa:"تنظیمات و نکات"},
+ {k:"conclusion",en:"Conclusion",fa:"نتیجه‌گیری"}
+];
+function secId(s){return s.shared?'demo':((isFa()?'fa-':'en-')+s.k);}
+
+/* ---------- فهرست مطالب ---------- */
+var spy=null;
+function buildToc(){
+  var box=el('toc'),h='<div class="toc-t">'+t().tocT+'</div>';
+  for(var i=0;i<SECS.length;i++){
+    var s=SECS[i];
+    h+='<a href="#'+secId(s)+'" data-sec="'+secId(s)+'"><b>'+faN(i+1)+'</b><span>'+(isFa()?s.fa:s.en)+'</span></a>';
+  }
+  box.innerHTML=h;
+  if(spy)spy.disconnect();
+  if('IntersectionObserver' in window){
+    spy=new IntersectionObserver(function(en){
+      for(var i=0;i<en.length;i++){
+        if(en[i].isIntersecting){
+          var links=box.querySelectorAll('a');
+          for(var j=0;j<links.length;j++)links[j].classList.toggle('on',links[j].getAttribute('data-sec')===en[i].target.id);
+        }
+      }
+    },{rootMargin:'-40% 0px -55% 0px',threshold:0});
+    for(var k=0;k<SECS.length;k++){var n=el(secId(SECS[k]));if(n)spy.observe(n);}
+  }
+}
+
+/* ---------- زبان و تم ---------- */
+function applyI18n(){
+  var x=t(),nodes=document.querySelectorAll('[data-i18n]');
+  for(var i=0;i<nodes.length;i++){
+    var k=nodes[i].getAttribute('data-i18n');
+    if(x[k]!=null)nodes[i].innerHTML=x[k];
+  }
+  el('langBtn').textContent=isFa()?'EN':'فا';
+  document.title=x.title;
+  var md=document.querySelector('meta[name="description"]');if(md)md.setAttribute('content',x.desc);
+  el('brickVal').textContent=faN(el('ctlBrick').value)+' '+x.pips;
+  buildToc();
+  drawDemo();
+}
+el('langBtn').addEventListener('click',function(){
+  var fa=!isFa();
+  document.documentElement.classList.toggle('fa',fa);
+  document.documentElement.lang=fa?'fa':'en';
+  document.documentElement.dir=fa?'rtl':'ltr';
+  try{localStorage.setItem('MAHQ_LANG',fa?'fa':'en');}catch(e){}
+  applyI18n();revealWatch();
+});
+function applyTheme(){
+  var light=document.documentElement.classList.contains('light');
+  el('themeBtn').textContent=light?'☾':'☀';
+}
+el('themeBtn').addEventListener('click',function(){
+  var light=!document.documentElement.classList.contains('light');
+  document.documentElement.classList.toggle('light',light);
+  try{localStorage.setItem('MAHQ_THEME',light?'light':'dark');}catch(e){}
+  applyTheme();drawDemo();
+});
+
+/* ---------- نوار پیشرفت + دکمه بالا + پارالاکس ملایم ---------- */
+var ticking=false,reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function onScroll(){
+  if(ticking)return;ticking=true;
+  requestAnimationFrame(function(){
+    var h=document.documentElement,max=h.scrollHeight-window.innerHeight;
+    var p=max>0?(h.scrollTop||document.body.scrollTop)/max:0;
+    el('readProgress').style.width=(p*100)+'%';
+    el('toTop').classList.toggle('show',(h.scrollTop||0)>600);
+    if(!reduce){var art=el('heroArt');if(art)art.style.transform='translateY('+Math.min((h.scrollTop||0)*.07,36)+'px)';}
+    ticking=false;
+  });
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+el('toTop').addEventListener('click',function(){window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});});
+
+/* ---------- ظاهرشدن تدریجی بخش‌ها ---------- */
+var ro=null;
+function revealWatch(){
+  var items=document.querySelectorAll('.rv:not(.in)');
+  if(!('IntersectionObserver' in window)){for(var i=0;i<items.length;i++)items[i].classList.add('in');return;}
+  if(!ro){
+    ro=new IntersectionObserver(function(en){
+      for(var i=0;i<en.length;i++)if(en[i].isIntersecting){en[i].target.classList.add('in');ro.unobserve(en[i].target);}
+    },{threshold:.08});
+  }
+  for(var j=0;j<items.length;j++){
+    var visible=items[j].offsetParent!==null;
+    if(visible)ro.observe(items[j]);
+  }
+}
+
+/* ---------- کپی لینک ---------- */
+var toastTm=null;
+function toast(m){var tt=el('toast');tt.textContent=m;tt.classList.add('show');if(toastTm)clearTimeout(toastTm);toastTm=setTimeout(function(){tt.classList.remove('show');},1700);}
+el('copyLink').addEventListener('click',function(){
+  function ok(){toast(t().copied);}
+  function fb(){var ta=document.createElement('textarea');ta.value=CANON;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(ta);}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(CANON).then(ok,fb);else fb();
+});
+
+/* ---------- موتور دموی رنکو ---------- */
+var N=120,PIP=0.0001,seed=7,candles=[];
+var st={B:10,R:2,line:true,shadow:true};
+function rng(s){var a=s>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function genCandles(){
+  var r=rng(seed),p=1.1000,out=[],drift=0;
+  for(var i=0;i<N;i++){
+    if(i%20===0)drift=(r()-.45)*6;
+    var o=p,mv=drift+(r()-.5)*14;
+    var c=o+mv*PIP;
+    var hi=Math.max(o,c)+r()*4*PIP,lo=Math.min(o,c)-r()*4*PIP;
+    out.push({o:o,c:c,h:hi,l:lo});p=c;
+  }
+  candles=out;
+}
+function renko(){
+  var B=st.B*PIP,R=st.R,bricks=[],base=candles[0].c,last=base,dir=0;
+  for(var i=1;i<candles.length;i++){
+    var c=candles[i].c,guard=0;
+    while(guard++<400){
+      if(dir>=0&&c>=last+B){bricks.push({up:true,open:last,close:last+B});last+=B;dir=1;continue;}
+      if(dir<=0&&c<=last-B){bricks.push({up:false,open:last,close:last-B});last-=B;dir=-1;continue;}
+      if(dir===1&&c<=last-R*B){var cl=last-(R===1?1:2)*B;bricks.push({up:false,open:cl+B,close:cl});last=cl;dir=-1;continue;}
+      if(dir===-1&&c>=last+R*B){var cl2=last+(R===1?1:2)*B;bricks.push({up:true,open:cl2-B,close:cl2});last=cl2;dir=1;continue;}
+      break;
+    }
+  }
+  return {bricks:bricks,last:last,dir:dir};
+}
+function cssVar(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
+var dotPos=null;
+function drawDemo(){
+  var cv=el('cv'),stage=el('stage');if(!cv||!stage||!cv.getContext)return;
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  var W=stage.clientWidth,H=stage.clientHeight;
+  if(W<10||H<10)return;
+  cv.width=W*dpr;cv.height=H*dpr;
+  var ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+  var rk=renko(),br=rk.bricks;
+  var lo=Infinity,hi=-Infinity,i;
+  for(i=0;i<br.length;i++){lo=Math.min(lo,br[i].open,br[i].close);hi=Math.max(hi,br[i].open,br[i].close);}
+  if(st.line||!br.length){for(i=0;i<candles.length;i++){lo=Math.min(lo,candles[i].l);hi=Math.max(hi,candles[i].h);}}
+  if(!isFinite(lo)){lo=1.09;hi=1.11;}
+  var pad=(hi-lo)*.12||PIP*10;lo-=pad;hi+=pad;
+  var padL=46,padR=16,padT=14,padB=12,pw=W-padL-padR,ph=H-padT-padB;
+  function Y(p){return padT+(hi-p)/(hi-lo)*ph;}
+  /* شبکه و برچسب قیمت */
+  ctx.strokeStyle=cssVar('--border');ctx.fillStyle=cssVar('--muted');
+  ctx.font='10px Consolas,monospace';ctx.textAlign='left';ctx.lineWidth=1;
+  for(i=0;i<=3;i++){
+    var pv=lo+(hi-lo)*i/3,yy=Y(pv);
+    ctx.globalAlpha=.55;ctx.beginPath();ctx.moveTo(padL,yy);ctx.lineTo(W-padR,yy);ctx.stroke();ctx.globalAlpha=1;
+    ctx.fillText(pv.toFixed(4),4,yy+3);
+  }
+  ctx.globalAlpha=.6;ctx.font='8.5px Inter,sans-serif';ctx.textAlign='right';
+  ctx.fillText('S I M U L A T E D',W-padR,11);ctx.globalAlpha=1;
+  /* خط قیمت */
+  if(st.line){
+    ctx.strokeStyle=cssVar('--cyan');ctx.globalAlpha=.45;ctx.lineWidth=1.2;ctx.beginPath();
+    for(i=0;i<candles.length;i++){
+      var x=padL+i/(N-1)*pw,y=Y(candles[i].c);
+      if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    }
+    ctx.stroke();ctx.globalAlpha=1;
+  }
+  /* آجرها */
+  var count=Math.max(br.length,1);
+  var bw=Math.max(3,Math.min(22,(pw-8)/count-2));
+  var step=(pw-bw)/Math.max(count-1,1);
+  var bull=cssVar('--bull'),bear=cssVar('--bear');
+  for(i=0;i<br.length;i++){
+    var b=br[i],x2=padL+i*step,yTop=Y(Math.max(b.open,b.close)),yBot=Y(Math.min(b.open,b.close));
+    ctx.fillStyle=b.up?bull:bear;ctx.globalAlpha=.92;
+    ctx.beginPath();
+    var hgt=Math.max(yBot-yTop,2),rr=Math.min(3,bw/3);
+    if(ctx.roundRect)ctx.roundRect(x2,yTop,bw,hgt,rr);else ctx.rect(x2,yTop,bw,hgt);
+    ctx.fill();ctx.globalAlpha=1;
+  }
+  /* سایه + نقطه قیمت فعلی */
+  var lastC=candles[candles.length-1].c,dot=el('pdot');
+  if(st.shadow&&br.length){
+    var lx=padL+(br.length-1)*step+bw/2;
+    var edgeY=Y(rk.last),curY=Y(lastC);
+    if(Math.abs(curY-edgeY)>2){
+      ctx.strokeStyle=cssVar('--amber');ctx.lineWidth=2.2;ctx.lineCap='round';
+      ctx.beginPath();ctx.moveTo(lx,edgeY);ctx.lineTo(lx,curY);ctx.stroke();
+    }
+    dot.hidden=false;dot.style.left=lx+'px';dot.style.top=curY+'px';
+  }else{dot.hidden=true;}
+  /* آمار */
+  el('stBricks').textContent=faN(br.length);
+  var filt=Math.max(0,Math.round((1-br.length/N)*100));
+  el('stFiltered').textContent=faN(filt)+'٪'.replace('٪',isFa()?'٪':'%');
+}
+function refreshDemo(){genCandles();drawDemo();}
+el('ctlBrick').addEventListener('input',function(){st.B=+this.value;el('brickVal').textContent=faN(this.value)+' '+t().pips;drawDemo();});
+el('ctlRev').addEventListener('change',function(){st.R=+this.value;drawDemo();});
+el('tglLine').addEventListener('click',function(){st.line=!st.line;this.classList.toggle('on',st.line);drawDemo();});
+el('tglShadow').addEventListener('click',function(){st.shadow=!st.shadow;this.classList.toggle('on',st.shadow);drawDemo();});
+el('btnPath').addEventListener('click',function(){seed=(Math.random()*1e9)|0;refreshDemo();});
+el('btnReset').addEventListener('click',function(){
+  seed=7;st={B:10,R:2,line:true,shadow:true};
+  el('ctlBrick').value=10;el('ctlRev').value='2';
+  el('tglLine').classList.add('on');el('tglShadow').classList.add('on');
+  el('brickVal').textContent=faN(10)+' '+t().pips;
+  refreshDemo();
+});
+if('ResizeObserver' in window){new ResizeObserver(function(){drawDemo();}).observe(el('stage'));}
+else{window.addEventListener('resize',drawDemo);}
+
+/* ---------- سال پویا ---------- */
+(function(){var y=new Date().getFullYear();var r=(y<=2025)?'2025':('2025–'+y);el('yr').textContent=isFa()?r.replace(/[0-9]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[+d];}):r;})();
+
+/* ---------- شروع ---------- */
+applyTheme();
+genCandles();
+applyI18n();
+revealWatch();
+onScroll();
+})();
+</script>
+<script src="/js/analytics.js?v=1"></script>
+</body>
+</html>
