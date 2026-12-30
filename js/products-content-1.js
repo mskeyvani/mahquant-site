@@ -107,7 +107,7 @@ PCONTENT["atr-scalp"] = {
      p:{en:"ATR measures how much price is truly moving. By refusing signals below your chosen floor, the gate filters the dead hours that eat scalpers alive and leaves only the moves worth trading.",fa:"ATR می‌سنجد قیمت چقدر واقعاً حرکت می‌کند. با ردّ سیگنال‌های زیر کفِ انتخابی‌ات، دروازه ساعات مرده‌ای را که اسکلپرها را زنده می‌خورند فیلتر می‌کند و فقط حرکت‌های ارزش معامله را می‌گذارد."}}
   ],
   videos:[],
-  ctas:[{kind:"gold",en:"Get free license →",fa:"دریافت لایسنس رایگان ←",href:"/purchase.html?product=atr-scalp&plan=free"}],
+  ctas:[{kind:"gold",en:"Get free license →",fa:"دریافت لایسنس رایگان ←",href:"/free-atr-scalp.html"}],
   guide:null,
   faq:[
     {q:{en:"Is this an auto-trader?",fa:"این یک معامله‌گر خودکار است؟"},a:{en:"No — it is a signal and alert layer. You place every trade yourself.",fa:"خیر — یک لایه‌ی سیگنال و هشدار است. هر معامله را خودت باز می‌کنی."}},
