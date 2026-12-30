@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The ORB Strategy — Opening Range Breakout | MAHQuant</title>
+<meta name="description" content="Define the opening range, trade its breakout with volume-backed signals, and manage entry, stop and targets by range size — a complete ORB guide by MAHQuant.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mahquant.com/guides/orb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The ORB Strategy — Opening Range Breakout">
+<meta property="og:description" content="Start every trading day with a map: define the opening range and trade its breakout — a complete ORB guide by MAHQuant.">
+<meta property="og:url" content="https://mahquant.com/guides/orb">
+<meta property="og:image" content="https://mahquant.com/images/logo-large.png">
+<meta property="article:published_time" content="2026-07-26">
+<link rel="icon" type="image/png" href="/images/Favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The ORB Strategy — Opening Range Breakout","datePublished":"2026-07-26","inLanguage":["en","fa"],"author":{"@type":"Organization","name":"MAHQuant Trading System"},"publisher":{"@type":"Organization","name":"MAHQuant Trading System"},"mainEntityOfPage":"https://mahquant.com/guides/orb"}</script>
+<script>try{if(localStorage.getItem('MAHQ_LANG')==='fa'){document.documentElement.lang='fa';document.documentElement.dir='rtl';document.documentElement.classList.add('fa');}if(localStorage.getItem('MAHQ_THEME')==='light')document.documentElement.classList.add('light');}catch(e){}</script>
+<link rel="stylesheet" href="/guides/guide.css?v=1">
+</head>
+<body>
+<div id="readProgress"></div><div class="aurora" aria-hidden="true"></div>
+<nav class="nav"><div class="nav-in">
+<a href="/" class="logo"><img src="/images/logo.png" alt="MAHQuant"><span>MAHQuant</span></a>
+<a href="/index.html#blog" class="nav-guides" data-i18n="allGuides"></a>
+<div class="nav-sp"></div>
+<button class="tbtn" id="langBtn" type="button">فا</button>
+<button class="tbtn" id="themeBtn" type="button">☀</button>
+<a class="nav-cta" id="navCta" href="#"></a>
+</div></nav>
+<header class="hero">
+<div class="crumbs ent"><a href="/" data-i18n="home"></a><span>/</span><a href="/index.html#blog" data-i18n="guides"></a><span>/</span><b>ORB</b></div>
+<div class="hero-grid"><div>
+<span class="kicker ent d1"><i></i><span data-i18n="kicker"></span></span>
+<h1 class="ent d2 art-en">The <span class="hl">ORB</span> Strategy — Opening Range Breakout</h1>
+<h1 class="ent d2 art-fa">استراتژی <span class="hl">ORB</span> — شکست رنج افتتاحیه</h1>
+<p class="stand ent d3 art-en">Start every trading day with a map: define the opening range, trade its breakout with high-volume signals, and size your stop and targets by the range itself.</p>
+<p class="stand ent d3 art-fa">هر روز معاملاتی را با نقشه شروع کنید: محدوده بازگشایی را تعریف کنید، شکست آن را با سیگنال‌های معتبر معامله کنید و حد ضرر و اهداف را بر اساس خود محدوده تنظیم کنید.</p>
+<div class="meta ent d4" id="metaChips"></div>
+</div><div class="hero-art ent d3" id="heroArt"></div></div>
+</header>
+<div class="shell"><aside class="toc" id="toc"></aside>
+<main class="art"><div class="art-en" id="artEn"></div><div class="art-fa" id="artFa"></div><div id="ctaZone"></div></main></div>
+<footer><img src="/images/logo.png" alt="MAHQuant">
+<div class="f-links"><a href="/" data-i18n="home"></a><a href="/index.html#blog" data-i18n="guides"></a><a href="/my-licenses.html" data-i18n="portal"></a><a href="/purchase.html" data-i18n="buy"></a><a href="https://t.me/MAHQuantTradingSystem" target="_blank" rel="noopener">Telegram</a></div>
+<div>© <span id="yr"></span> MAHQuant Trading System</div></footer>
+<button id="toTop" type="button" aria-label="Top"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 5l-8 8 1.4 1.4L11 8.8V20h2V8.8l5.6 5.6L19 13z"/></svg></button>
+<div id="toast" role="status"></div>
+<script src="/blog/articles-full.js?v=1"></script>
+<script>
+window.MQ_GUIDE_CFG={id:'orb-strategy',canon:'https://mahquant.com/guides/orb',art:'range',
+dateEn:'July 26, 2026',dateFa:'۲۶ ژوئیه ۲۰۲۶',readEn:'12 min read',readFa:'۱۲ دقیقه مطالعه',levelEn:'Beginner → Pro',levelFa:'مبتدی ← حرفه‌ای',
+cta:{tag:'TradingView',tagFa:'تریدینگ‌ویو',href:'https://www.tradingview.com/script/sxvII3Pt-MAHQuant-IND-HLFractal-v1-0/',titleEn:'High-Low Fractal Signal',title:'High-Low Fractal Signal',titleFa:'سیگنال فراکتال High-Low',descEn:'Draws the opening range automatically and signals BUY/SELL on its breakout.',desc:'Draws the opening range automatically and signals BUY/SELL on its breakout.',descFa:'محدوده بازگشایی را خودکار رسم می‌کند و هنگام شکست، سیگنال BUY/SELL می‌دهد.',btnEn:'View on TradingView →',btn:'View on TradingView →',btnFa:'مشاهده در تریدینگ‌ویو ←',navEn:'Get the indicator',navFa:'دریافت اندیکاتور'},
+alt:{tag:'FREE',tagFa:'رایگان',href:'/purchase.html?product=positionmanager&plan=free',titleEn:'MAHQuant Position Manager',title:'MAHQuant Position Manager',titleFa:'مدیر پوزیشن MAHQuant',descEn:'Manage every ORB trade with hard risk limits — free.',desc:'Manage every ORB trade with hard risk limits — free.',descFa:'هر معامله ORB را با حدود سخت ریسک مدیریت کنید — رایگان.',btnEn:'Get free license →',btn:'Get free license →',btnFa:'دریافت لایسنس رایگان ←'}};
+</script>
+<script src="/guides/guide-render.js?v=1"></script>
+<script src="/js/analytics.js?v=1"></script>
+</body>
+</html>
