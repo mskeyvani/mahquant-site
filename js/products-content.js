@@ -61,7 +61,7 @@ PCONTENT["atr-scalp"] = {
      p:{en:"Most MT5 scalp indicators throw signals on every candle. ATR Scalp is quiet by design: it <b>only speaks when the volatility is right</b> and the pattern is confirmed, so you stop chasing noise and start trading edges.",fa:"بیشتر اندیکاتورهای اسکلپ MT5 روی هر کندلی سیگنال می‌دهند. اسکلپ ATR عمداً ساکت است: <b>فقط وقتی صحبت می‌کند که نوسان مناسب</b> و الگو تأیید شده باشد، تا دست از دنبال‌کردن نویز بردارید و روی فرصت‌ها معامله کنید."}}
   ],
   videos:[],
-  ctas:[{kind:"gold",en:"Get free license →",fa:"دریافت لایسنس رایگان ←",href:"/purchase.html?product=atr-scalp&plan=free"}],
+  ctas:[{kind:"gold",en:"Get free license →",fa:"دریافت لایسنس رایگان ←",href:"/free-atr-scalp.html"}],
   guide:null
 };
 
