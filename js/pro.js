@@ -30,7 +30,7 @@ var FAQ={
 en:[
  {q:"How do I buy a tool?",a:"Pick your product, choose a plan, select the USDT network, enter your e-mail and click <b>Create invoice</b>. Send the exact amount to the shown address — your license is e-mailed automatically after blockchain confirmation."},
  {q:"TRC20 or ERC20 — which network should I use?",a:"Both work. <b>TRC20 (Tron)</b> usually has the lower fee. The network must match your selection exactly — sending on any other network means permanent loss of funds."},
- {q:"My license hasn't arrived. What now?",a:"Wait a few minutes for the network confirmation and check your <b>Spam</b> folder. Still nothing? Contact support with your invoice number and we will resolve it."},
+ {q:"My license hasn't arrived. What now?",a:"Wait a few minutes for the network confirmation and check your <b>Spam</b> folder. Still nothing? Contact support with your invoice number and we will resolve it. You can also see every key anytime on the <a href=\"my-licenses.html\" style=\"color:var(--gold);font-weight:700;text-decoration:underline\">My Licenses</a> page."},
  {q:"What if I enter the wrong e-mail?",a:"The license goes to the address you typed — a wrong e-mail means <b>no license and no refund</b>. Double-check it before creating the invoice."},
  {q:"Can I change my MT5 account number later?",a:"No. MT5 licenses are locked to the account number entered at checkout and cannot be transferred. Make sure the number is correct before paying."},
  {q:"What is the refund policy?",a:"Digital goods are delivered instantly, so purchases are generally non-refundable. If a license is not delivered, invalid, or doesn't work as described, contact us — we <b>repair the issue or refund</b> the purchase."},
@@ -40,7 +40,7 @@ en:[
 fa:[
  {q:"چطور یک ابزار را بخرم؟",a:"محصول را انتخاب کنید، پلن را بزنید، شبکه USDT را مشخص کنید، ایمیل را وارد کنید و <b>ساخت فاکتور</b> را بزنید. مبلغ دقیق را به آدرس نمایش‌داده‌شده بفرستید — لایسنس پس از تأیید بلاکچین به‌صورت خودکار ایمیل می‌شود."},
  {q:"TRC20 یا ERC20 — کدام شبکه؟",a:"هر دو کار می‌کنند. <b>TRC20 (ترون)</b> معمولاً کارمزد کمتری دارد. شبکه باید دقیقاً با انتخاب شما یکی باشد — ارسال روی هر شبکه دیگر یعنی از دست رفتن دائمی وجه."},
- {q:"لایسنسم نرسیده. چه کار کنم؟",a:"چند دقیقه برای تأیید شبکه صبر کنید و پوشه <b>اسپم</b> را ببینید. هنوز خبری نیست؟ با شماره فاکتور به پشتیبانی پیام بدهید تا رفعش کنیم."},
+ {q:"لایسنسم نرسیده. چه کار کنم؟",a:"چند دقیقه برای تأیید شبکه صبر کنید و پوشه <b>اسپم</b> را ببینید. هنوز خبری نیست؟ با شماره فاکتور به پشتیبانی پیام بدهید تا رفعش کنیم. هر زمان می‌توانید همه‌ی کلیدهایتان را در صفحه‌ی <a href=\"my-licenses.html\" style=\"color:var(--gold);font-weight:700;text-decoration:underline\">لایسنس‌های من</a> ببینید."},
  {q:"اگر ایمیل را اشتباه وارد کنم چه؟",a:"لایسنس به همان آدرسی می‌رود که تایپ کرده‌اید — ایمیل اشتباه یعنی <b>بدون لایسنس و بدون بازگشت وجه</b>. پیش از ساخت فاکتور دوباره بررسی کنید."},
  {q:"بعداً می‌توانم شماره حساب MT5 را عوض کنم؟",a:"خیر. لایسنس MT5 به شماره حسابِ زمان خرید قفل می‌شود و قابل انتقال نیست. پیش از پرداخت از درست بودن شماره مطمئن شوید."},
  {q:"سیاست بازگشت وجه چیست؟",a:"کالای دیجیتال با تحویل آنی است، پس خریدها عموماً غیرقابل‌استرداداند. اگر لایسنس تحویل نشد، نامعتبر بود یا طبق توضیح کار نکرد، با ما تماس بگیرید — <b>مشکل را رفع می‌کنیم یا وجه را برمی‌گردانیم</b>."},
@@ -327,6 +327,17 @@ function ensurePrivLink(){
   var label=t().privacy;
   if(a.textContent!==label) a.textContent=label;
 }
+function ensurePortalLink(){
+  var f=document.querySelector("footer"); if(!f) return;
+  var row=f.querySelector(".foot-legal")||f.querySelector(".foot-links"); if(!row) return;
+  var a=row.querySelector("#mqPortalLink");
+  if(!a){
+    a=document.createElement("a"); a.id="mqPortalLink"; a.href="my-licenses.html";
+    row.appendChild(a);
+  }
+  var label=(lang()==="fa")?"لایسنس‌های من":"My Licenses";
+  if(a.textContent!==label) a.textContent=label;
+}
 
 /* ---------------- 6.5) سال کپی‌رایت پویا ---------------- */
 var COPY_START=2025;
@@ -350,7 +361,7 @@ function fixCopyright(){
 }
 
 /* ---------------- init ---------------- */
-function refresh(){ annRender(); faqRender(); navFaqRender(); tgRender(); decorate(true); ensurePrivLink(); fixCopyright(); }
+function refresh(){ annRender(); faqRender(); navFaqRender(); tgRender(); decorate(true); ensurePrivLink(); ensurePortalLink(); fixCopyright(); }
 function init(){
   injectCSS();
   buildAnn();
@@ -359,6 +370,7 @@ function init(){
   buildTg();
   buildPriv();
   ensurePrivLink();
+  ensurePortalLink();
   fixCopyright();
   decorate(true);
   if(window.MutationObserver){
@@ -366,7 +378,7 @@ function init(){
     var go=new MutationObserver(function(){ decorate(false); });
     for(var i=0;i<grids.length;i++) if(grids[i]) go.observe(grids[i],{childList:true});
     var f=document.querySelector("footer");
-    if(f) new MutationObserver(function(){ ensurePrivLink(); }).observe(f,{childList:true,subtree:true});
+    if(f) new MutationObserver(function(){ ensurePrivLink(); ensurePortalLink(); }).observe(f,{childList:true,subtree:true});
   }
   var lb=el("langBtn");
   if(lb) lb.addEventListener("click",function(){ setTimeout(refresh,0); });
