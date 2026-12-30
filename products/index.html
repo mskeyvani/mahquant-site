@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAHQuant Product</title>
+<meta name="description" content="Professional trading tools by MAHQuant.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mahquant.com/products/">
+<link rel="icon" type="image/png" href="/images/Favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script>
+/* زبان و تم را قبل از رندر اعمال کن */
+try{
+  if(localStorage.getItem('MAHQ_LANG')==='fa'){document.documentElement.lang='fa';document.documentElement.dir='rtl';document.documentElement.classList.add('fa');}
+  if(localStorage.getItem('MAHQ_THEME')==='light')document.documentElement.classList.add('light');
+}catch(e){}
+</script>
+<link rel="stylesheet" href="/products/product.css?v=1">
+<script>
+/* خواندن شناسه‌ی محصول از URL */
+var params=new URLSearchParams(location.search);
+var productId=params.get('id')||'position-manager';
+window.MQ_PRODUCT_CFG={id:productId};
+/* Schema.org Product markup (داینامیک بعد از رندر) */
+</script>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"></div>
+<nav class="nav">
+  <div class="nav-in">
+    <a href="/" class="logo"><img src="/images/logo.png" alt="MAHQuant"><span>MAHQuant</span></a>
+    <a href="/index.html#products" class="nav-back">← Products</a>
+    <div class="nav-sp"></div>
+    <button class="tbtn" id="langBtn" type="button">فا</button>
+    <button class="tbtn" id="themeBtn" type="button">☀</button>
+    <a class="nav-cta" id="navCta" href="#">Get License</a>
+  </div>
+</nav>
+<div id="pHero" class="p-hero"></div>
+<div id="pMain" class="p-main"></div>
+<footer>
+  <img src="/images/logo.png" alt="MAHQuant">
+  <div class="f-links">
+    <a href="/" id="footerHome">Home</a>
+    <a href="/index.html#products" id="footerProducts">Products</a>
+    <a href="/my-licenses.html" id="footerPortal">My Licenses</a>
+    <a href="/purchase.html" id="footerBuy">Purchase</a>
+  </div>
+  <div>© <span id="yr"></span> MAHQuant Trading System</div>
+</footer>
+<button id="toTop" type="button" aria-label="Top">
+  <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 5l-8 8 1.4 1.4L11 8.8V20h2V8.8l5.6 5.6L19 13z"/></svg>
+</button>
+<div id="toast" role="status"></div>
+<script src="/js/products-content.js?v=2"></script>
+<script src="/js/product-page.js?v=1"></script>
+<script src="/js/analytics.js?v=1"></script>
+</body>
+</html>
