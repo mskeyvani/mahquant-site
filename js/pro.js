@@ -89,6 +89,12 @@ function injectCSS(){
   +'.nav-links a[href="purchase.html"]{background:linear-gradient(135deg,#e3b62a,#c99711);color:#0a0e1a;padding:8px 18px;border-radius:9px;font-weight:700;transition:transform .2s,box-shadow .2s}'
   +'.nav-links a[href="purchase.html"]:hover{color:#0a0e1a;transform:translateY(-1px);box-shadow:0 8px 20px rgba(212,175,55,.35)}'
   +'.mobile-menu a[href="purchase.html"]{background:linear-gradient(135deg,#e3b62a,#c99711);color:#0a0e1a;border-radius:10px;text-align:center;font-weight:800;margin-top:10px;border-bottom:none}'
+  +'.nav-links a[href="my-licenses.html"]{display:inline-flex;align-items:center;gap:7px;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);color:var(--gold);padding:7px 14px;border-radius:9px;font-weight:700;transition:background .2s,border-color .2s}'
+  +'.nav-links a[href="my-licenses.html"]:hover{background:var(--gold-soft);border-color:var(--gold);color:var(--gold)}'
+  +'.nav-links a[href="my-licenses.html"] svg{flex:0 0 auto}'
+  +'.mobile-menu a[href="my-licenses.html"]{color:var(--gold);font-weight:700}'
+  +'@media(max-width:1100px){.nav-links{gap:18px}}'
+  +'@media(max-width:980px){.nav-links a[href="my-licenses.html"] .mql-label{display:none}.nav-links a[href="my-licenses.html"]{padding:7px 10px}}'
   +'.mq-faq-wrap{max-width:860px;margin:0 auto}'
   +'.mq-faq-list{display:flex;flex-direction:column;gap:12px}'
   +'.mq-faq-item{background:var(--card);border:1px solid var(--border);border-radius:13px;overflow:hidden;transition:border-color .25s,box-shadow .25s}'
@@ -230,16 +236,27 @@ function faqRender(){
   document.head.appendChild(sc);
 }
 
-/* ---------------- 4) FAQ link in nav ---------------- */
-var navFaqA=null;
+/* ---------------- 4) FAQ + My Licenses links in nav ---------------- */
+var navFaqA=null, navPortalA=null;
+var KEY_SVG='<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12.65 10A5.99 5.99 0 0 0 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6a5.99 5.99 0 0 0 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>';
 function buildNavFaq(){
   var nl=document.querySelector(".nav-links"); if(!nl) return;
   var buy=nl.querySelector('a[href="purchase.html"]');
   navFaqA=document.createElement("a"); navFaqA.href="#faq";
   if(buy) nl.insertBefore(navFaqA,buy); else nl.appendChild(navFaqA);
+  navPortalA=document.createElement("a"); navPortalA.href="my-licenses.html";
+  navPortalA.innerHTML=KEY_SVG+'<span class="mql-label"></span>';
+  if(buy) nl.insertBefore(navPortalA,buy); else nl.appendChild(navPortalA);
   navFaqRender();
 }
-function navFaqRender(){ if(navFaqA) navFaqA.textContent=t().navFaq; }
+function navFaqRender(){
+  if(navFaqA) navFaqA.textContent=t().navFaq;
+  if(navPortalA){
+    var lbl=(lang()==="fa")?"لایسنس‌های من":"My Licenses";
+    var sp=navPortalA.querySelector(".mql-label"); if(sp) sp.textContent=lbl;
+    navPortalA.title=lbl; navPortalA.setAttribute("aria-label",lbl);
+  }
+}
 
 /* ---------------- 5) Floating social dock — Telegram + speed-dial ---------------- */
 var socWrap=null, socOpen=false;
