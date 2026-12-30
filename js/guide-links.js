@@ -1,41 +1,53 @@
-/* کارت مقاله‌ی رنکو را به صفحه‌ی مستقل سئو وصل می‌کند — فقط همان یک کارت */
+/* کارت‌های راهنما → صفحه‌های مستقل سئو (فقط صفحه‌هایی که الان وجود دارند) */
 (function(){
 "use strict";
-var GUIDE="/guides/renko";
-function isRenko(card){
-  var h=card.querySelector("h3"); if(!h) return false;
+var MAP=[
+ [/renko|رنکو/i,"renko"],
+ [/smc|پول هوشمند/i,"smc"],
+ [/orb|افتتاحیه|opening/i,"orb"],
+ [/portfolio|پورتفوی/i,"portfolio-risk"],
+ [/trailing|تریلینگ/i,"trailing-stop"],
+ [/dca/i,"dca"],
+ [/position|مدیریت پوزیشن/i,"position-management"]
+];
+var EXISTS=["renko","smc","orb"];
+function slugFor(card){
+  var h=card.querySelector("h3"); if(!h) return null;
   var t=h.textContent||"";
-  return /renko/i.test(t)||t.indexOf("رنکو")>-1;
+  for(var i=0;i<MAP.length;i++){
+    if(MAP[i][0].test(t)) return (EXISTS.indexOf(MAP[i][1])>-1)?MAP[i][1]:null;
+  }
+  return null;
 }
-function wireAnchors(){
+function wire(){
   var grid=document.getElementById("blogGrid"); if(!grid) return;
   var cards=grid.querySelectorAll(".blog-card");
   for(var i=0;i<cards.length;i++){
-    var c=cards[i];
-    if(!isRenko(c)||c.getAttribute("data-guide")) continue;
-    c.setAttribute("data-guide","1");
+    var c=cards[i], s=slugFor(c);
+    if(!s||c.getAttribute("data-guide")) continue;
+    c.setAttribute("data-guide",s);
     var rm=c.querySelector("span.read-more");
     if(rm){
       var a=document.createElement("a");
-      a.className="read-more"; a.href=GUIDE;
-      a.textContent=rm.textContent;
+      a.className="read-more"; a.href="/guides/"+s+".html"; a.textContent=rm.textContent;
       rm.parentNode.replaceChild(a,rm);
     }
   }
 }
 function init(){
   var grid=document.getElementById("blogGrid"); if(!grid) return;
-  /* در فاز capture جلوی مودال را می‌گیریم؛ لینک واقعی برای گوگل می‌ماند */
   grid.addEventListener("click",function(e){
     var card=(e.target&&e.target.closest)?e.target.closest(".blog-card"):null;
-    if(!card||!isRenko(card)) return;
+    if(!card) return;
+    var s=card.getAttribute("data-guide")||slugFor(card);
+    if(!s) return;
     e.stopPropagation();
-    if(e.target.closest("a")) return; /* خود لینک مسیرش را می‌رود */
+    if(e.target.closest("a")) return;
     e.preventDefault();
-    location.href=GUIDE;
+    location.href="/guides/"+s+".html";
   },true);
-  wireAnchors();
-  if(window.MutationObserver) new MutationObserver(wireAnchors).observe(grid,{childList:true});
+  wire();
+  if(window.MutationObserver) new MutationObserver(wire).observe(grid,{childList:true});
 }
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
 })();
