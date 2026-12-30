@@ -1,4 +1,4 @@
-/* موتور صفحه‌های محصول — نسخه ۳: گالری+lightbox، ویدیوی زبانه، پاراگراف‌های کامل */
+/* موتور صفحه‌های محصول — نسخه ۵: پوسترِ ویدیو (کلیک‌به‌پخش) + canonicalِ زنده */
 (function(){
 "use strict";
 var CFG=window.MQ_PRODUCT_CFG||{};
@@ -12,8 +12,8 @@ function num(n){return isFa()?faD(n):String(n);}
 function attr(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
 
 var CH={
-en:{home:"Home",products:"Products",copy:"Copy link",copied:"Link copied ✓",feat:"Key features",how:"How it works",specs:"Technical specifications",example:"Real-world example",faq:"Questions & answers",vid:"Videos & tutorials",watchAll:"All videos",tv:"View on TradingView →",tvnote:"Official script page with live chart and community comments.",guide:"Deep-dive guide",sup:"Questions? We answer within 48 business hours.",supMail:"Email support",supTg:"Telegram support",portal:"My Licenses",buy:"Purchase",zoom:"Click to enlarge"},
-fa:{home:"خانه",products:"محصولات",copy:"کپی لینک",copied:"لینک کپی شد ✓",feat:"قابلیت‌های کلیدی",how:"نحوه‌ی کار",specs:"مشخصات فنی",example:"مثال واقعی",faq:"پرسش و پاسخ",vid:"ویدیوها و آموزش‌ها",watchAll:"همه‌ی ویدیوها",tv:"مشاهده در تریدینگ‌ویو ←",tvnote:"صفحه‌ی رسمی اسکریپت با چارت زنده و کامنت‌های جامعه.",guide:"راهنمای تخصصی",sup:"سؤالی دارید؟ حداکثر ظرف ۴۸ ساعت کاری پاسخ می‌دهیم.",supMail:"ایمیل پشتیبانی",supTg:"پشتیبانی تلگرام",portal:"لایسنس‌های من",buy:"خرید",zoom:"کلیک برای بزرگ‌نمایی"}
+en:{home:"Home",products:"Products",copy:"Copy link",copied:"Link copied ✓",feat:"Key features",how:"How it works",specs:"Technical specifications",example:"Real-world example",faq:"Questions & answers",vid:"Videos & tutorials",tv:"View on TradingView →",tvnote:"Official script page with live chart and community comments.",guide:"Deep-dive guide",sup:"Questions? We answer within 48 business hours.",supMail:"Email support",supTg:"Telegram support",portal:"My Licenses",buy:"Purchase",zoom:"Click to enlarge",play:"Play video"},
+fa:{home:"خانه",products:"محصولات",copy:"کپی لینک",copied:"لینک کپی شد ✓",feat:"قابلیت‌های کلیدی",how:"نحوه‌ی کار",specs:"مشخصات فنی",example:"مثال واقعی",faq:"پرسش و پاسخ",vid:"ویدیوها و آموزش‌ها",tv:"مشاهده در تریدینگ‌ویو ←",tvnote:"صفحه‌ی رسمی اسکریپت با چارت زنده و کامنت‌های جامعه.",guide:"راهنمای تخصصی",sup:"سؤالی دارید؟ حداکثر ظرف ۴۸ ساعت کاری پاسخ می‌دهیم.",supMail:"ایمیل پشتیبانی",supTg:"پشتیبانی تلگرام",portal:"لایسنس‌های من",buy:"خرید",zoom:"کلیک برای بزرگ‌نمایی",play:"پخش ویدیو"}
 };
 
 var ICONS={
@@ -35,6 +35,7 @@ function icon(k){return '<svg viewBox="0 0 190 180" fill="none" aria-hidden="tru
 var LINK_SVG='<svg viewBox="0 0 24 24" width="13" height="13"><path fill="currentColor" d="M3.9 12a3.1 3.1 0 0 1 3.1-3.1h4V7H7a5 5 0 0 0 0 10h4v-1.9H7A3.1 3.1 0 0 1 3.9 12zM8 13h8v-2H8v2zm9-6h-4v1.9h4a3.1 3.1 0 0 1 0 6.2h-4V17h4a5 5 0 0 0 0-10z"/></svg>';
 var PLUS_SVG='<svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>';
 var ZOOM_SVG='<svg viewBox="0 0 24 24" width="12" height="12"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2z"/></svg>';
+var PLAY_SVG='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>';
 
 /* ── تصاویر محصول ── */
 function images(){
@@ -105,7 +106,7 @@ function renderMain(){
     m+='</div></section>';
   }
   if(C.specs&&C.specs.rows&&C.specs.rows.length) m+='<section class="p-sec rv"><h2>'+t('specs')+'</h2>'+tableHTML(C.specs.rows)+'</section>';
-  /* پاراگراف‌های عمیق: هم deep و هم sections (رفع باگ اصلی) */
+  /* پاراگراف‌های عمیق: هم deep و هم sections */
   var blocks=(C.deep||[]).concat(C.sections||[]);
   for(i=0;i<blocks.length;i++){
     m+='<section class="p-sec rv"><h2>'+L(blocks[i].h)+'</h2><p>'+L(blocks[i].p)+'</p>';
@@ -117,10 +118,11 @@ function renderMain(){
     for(i=0;i<C.example.rows.length;i++) m+='<div><span>'+L(C.example.rows[i][0])+'</span><b>'+L(C.example.rows[i][1])+'</b></div>';
     m+='</div></div></section>';
   }
+  /* ── ویدیو: پوستر + کلیک‌به‌پخش (دیگر جعبه‌ی خراب روی لود اولیه نیست) ── */
   var pv=pickVideos();
   if(pv.embed){
     m+='<section class="p-sec rv"><h2>'+t('vid')+'</h2>'
-     +'<div class="p-video"><iframe src="https://www.youtube-nocookie.com/embed/'+pv.embed.yt+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="'+attr(L(C.name))+'"></iframe></div>';
+     +'<div class="p-video" data-yt="'+pv.embed.yt+'"><img class="p-poster" src="https://i.ytimg.com/vi/'+pv.embed.yt+'/hqdefault.jpg" alt="'+attr(L(C.name))+'" loading="lazy"><button class="p-play" type="button" aria-label="'+attr(t('play'))+'">'+PLAY_SVG+'</button></div>';
     if(pv.all.length>1){
       m+='<div class="p-vidbtns">';
       for(i=0;i<pv.all.length;i++){
@@ -200,7 +202,7 @@ function applyChrome(){
   var nb=$('navBack'); if(nb) nb.textContent=isFa()?'محصولات ←':'← Products';
   var y=new Date().getFullYear(),r=(y<=2025)?'2025':('2025–'+y);
   var yr=$('yr'); if(yr) yr.textContent=isFa()?r.replace(/[0-9]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[+d];}):r;
-    document.title=L(C.name)+' — MAHQuant';
+  document.title=L(C.name)+' — MAHQuant';
   var cn=document.querySelector('link[rel="canonical"]');
   if(cn) cn.href='https://mahquant.com/products/?id='+CFG.id;
   var md=document.querySelector('meta[name="description"]');
@@ -231,6 +233,7 @@ function boot(){
   applyChrome();
   injectSchema();
   onScroll();
+  /* FAQ */
   $('pMain').addEventListener('click',function(e){
     var q=(e.target&&e.target.closest)?e.target.closest('.p-faq-q'):null;
     if(!q)return;
@@ -238,6 +241,14 @@ function boot(){
     var open=item.classList.toggle('open');
     q.setAttribute('aria-expanded',open?'true':'false');
     a.style.maxHeight=open?(a.scrollHeight+'px'):'0px';
+  });
+  /* ── کلیک روی پوستر → بارگذاری پلیر درون‌خطی ── */
+  $('pMain').addEventListener('click',function(e){
+    var v=(e.target&&e.target.closest)?e.target.closest('.p-video[data-yt]'):null;
+    if(!v||v.getAttribute('data-loaded')) return;
+    v.setAttribute('data-loaded','1');
+    var ytid=v.getAttribute('data-yt');
+    v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+ytid+'?autoplay=1&rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="'+attr(L(C.name))+'"></iframe>';
   });
   var lb=$('pLightbox');
   if(lb){
