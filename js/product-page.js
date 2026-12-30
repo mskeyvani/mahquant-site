@@ -88,9 +88,20 @@ function tableHTML(rows){
 }
 /* ── ویدیو: انتخاب زبانه ── */
 function pickVideos(){
-  var v=(C.videos||[]).slice(),cur=isFa()?'fa':'en',embed=null,rest=[],i;
-  for(i=0;i<v.length;i++){ if(v[i].lang===cur&&!embed){embed=v[i];} else {rest.push(v[i]);} }
-  if(!embed&&v.length){embed=v[0];rest=v.slice(1);}
+  var v=(C.videos||[]).slice(),cur=isFa()?'fa':'en',embed=null,i;
+  /* ۱) تطبیقِ دقیق با برچسب lang */
+  for(i=0;i<v.length;i++){ if(v[i].lang===cur){embed=v[i];break;} }
+  /* ۲) اگر lang نبود، از روی متنِ برچسب تشخیص بده (فارسی/انگلیسی) */
+  if(!embed){
+    for(i=0;i<v.length;i++){
+      var lab=String(v[i].en||'')+' '+String(v[i].fa||'');
+      var per=/persian|فارسی/i.test(lab), eng=/english|انگلیسی/i.test(lab);
+      if(cur==='fa'&&per&&!eng){embed=v[i];break;}
+      if(cur==='en'&&eng&&!per){embed=v[i];break;}
+    }
+  }
+  if(!embed&&v.length) embed=v[0];
+  var rest=[]; for(i=0;i<v.length;i++){ if(v[i]!==embed) rest.push(v[i]); }
   return {embed:embed,rest:rest,all:v};
 }
 function renderMain(){
