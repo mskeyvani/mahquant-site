@@ -67,6 +67,9 @@ h1{font-size:23px;font-weight:700;margin-bottom:10px}
 </div>
 <script>
 (function(){
+/* آدرس تمیز راهنما را به فایل واقعی می‌رساند: /guides/smc → smc.html */
+var gm=/^\/guides\/([a-z0-9-]+)\/?$/.exec(location.pathname);
+if(gm&&location.pathname.slice(-5)!=='.html'){location.replace('/guides/'+gm[1]+'.html');return;}
 var T={
  en:{title:"This page drifted off the chart",sub:"The address may be mistyped, or the page has moved. Everything important is one click away.",home:"Back to Home",prod:"Products",buy:"Purchase",help:"Need help?",doc:"404 — Page Not Found | MAHQuant"},
  fa:{title:"این صفحه از چارت خارج شد",sub:"ممکن است آدرس اشتباه تایپ شده باشد یا صفحه جابه‌جا شده باشد. همه‌چیزِ مهم یک کلیک دورتر است.",home:"بازگشت به خانه",prod:"محصولات",buy:"خرید",help:"کمک می‌خواهید؟",doc:"۴۰۴ — صفحه پیدا نشد | MAHQuant"}
