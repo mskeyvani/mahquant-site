@@ -1,4 +1,4 @@
-/* موتور صفحه‌های محصول — نسخه ۲: تصویر واقعی + بلوک‌های غنی */
+/* موتور صفحه‌های محصول — نسخه ۳: گالری+lightbox، ویدیوی زبانه، پاراگراف‌های کامل */
 (function(){
 "use strict";
 var CFG=window.MQ_PRODUCT_CFG||{};
@@ -12,8 +12,8 @@ function num(n){return isFa()?faD(n):String(n);}
 function attr(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
 
 var CH={
-en:{home:"Home",products:"Products",copy:"Copy link",copied:"Link copied ✓",feat:"Key features",how:"How it works",specs:"Specifications",example:"Real-world example",faq:"Questions & answers",vid:"Videos & tutorials",tv:"View on TradingView →",tvnote:"Official script page with live chart and community comments.",guide:"Deep-dive guide",sup:"Questions? We answer within 48 business hours.",supMail:"Email support",supTg:"Telegram support",portal:"My Licenses",buy:"Purchase"},
-fa:{home:"خانه",products:"محصولات",copy:"کپی لینک",copied:"لینک کپی شد ✓",feat:"قابلیت‌های کلیدی",how:"نحوه‌ی کار",specs:"مشخصات فنی",example:"مثال واقعی",faq:"پرسش و پاسخ",vid:"ویدیوها و آموزش‌ها",tv:"مشاهده در تریدینگ‌ویو ←",tvnote:"صفحه‌ی رسمی اسکریپت با چارت زنده و کامنت‌های جامعه.",guide:"راهنمای تخصصی",sup:"سؤالی دارید؟ حداکثر ظرف ۴۸ ساعت کاری پاسخ می‌دهیم.",supMail:"ایمیل پشتیبانی",supTg:"پشتیبانی تلگرام",portal:"لایسنس‌های من",buy:"خرید"}
+en:{home:"Home",products:"Products",copy:"Copy link",copied:"Link copied ✓",feat:"Key features",how:"How it works",specs:"Technical specifications",example:"Real-world example",faq:"Questions & answers",vid:"Videos & tutorials",watchAll:"All videos",tv:"View on TradingView →",tvnote:"Official script page with live chart and community comments.",guide:"Deep-dive guide",sup:"Questions? We answer within 48 business hours.",supMail:"Email support",supTg:"Telegram support",portal:"My Licenses",buy:"Purchase",zoom:"Click to enlarge"},
+fa:{home:"خانه",products:"محصولات",copy:"کپی لینک",copied:"لینک کپی شد ✓",feat:"قابلیت‌های کلیدی",how:"نحوه‌ی کار",specs:"مشخصات فنی",example:"مثال واقعی",faq:"پرسش و پاسخ",vid:"ویدیوها و آموزش‌ها",watchAll:"همه‌ی ویدیوها",tv:"مشاهده در تریدینگ‌ویو ←",tvnote:"صفحه‌ی رسمی اسکریپت با چارت زنده و کامنت‌های جامعه.",guide:"راهنمای تخصصی",sup:"سؤالی دارید؟ حداکثر ظرف ۴۸ ساعت کاری پاسخ می‌دهیم.",supMail:"ایمیل پشتیبانی",supTg:"پشتیبانی تلگرام",portal:"لایسنس‌های من",buy:"خرید",zoom:"کلیک برای بزرگ‌نمایی"}
 };
 
 var ICONS={
@@ -34,12 +34,28 @@ btc:'<circle cx="95" cy="90" r="55" fill="none" stroke="var(--gold)" stroke-widt
 function icon(k){return '<svg viewBox="0 0 190 180" fill="none" aria-hidden="true">'+(ICONS[k]||ICONS.panel)+'</svg>';}
 var LINK_SVG='<svg viewBox="0 0 24 24" width="13" height="13"><path fill="currentColor" d="M3.9 12a3.1 3.1 0 0 1 3.1-3.1h4V7H7a5 5 0 0 0 0 10h4v-1.9H7A3.1 3.1 0 0 1 3.9 12zM8 13h8v-2H8v2zm9-6h-4v1.9h4a3.1 3.1 0 0 1 0 6.2h-4V17h4a5 5 0 0 0 0-10z"/></svg>';
 var PLUS_SVG='<svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>';
+var ZOOM_SVG='<svg viewBox="0 0 24 24" width="12" height="12"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2z"/></svg>';
 
+/* ── تصاویر محصول ── */
+function images(){
+  if(C.images&&C.images.length) return C.images;
+  return ['/images/products/'+(C.img||CFG.id)+'.png'];
+}
 function shotHTML(){
-  var src='/images/products/'+(C.img||CFG.id)+'.png';
-  return '<div class="p-shot ent d3">'
-    +'<img src="'+src+'" alt="'+attr(L(C.name))+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">'
-    +'<span class="p-shot-fb" style="display:none">'+icon(C.icon||'panel')+'</span></div>';
+  var imgs=images(),main=imgs[0],h='<div class="p-shotwrap ent d3">';
+  h+='<div class="p-shot" data-lb="0" tabindex="0" role="button" aria-label="'+attr(t('zoom'))+'">'
+    +'<img src="'+main+'" alt="'+attr(L(C.name))+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">'
+    +'<span class="p-shot-fb" style="display:none">'+icon(C.icon||'panel')+'</span>'
+    +'<span class="p-shot-zoom">'+ZOOM_SVG+t('zoom')+'</span></div>';
+  if(imgs.length>1){
+    h+='<div class="p-thumbs">';
+    for(var i=0;i<imgs.length;i++){
+      h+='<div class="p-thumb'+(i===0?' on':'')+'" data-lb="'+i+'" tabindex="0" role="button">'
+        +'<img src="'+imgs[i]+'" alt="'+attr(L(C.name))+' '+(i+1)+'" loading="lazy" onerror="this.parentNode.style.display=\'none\'"></div>';
+    }
+    h+='</div>';
+  }
+  return h+'</div>';
 }
 function ctasHTML(){
   var h='',a=C.ctas||[];
@@ -62,11 +78,19 @@ function renderHero(){
    +'</div>'+shotHTML()+'</div></div>';
   $('pHero').innerHTML=h;
   var cb=$('copyLink'); if(cb) cb.addEventListener('click',copyLink);
+  wireGallery();
 }
 function tableHTML(rows){
   var h='<div class="p-table"><table>';
   for(var i=0;i<rows.length;i++) h+='<tr><td>'+L(rows[i][0])+'</td><td>'+L(rows[i][1])+'</td></tr>';
   return h+'</table></div>';
+}
+/* ── ویدیو: انتخاب زبانه ── */
+function pickVideos(){
+  var v=(C.videos||[]).slice(),cur=isFa()?'fa':'en',embed=null,rest=[],i;
+  for(i=0;i<v.length;i++){ if(v[i].lang===cur&&!embed){embed=v[i];} else {rest.push(v[i]);} }
+  if(!embed&&v.length){embed=v[0];rest=v.slice(1);}
+  return {embed:embed,rest:rest,all:v};
 }
 function renderMain(){
   var m='',i,j;
@@ -81,10 +105,11 @@ function renderMain(){
     m+='</div></section>';
   }
   if(C.specs&&C.specs.rows&&C.specs.rows.length) m+='<section class="p-sec rv"><h2>'+t('specs')+'</h2>'+tableHTML(C.specs.rows)+'</section>';
-  var deep=C.deep||[];
-  for(i=0;i<deep.length;i++){
-    m+='<section class="p-sec rv"><h2>'+L(deep[i].h)+'</h2><p>'+L(deep[i].p)+'</p>';
-    if(deep[i].list&&deep[i].list.length){ m+='<ul>'; for(j=0;j<deep[i].list.length;j++) m+='<li>'+L(deep[i].list[j])+'</li>'; m+='</ul>'; }
+  /* پاراگراف‌های عمیق: هم deep و هم sections (رفع باگ اصلی) */
+  var blocks=(C.deep||[]).concat(C.sections||[]);
+  for(i=0;i<blocks.length;i++){
+    m+='<section class="p-sec rv"><h2>'+L(blocks[i].h)+'</h2><p>'+L(blocks[i].p)+'</p>';
+    if(blocks[i].list&&blocks[i].list.length){ m+='<ul>'; for(j=0;j<blocks[i].list.length;j++) m+='<li>'+L(blocks[i].list[j])+'</li>'; m+='</ul>'; }
     m+='</section>';
   }
   if(C.example&&C.example.rows&&C.example.rows.length){
@@ -92,12 +117,16 @@ function renderMain(){
     for(i=0;i<C.example.rows.length;i++) m+='<div><span>'+L(C.example.rows[i][0])+'</span><b>'+L(C.example.rows[i][1])+'</b></div>';
     m+='</div></div></section>';
   }
-  if(C.videos&&C.videos.length){
+  var pv=pickVideos();
+  if(pv.embed){
     m+='<section class="p-sec rv"><h2>'+t('vid')+'</h2>'
-     +'<div class="p-video"><iframe src="https://www.youtube-nocookie.com/embed/'+C.videos[0].yt+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="'+attr(L(C.name))+'"></iframe></div>';
-    if(C.videos.length>1){
+     +'<div class="p-video"><iframe src="https://www.youtube-nocookie.com/embed/'+pv.embed.yt+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="'+attr(L(C.name))+'"></iframe></div>';
+    if(pv.all.length>1){
       m+='<div class="p-vidbtns">';
-      for(i=1;i<C.videos.length;i++) m+='<a class="btn-line" href="https://www.youtube.com/watch?v='+C.videos[i].yt+'" target="_blank" rel="noopener">'+(isFa()?C.videos[i].fa:C.videos[i].en)+'</a>';
+      for(i=0;i<pv.all.length;i++){
+        var lab=(isFa()?pv.all[i].fa:pv.all[i].en)||('Video '+(i+1));
+        m+='<a class="btn-line" href="https://www.youtube.com/watch?v='+pv.all[i].yt+'" target="_blank" rel="noopener">'+attr(lab)+'</a>';
+      }
       m+='</div>';
     }
     m+='</section>';
@@ -115,15 +144,46 @@ function renderMain(){
   $('pMain').innerHTML=m;
   revealWatch();
 }
+/* ── گالری + lightbox ── */
+function wireGallery(){
+  var zone=$('pHero'); if(!zone) return;
+  zone.addEventListener('click',function(e){
+    var el=(e.target&&e.target.closest)?e.target.closest('[data-lb]'):null;
+    if(!el) return;
+    openLB(parseInt(el.getAttribute('data-lb'),10));
+  });
+  zone.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'&&e.key!==' ') return;
+    var el=(e.target&&e.target.closest)?e.target.closest('[data-lb]'):null;
+    if(!el) return; e.preventDefault(); openLB(parseInt(el.getAttribute('data-lb'),10));
+  });
+}
+function openLB(idx){
+  var imgs=images(),src=imgs[idx]||imgs[0],lb=$('pLightbox');
+  if(!lb) return;
+  lb.querySelector('img').src=src;
+  lb.querySelector('.lb-cap').textContent=L(C.name)+' · '+(idx+1)+' / '+imgs.length;
+  lb.classList.add('open');
+  document.body.style.overflow='hidden';
+  var ths=document.querySelectorAll('.p-thumb');
+  for(var i=0;i<ths.length;i++) ths[i].classList.toggle('on',i===idx);
+  var main=document.querySelector('.p-shot img');
+  if(main&&imgs[idx]) main.src=imgs[idx];
+}
+function closeLB(){
+  var lb=$('pLightbox'); if(!lb) return;
+  lb.classList.remove('open'); document.body.style.overflow='';
+}
 function injectSchema(){
   var old=document.getElementById('mqProdSchema'); if(old) old.remove();
+  var imgs=images();
   var o={"@context":"https://schema.org","@type":"SoftwareApplication",
     "name":C.name?C.name.en:CFG.id,
     "description":C.tagline?C.tagline.en:"",
     "applicationCategory":"FinanceApplication",
     "brand":{"@type":"Organization","name":"MAHQuant Trading System"},
-    "url":location.href.split('?')[0]+'?id='+CFG.id,
-    "image":"https://mahquant.com/images/products/"+(C.img||CFG.id)+".png",
+    "url":"https://mahquant.com/products/?id="+CFG.id,
+    "image":imgs.map(function(s){return 'https://mahquant.com'+s;}),
     "inLanguage":["en","fa"]};
   if(C.priceNum) o.offers={"@type":"Offer","price":C.priceNum,"priceCurrency":"USD","availability":"https://schema.org/InStock"};
   var s=document.createElement('script'); s.type='application/ld+json'; s.id='mqProdSchema';
@@ -133,10 +193,10 @@ function applyChrome(){
   var first=(C.ctas&&C.ctas[0])||null,nc=$('navCta');
   if(nc&&first){ nc.href=first.href; if(/^https?:/.test(first.href)){nc.target='_blank';nc.rel='noopener';} nc.textContent=isFa()?first.fa:first.en; }
   $('langBtn').textContent=isFa()?'EN':'فا';
-  $('footerHome').textContent=t('home');
-  $('footerProducts').textContent=t('products');
-  $('footerPortal').textContent=t('portal');
-  $('footerBuy').textContent=t('buy');
+  var fh=$('footerHome'); if(fh) fh.textContent=t('home');
+  var fp=$('footerProducts'); if(fp) fp.textContent=t('products');
+  var fo=$('footerPortal'); if(fo) fo.textContent=t('portal');
+  var fb=$('footerBuy'); if(fb) fb.textContent=t('buy');
   var nb=$('navBack'); if(nb) nb.textContent=isFa()?'محصولات ←':'← Products';
   var y=new Date().getFullYear(),r=(y<=2025)?'2025':('2025–'+y);
   var yr=$('yr'); if(yr) yr.textContent=isFa()?r.replace(/[0-9]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[+d];}):r;
@@ -177,6 +237,12 @@ function boot(){
     q.setAttribute('aria-expanded',open?'true':'false');
     a.style.maxHeight=open?(a.scrollHeight+'px'):'0px';
   });
+  var lb=$('pLightbox');
+  if(lb){
+    lb.addEventListener('click',function(e){ if(e.target===lb||e.target.classList.contains('lb-close')) closeLB(); });
+    var lc=lb.querySelector('.lb-close'); if(lc) lc.addEventListener('click',closeLB);
+  }
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeLB(); });
   $('langBtn').addEventListener('click',function(){
     var fa=!isFa();
     document.documentElement.classList.toggle('fa',fa);
