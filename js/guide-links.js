@@ -1,4 +1,4 @@
-/* کارت‌های راهنما → صفحه‌های مستقل سئو (فقط صفحه‌هایی که الان وجود دارند) */
+/* کارت‌های راهنما → صفحه‌های مستقل سئو (هر ۷ مقاله) */
 (function(){
 "use strict";
 var MAP=[
@@ -10,13 +10,10 @@ var MAP=[
  [/dca/i,"dca"],
  [/position|مدیریت پوزیشن/i,"position-management"]
 ];
-var EXISTS=["renko","smc","orb"];
 function slugFor(card){
   var h=card.querySelector("h3"); if(!h) return null;
   var t=h.textContent||"";
-  for(var i=0;i<MAP.length;i++){
-    if(MAP[i][0].test(t)) return (EXISTS.indexOf(MAP[i][1])>-1)?MAP[i][1]:null;
-  }
+  for(var i=0;i<MAP.length;i++) if(MAP[i][0].test(t)) return MAP[i][1];
   return null;
 }
 function wire(){
