@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, follow">
+<title>My Licenses — MAHQuant</title>
+<link rel="icon" type="image/png" href="images/Favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0e1a;--bg2:#0d1220;--card:#131826;--border:#1e2538;--text:#e6e8f0;--muted:#a0aabf;--gold:#d4af37;--gold-soft:rgba(212,175,55,.14);--green:#3ddc84;--amber:#f0b429;--red:#ff5c5c;--gray:#8a93a6}
+body.light{--bg:#f7f8fb;--bg2:#eef1f6;--card:#fff;--border:#dde3ec;--text:#1a2035;--muted:#5a6478;--gold:#a8860b;--gold-soft:rgba(168,134,11,.10)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;min-height:100vh;transition:background .35s,color .35s}
+body.fa{font-family:'Vazirmatn','Inter',sans-serif}
+a{color:inherit;text-decoration:none}
+[hidden]{display:none!important}
+.wrap{max-width:760px;margin:0 auto;padding:20px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--border);gap:12px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--gold);font-weight:800;font-size:20px}
+.logo img{width:38px;height:38px}
+.tools{display:flex;gap:8px;align-items:center}
+.tbtn{background:var(--card);border:1px solid var(--border);color:var(--gold);padding:7px 15px;border-radius:8px;cursor:pointer;font-weight:700;font-size:13px;font-family:inherit}
+.tbtn:hover{border-color:var(--gold)}
+.back{color:var(--muted);font-size:14px}.back:hover{color:var(--gold)}
+h1{font-size:30px;margin:30px 0 8px;color:var(--gold)}
+.sub{color:var(--muted);font-size:15px;margin-bottom:22px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px;box-shadow:0 12px 34px rgba(0,0,0,.3)}
+body.light .card{box-shadow:0 12px 34px rgba(26,32,53,.1)}
+.step{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:800;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:14px}
+.step b{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#e3b62a,#c99711);color:#0a0e1a;font-size:13px}
+label{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
+input[type=email]{width:100%;padding:13px 14px;font-size:15px;border:1px solid var(--border);border-radius:10px;background:var(--bg2);color:var(--text);font-family:inherit}
+input:focus{outline:none;border-color:var(--gold)}
+.code-in{width:100%;padding:14px;font-size:30px;font-weight:800;letter-spacing:12px;text-align:center;direction:ltr;border:1px solid var(--border);border-radius:12px;background:var(--bg2);color:var(--gold);font-family:Consolas,monospace}
+.primary{display:block;width:100%;padding:14px;font-size:15.5px;font-weight:800;background:linear-gradient(135deg,#e3b62a,#c99711);color:#0a0e1a;border:0;border-radius:11px;cursor:pointer;margin-top:16px;font-family:inherit;transition:transform .15s,box-shadow .15s}
+.primary:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(212,175,55,.3)}
+.primary:disabled{opacity:.5;cursor:default;transform:none;box-shadow:none}
+.linkish{background:none;border:0;color:var(--muted);font-size:13px;cursor:pointer;font-family:inherit;text-decoration:underline;padding:6px 0;margin-top:10px}
+.linkish:hover{color:var(--gold)}
+.linkish:disabled{opacity:.55;cursor:default;text-decoration:none}
+.err{background:rgba(255,92,92,.1);border:1px solid rgba(255,92,92,.35);border-inline-start:4px solid var(--red);border-radius:10px;padding:10px 14px;font-size:13.5px;color:var(--red);margin-top:14px;line-height:1.7}
+.note{background:var(--gold-soft);border:1px solid rgba(212,175,55,.3);border-inline-start:4px solid var(--gold);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--text);margin-top:14px;line-height:1.7}
+.priv{font-size:12.5px;color:var(--muted);margin-top:14px;line-height:1.7}
+.sent{font-size:14.5px;margin-bottom:14px;line-height:1.8}
+.sent b{color:var(--gold);word-break:break-all}
+.listhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.listhead .who{font-size:14px;color:var(--muted)}
+.listhead .who b{color:var(--text)}
+.lic{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:20px 22px;margin-bottom:14px;transition:border-color .2s}
+.lic:hover{border-color:var(--gold)}
+.lic-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lic-top h3{font-size:17px;font-weight:700;line-height:1.4}
+.plan{display:inline-block;margin-top:6px;padding:3px 12px;background:var(--gold-soft);color:var(--gold);font-size:12px;font-weight:700;border-radius:16px}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:5px 13px;border-radius:18px;font-size:12px;font-weight:800;white-space:nowrap}
+.badge i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.b-active{background:rgba(61,220,132,.12);color:var(--green);border:1px solid rgba(61,220,132,.4)}
+.b-expiring{background:rgba(240,180,41,.12);color:var(--amber);border:1px solid rgba(240,180,41,.4)}
+.b-expired{background:rgba(255,92,92,.1);color:var(--red);border:1px solid rgba(255,92,92,.35)}
+.b-revoked{background:rgba(138,147,166,.12);color:var(--gray);border:1px solid rgba(138,147,166,.4)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.meta div{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:8px 12px}
+.meta span{display:block;font-size:11.5px;color:var(--muted)}
+.meta b{font-size:13.5px;font-weight:700}
+.meta b.ltr{direction:ltr;unicode-bidi:embed;display:inline-block}
+.keyrow{display:flex;gap:10px;align-items:stretch}
+.key{flex:1;font-family:Consolas,monospace;font-size:13px;word-break:break-all;direction:ltr;text-align:left;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;color:var(--text)}
+.copy{flex:0 0 auto;background:var(--bg2);border:1px solid var(--gold);color:var(--gold);font-weight:700;font-size:13px;padding:0 18px;border-radius:10px;cursor:pointer;font-family:inherit}
+.copy:hover{background:var(--gold-soft)}
+.renew{display:inline-block;margin-top:12px;padding:9px 20px;background:linear-gradient(135deg,#e3b62a,#c99711);color:#0a0e1a;font-weight:800;font-size:13.5px;border-radius:9px}
+.renew:hover{box-shadow:0 8px 20px rgba(212,175,55,.3)}
+.empty{color:var(--muted);font-size:14.5px;text-align:center;padding:20px 0}
+.loading{text-align:center;color:var(--muted);padding:30px 0;font-size:14.5px}
+.spin{display:inline-block;width:22px;height:22px;border:3px solid var(--border);border-top-color:var(--gold);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-6px;margin-inline-end:10px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--card);border:1px solid var(--green);color:var(--green);font-weight:700;font-size:13.5px;padding:10px 22px;border-radius:24px;opacity:0;pointer-events:none;transition:all .25s;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.foot{color:var(--muted);font-size:12.5px;text-align:center;margin-top:26px;line-height:1.9}
+.foot a{color:var(--gold)}
+@media(max-width:560px){h1{font-size:24px}.card{padding:20px}.code-in{font-size:24px;letter-spacing:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="index.html" class="logo"><img src="images/logo.png" alt="MAHQuant"> MAHQuant</a>
+    <div class="tools">
+      <button class="tbtn" id="langBtn" type="button">فا</button>
+      <button class="tbtn" id="themeBtn" type="button">☀</button>
+      <a href="index.html" class="back" id="backLink">← Home</a>
+    </div>
+  </div>
+
+  <h1 id="pgTitle"></h1>
+  <p class="sub" id="pgSub"></p>
+
+  <div class="card" id="signinCard">
+    <div id="stepEmail">
+      <div class="step"><b>1</b><span id="st1"></span></div>
+      <label for="email" id="emailLabel"></label>
+      <input id="email" type="email" autocomplete="email" placeholder="you@example.com" style="direction:ltr;text-align:left">
+      <button class="primary" id="sendBtn" type="button"></button>
+      <p class="priv" id="privacyNote"></p>
+    </div>
+    <div id="stepCode" hidden>
+      <div class="step"><b>2</b><span id="st2"></span></div>
+      <p class="sent" id="sentTo"></p>
+      <label for="code" id="codeLabel"></label>
+      <input id="code" class="code-in" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="••••••">
+      <button class="primary" id="verifyBtn" type="button"></button>
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <button class="linkish" id="resendBtn" type="button"></button>
+        <button class="linkish" id="changeEmail" type="button"></button>
+      </div>
+    </div>
+    <div class="err" id="errBox" hidden></div>
+    <div class="note" id="noteBox" hidden></div>
+  </div>
+
+  <div id="listView" hidden>
+    <div class="listhead">
+      <div class="who" id="whoBox"></div>
+      <button class="tbtn" id="logoutBtn" type="button"></button>
+    </div>
+    <div class="loading" id="loading"><span class="spin"></span><span id="loadingTxt"></span></div>
+    <div id="cards"></div>
+    <div class="err" id="listErr" hidden></div>
+  </div>
+
+  <p class="foot"><span id="supportTxt"></span>: <a href="mailto:mahquant.trading@gmail.com">mahquant.trading@gmail.com</a><br>© <span id="yr"></span> MAHQuant Trading System</p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var CENTRAL='https://script.google.com/macros/s/AKfycbynJnR9H8OrxL91GULltjK860MrstJ6ZRZQOsujU4WdD0dp2sQ4OBPNA8h8Bzpod-Yg/exec';
+var lang='en', theme='dark';
+try{ var sl=localStorage.getItem('MAHQ_LANG'); if(sl==='fa'||sl==='en') lang=sl; }catch(e){}
+try{ theme=localStorage.getItem('MAHQ_THEME')||'dark'; }catch(e){}
+
+var T={
+en:{title:"My Licenses",sub:"Sign in with your purchase e-mail — no password needed. A 6-digit code is sent to your inbox.",
+ back:"← Home",st1:"Your e-mail",st2:"Enter the code",emailLabel:"Purchase e-mail",send:"Send code",
+ priv:"🔒 We only show licenses registered to this e-mail. Codes expire in 10 minutes; sessions last 30 minutes.",
+ sentTo:"We sent a 6-digit code to <b>{e}</b>. Check your inbox (and spam).",
+ codeLabel:"6-digit code",verify:"Show my licenses",resend:"Resend code",resendIn:"Resend in {s}s",change:"Change e-mail",
+ loading:"Loading your licenses…",signedAs:"Signed in as",logout:"Sign out",empty:"No licenses found for this e-mail.",
+ issued:"Issued",expires:"Expires",mt5:"MT5 account",days:"{n} days left",copy:"Copy",copied:"Copied ✓",renew:"Renew",
+ stActive:"Active",stExpiring:"Expiring soon",stExpired:"Expired",stRevoked:"Revoked",
+ support:"Support",busy:"Working…",
+ noteCodeSent:"A new code is on its way — check your inbox.",
+ errInvalid:"Please enter a valid e-mail address.",errConn:"Connection problem. Please try again.",
+ errMsgs:{"invalid e-mail":"Please enter a valid e-mail address.","invalid code":"Enter the 6-digit code from the e-mail.","code expired":"This code has expired. Request a new one.","too many attempts":"Too many wrong attempts. Request a new code.","wrong code":"Wrong code.","session expired":"Your session expired. Please sign in again."},
+ left:"{n} attempts left",
+ products:{mahquant:"MAHQuant BTC DCA",whalesonar:"MAHQuant Whale Sonar",rainbow:"MAHQuant Rainbow (MT5)",trailedge:"MAHQuant TrailEdge Signals (MT5)",positionmanager:"MAHQuant Position Manager (MT5) — Free"},
+ plans:{trial:"Free trial",monthly:"Monthly",quarterly:"3 months",half:"6 months",yearly:"Yearly",lifetime:"Lifetime",free:"Free license"}},
+fa:{title:"لایسنس‌های من",sub:"با ایمیلِ خرید خود وارد شوید — بدون رمز عبور. یک کد ۶ رقمی به ایمیل شما ارسال می‌شود.",
+ back:"خانه ←",st1:"ایمیل شما",st2:"وارد کردن کد",emailLabel:"ایمیل خرید",send:"ارسال کد",
+ priv:"🔒 فقط لایسنس‌های ثبت‌شده با همین ایمیل نمایش داده می‌شود. کدها ۱۰ دقیقه و نشست‌ها ۳۰ دقیقه اعتبار دارند.",
+ sentTo:"یک کد ۶ رقمی به <b>{e}</b> فرستادیم. صندوق ورودی (و اسپم) را ببینید.",
+ codeLabel:"کد ۶ رقمی",verify:"نمایش لایسنس‌های من",resend:"ارسال دوباره کد",resendIn:"ارسال دوباره تا {s} ثانیه",change:"تغییر ایمیل",
+ loading:"در حال بارگذاری لایسنس‌ها…",signedAs:"وارد شده با",logout:"خروج",empty:"لایسنسی برای این ایمیل یافت نشد.",
+ issued:"صدور",expires:"انقضا",mt5:"حساب MT5",days:"{n} روز باقی‌مانده",copy:"کپی",copied:"کپی شد ✓",renew:"تمدید",
+ stActive:"فعال",stExpiring:"نزدیک انقضا",stExpired:"منقضی",stRevoked:"باطل‌شده",
+ support:"پشتیبانی",busy:"در حال انجام…",
+ noteCodeSent:"کد جدید در راه است — ایمیل خود را ببینید.",
+ errInvalid:"لطفاً یک ایمیل معتبر وارد کنید.",errConn:"مشکل اتصال. دوباره تلاش کنید.",
+ errMsgs:{"invalid e-mail":"لطفاً یک ایمیل معتبر وارد کنید.","invalid code":"کد ۶ رقمیِ داخل ایمیل را وارد کنید.","code expired":"این کد منقضی شده است. کد جدید بگیرید.","too many attempts":"تلاش‌های اشتباه زیاد بود. کد جدید بگیرید.","wrong code":"کد اشتباه است.","session expired":"نشست شما منقضی شد. دوباره وارد شوید."},
+ left:"{n} تلاش باقی مانده",
+ products:{mahquant:"سیستم معاملاتی بیت‌کوین MAHQuant",whalesonar:"وِیل سونار MAHQuant",rainbow:"رینبو MAHQuant (MT5)",trailedge:"سیگنال‌های TrailEdge (MT5)",positionmanager:"مدیر پوزیشن MAHQuant (MT5) — رایگان"},
+ plans:{trial:"آزمایش رایگان",monthly:"ماهانه",quarterly:"سه‌ماهه",half:"شش‌ماهه",yearly:"سالانه",lifetime:"مادام‌العمر",free:"لایسنس رایگان"}}
+};
+function t(){return T[lang];}
+function el(i){return document.getElementById(i);}
+function faN(n){return lang==='fa'?String(n).replace(/[0-9]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[+d];}):String(n);}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);}
+
+function call(params,ok,fail){
+  var name='mqp_cb_'+Math.random().toString(36).slice(2),s=document.createElement('script'),done=false,tm;
+  function cleanup(){try{delete window[name];}catch(e){window[name]=undefined;}if(s.parentNode)s.parentNode.removeChild(s);clearTimeout(tm);}
+  window[name]=function(d){done=true;cleanup();ok(d);};
+  var q=[];for(var k in params)if(params.hasOwnProperty(k))q.push(encodeURIComponent(k)+'='+encodeURIComponent(params[k]));
+  q.push('callback='+name);
+  s.src=CENTRAL+'?'+q.join('&');
+  s.onerror=function(){if(!done){cleanup();fail();}};
+  tm=setTimeout(function(){if(!done){cleanup();fail();}},30000);
+  document.head.appendChild(s);
+}
+
+var S=null,email='',lastData=null,cdTimer=null,cdLeft=0;
+try{S=JSON.parse(sessionStorage.getItem('MQ_PORTAL')||'null');}catch(e){S=null;}
+
+function showErr(m){el('errBox').textContent=m;el('errBox').hidden=false;}
+function hideErr(){el('errBox').hidden=true;}
+function showNote(m){el('noteBox').textContent=m;el('noteBox').hidden=false;}
+function hideNote(){el('noteBox').hidden=true;}
+function setBusy(b,on){b.disabled=on;b.dataset.label=b.dataset.label||b.textContent;b.textContent=on?t().busy:b.dataset.label;}
+
+function applyTheme(){document.body.classList.toggle('light',theme==='light');el('themeBtn').textContent=(theme==='light')?'☾':'☀';}
+function applyI18n(){
+  var x=t();
+  document.documentElement.lang=lang;
+  document.documentElement.dir=(lang==='fa')?'rtl':'ltr';
+  document.body.classList.toggle('fa',lang==='fa');
+  document.title=(lang==='fa'?'لایسنس‌های من':'My Licenses')+' — MAHQuant';
+  el('langBtn').textContent=(lang==='fa')?'EN':'فا';
+  el('backLink').textContent=x.back;
+  el('pgTitle').textContent=x.title;el('pgSub').textContent=x.sub;
+  el('st1').textContent=x.st1;el('st2').textContent=x.st2;
+  el('emailLabel').textContent=x.emailLabel;
+  el('sendBtn').dataset.label=x.send;if(!el('sendBtn').disabled)el('sendBtn').textContent=x.send;
+  el('privacyNote').textContent=x.priv;
+  el('codeLabel').textContent=x.codeLabel;
+  el('verifyBtn').dataset.label=x.verify;if(!el('verifyBtn').disabled)el('verifyBtn').textContent=x.verify;
+  el('changeEmail').textContent=x.change;
+  el('sentTo').innerHTML=x.sentTo.replace('{e}',esc(email));
+  renderResend();
+  el('loadingTxt').textContent=x.loading;
+  el('logoutBtn').textContent=x.logout;
+  el('supportTxt').textContent=x.support;
+  if(lastData)renderList(lastData);
+}
+function renderResend(){
+  var b=el('resendBtn');
+  if(cdLeft>0){b.disabled=true;b.textContent=t().resendIn.replace('{s}',faN(cdLeft));}
+  else{b.disabled=false;b.textContent=t().resend;}
+}
+function startCd(n){
+  cdLeft=n;renderResend();
+  if(cdTimer)clearInterval(cdTimer);
+  cdTimer=setInterval(function(){cdLeft--;if(cdLeft<=0){clearInterval(cdTimer);cdTimer=null;cdLeft=0;}renderResend();},1000);
+}
+function showStep(n){
+  el('stepEmail').hidden=(n!==1);
+  el('stepCode').hidden=(n!==2);
+  hideErr();
+  if(n===2){el('sentTo').innerHTML=t().sentTo.replace('{e}',esc(email));el('code').value='';setTimeout(function(){el('code').focus();},50);}
+}
+function setView(v){
+  el('signinCard').hidden=(v!=='signin');
+  el('listView').hidden=(v!=='list');
+}
+
+el('sendBtn').addEventListener('click',function(){
+  hideErr();hideNote();
+  var e=el('email').value.replace(/^\s+|\s+$/g,'').toLowerCase();
+  if(!validEmail(e)){showErr(t().errInvalid);return;}
+  email=e;
+  var b=el('sendBtn');setBusy(b,true);
+  call({action:'portal_request',email:e,lang:lang},function(d){
+    setBusy(b,false);
+    if(!d||!d.ok){showErr(t().errMsgs[d&&d.error]||t().errConn);return;}
+    showStep(2);startCd(d.cooldown||60);
+  },function(){setBusy(b,false);showErr(t().errConn);});
+});
+el('email').addEventListener('keydown',function(e){if(e.key==='Enter')el('sendBtn').click();});
+
+el('code').addEventListener('input',function(){
+  this.value=this.value.replace(/\D/g,'').slice(0,6);
+  if(this.value.length===6)el('verifyBtn').click();
+});
+el('verifyBtn').addEventListener('click',function(){
+  hideErr();hideNote();
+  var c=el('code').value.replace(/\D/g,'');
+  if(c.length!==6){showErr(t().errMsgs['invalid code']);return;}
+  var b=el('verifyBtn');setBusy(b,true);
+  call({action:'portal_verify',email:email,code:c},function(d){
+    setBusy(b,false);
+    if(!d||!d.ok){
+      var m=t().errMsgs[d&&d.error]||t().errConn;
+      if(d&&d.error==='wrong code'&&typeof d.left==='number')m+=' — '+t().left.replace('{n}',faN(d.left));
+      showErr(m);return;
+    }
+    S={t:d.token,e:email};
+    try{sessionStorage.setItem('MQ_PORTAL',JSON.stringify(S));}catch(e){}
+    loadList();
+  },function(){setBusy(b,false);showErr(t().errConn);});
+});
+el('resendBtn').addEventListener('click',function(){
+  if(cdLeft>0)return;
+  hideErr();hideNote();
+  call({action:'portal_request',email:email,lang:lang},function(d){
+    if(d&&d.ok){startCd(d.cooldown||60);showNote(t().noteCodeSent);}
+    else showErr(t().errConn);
+  },function(){showErr(t().errConn);});
+});
+el('changeEmail').addEventListener('click',function(){showStep(1);hideNote();el('email').focus();});
+
+function loadList(){
+  setView('list');
+  el('loading').hidden=false;el('cards').innerHTML='';el('listErr').hidden=true;
+  el('whoBox').innerHTML=esc(t().signedAs)+' <b>'+esc(S.e)+'</b>';
+  call({action:'portal_list',token:S.t},function(d){
+    el('loading').hidden=true;
+    if(!d||!d.ok){
+      if(d&&d.error==='session expired'){
+        S=null;try{sessionStorage.removeItem('MQ_PORTAL');}catch(e){}
+        setView('signin');showStep(1);showErr(t().errMsgs['session expired']);
+      }else{el('listErr').textContent=t().errConn;el('listErr').hidden=false;}
+      return;
+    }
+    lastData=d;renderList(d);
+  },function(){el('loading').hidden=true;el('listErr').textContent=t().errConn;el('listErr').hidden=false;});
+}
+function renderList(d){
+  el('whoBox').innerHTML=esc(t().signedAs)+' <b>'+esc(d.email)+'</b>';
+  var arr=d.licenses||[];
+  if(!arr.length){el('cards').innerHTML='<div class="card"><p class="empty">'+esc(t().empty)+'</p></div>';return;}
+  var x=t(),h='';
+  for(var i=0;i<arr.length;i++){
+    var L=arr[i];
+    var st=L.status==='active'?(L.days<=30?'expiring':'active'):L.status;
+    var stTxt={active:x.stActive,expiring:x.stExpiring,expired:x.stExpired,revoked:x.stRevoked}[st];
+    var pname=x.products[L.product]||L.product;
+    var plname=x.plans[L.plan]||L.plan;
+    h+='<div class="lic"><div class="lic-top"><div><h3>'+esc(pname)+'</h3><span class="plan">'+esc(plname)+'</span></div>'
+      +'<span class="badge b-'+st+'"><i></i>'+esc(stTxt)+'</span></div>'
+      +'<div class="meta">'
+      +'<div><span>'+esc(x.issued)+'</span><b class="ltr">'+esc(L.issued)+'</b></div>'
+      +'<div><span>'+esc(x.expires)+'</span><b class="ltr">'+esc(L.expires)+'</b></div>';
+    if(st==='active'||st==='expiring')h+='<div><span>&nbsp;</span><b>'+esc(x.days.replace('{n}',faN(L.days)))+'</b></div>';
+    if(L.mt5)h+='<div><span>'+esc(x.mt5)+'</span><b class="ltr">'+esc(L.mt5)+'</b></div>';
+    h+='</div><div class="keyrow"><div class="key">'+esc(L.key)+'</div>'
+      +'<button class="copy" type="button" data-copy="'+esc(L.key)+'">'+esc(x.copy)+'</button></div>';
+    if(['monthly','quarterly','half','yearly'].indexOf(L.plan)>=0)
+      h+='<a class="renew" href="purchase.html?product='+encodeURIComponent(L.product)+'&plan='+encodeURIComponent(L.plan)+'">'+esc(x.renew)+' ←</a>';
+    h+='</div>';
+  }
+  el('cards').innerHTML=h;
+}
+function toast(m){var tt=el('toast');tt.textContent=m;tt.classList.add('show');setTimeout(function(){tt.classList.remove('show');},1600);}
+el('cards').addEventListener('click',function(e){
+  var b=(e.target&&e.target.closest)?e.target.closest('[data-copy]'):null;
+  if(!b)return;
+  var txt=b.getAttribute('data-copy');
+  function ok(){toast(t().copied);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,function(){fallback();});}
+  else fallback();
+  function fallback(){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(err){}document.body.removeChild(ta);}
+});
+el('logoutBtn').addEventListener('click',function(){
+  S=null;lastData=null;try{sessionStorage.removeItem('MQ_PORTAL');}catch(e){}
+  setView('signin');showStep(1);hideNote();
+});
+el('langBtn').addEventListener('click',function(){
+  lang=(lang==='fa')?'en':'fa';
+  try{localStorage.setItem('MAHQ_LANG',lang);}catch(e){}
+  try{window.parent.postMessage({type:'MAHQ_LANG',lang:lang},'*');}catch(e){}
+  applyI18n();
+});
+el('themeBtn').addEventListener('click',function(){
+  theme=(theme==='light')?'dark':'light';
+  try{localStorage.setItem('MAHQ_THEME',theme);}catch(e){}
+  applyTheme();
+});
+
+(function(){
+  var y=new Date().getFullYear();
+  el('yr').textContent=(y<=2025)?'2025':('2025–'+y);
+})();
+applyTheme();applyI18n();
+if(S&&S.t){email=S.e||'';loadList();}
+else{setView('signin');showStep(1);}
+})();
+</script>
+<script src="js/analytics.js?v=1"></script>
+</body>
+</html>
