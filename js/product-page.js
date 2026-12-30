@@ -200,7 +200,9 @@ function applyChrome(){
   var nb=$('navBack'); if(nb) nb.textContent=isFa()?'محصولات ←':'← Products';
   var y=new Date().getFullYear(),r=(y<=2025)?'2025':('2025–'+y);
   var yr=$('yr'); if(yr) yr.textContent=isFa()?r.replace(/[0-9]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[+d];}):r;
-  document.title=L(C.name)+' — MAHQuant';
+    document.title=L(C.name)+' — MAHQuant';
+  var cn=document.querySelector('link[rel="canonical"]');
+  if(cn) cn.href='https://mahquant.com/products/?id='+CFG.id;
   var md=document.querySelector('meta[name="description"]');
   if(md&&C.tagline) md.setAttribute('content',L(C.tagline));
 }
