@@ -328,8 +328,29 @@ function ensurePrivLink(){
   if(a.textContent!==label) a.textContent=label;
 }
 
+/* ---------------- 6.5) سال کپی‌رایت پویا ---------------- */
+var COPY_START=2025;
+function faDigits(s){ return String(s).replace(/[0-9]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[+d];}); }
+function yearRange(){
+  var y=new Date().getFullYear();
+  return (y<=COPY_START)?String(COPY_START):(COPY_START+'–'+y);
+}
+function fixCopyright(){
+  var f=document.querySelector('footer'); if(!f) return;
+  var range=(lang()==='fa')?faDigits(yearRange()):yearRange();
+  var re=/©\s*[0-9۰-۹]{4}(?:\s*(?:–|-)\s*[0-9۰-۹]{4})?/;
+  var nodes=f.querySelectorAll('*');
+  for(var i=0;i<nodes.length;i++){
+    var n=nodes[i];
+    if(n.children.length===0 && n.textContent.indexOf('©')>-1){
+      var nt=n.textContent.replace(re,'© '+range);
+      if(nt!==n.textContent) n.textContent=nt;
+    }
+  }
+}
+
 /* ---------------- init ---------------- */
-function refresh(){ annRender(); faqRender(); navFaqRender(); tgRender(); decorate(true); ensurePrivLink(); }
+function refresh(){ annRender(); faqRender(); navFaqRender(); tgRender(); decorate(true); ensurePrivLink(); fixCopyright(); }
 function init(){
   injectCSS();
   buildAnn();
@@ -338,6 +359,7 @@ function init(){
   buildTg();
   buildPriv();
   ensurePrivLink();
+  fixCopyright();
   decorate(true);
   if(window.MutationObserver){
     var grids=[el("freeGrid"),el("paidGrid")];
