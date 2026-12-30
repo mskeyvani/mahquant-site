@@ -32,7 +32,7 @@ PCONTENT["position-manager"] = {
      p:{en:"The panel ships as five coordinated pages: main dashboard, risk limits, partial exits, alerts, and the live trade dock. Each page is designed for speed: <b>one click, one rule, one outcome</b>.",fa:"این پنل در پنج صفحه‌ی هماهنگ ارائه می‌شود: داشبورد اصلی، حدود ریسک، خروج پله‌ای، هشدارها و داک زنده معاملات. هر صفحه برای سرعت طراحی شده: <b>یک کلیک، یک قانون، یک نتیجه</b>."}}
   ],
   videos:[
-    {yt:"jNVWeLDXvgc",en:"Product tour (Persian)",fa:"گشت محصول"},
+    {yt:"jNVweLDXvgc",en:"Product tour (Persian)",fa:"گشت محصول"},
     {yt:"F-1wRm6P89o",en:"Product tour (English)",fa:"گشت محصول (انگلیسی)"}
   ],
   ctas:[{kind:"gold",en:"Get free license →",fa:"دریافت لایسنس رایگان ←",href:"/purchase.html?product=positionmanager&plan=free"}],
