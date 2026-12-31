@@ -72,7 +72,7 @@ function renderHero(){
    +'<div class="crumbs ent"><a href="/">'+t('home')+'</a><span>/</span><a href="/index.html#products">'+t('products')+'</a><span>/</span><b>'+attr(L(C.name))+'</b></div>'
    +'<div class="p-hero-grid"><div>'
    +'<span class="kicker ent d1"><i></i>'+attr(L(C.tag))+'</span>'
-   +'<h1 class="ent d2">'+attr(L(C.name))+(C.badge?' <span class="pbadge'+(C.badgeKind==='paid'?' paid':'')+'">'+attr(L(C.badge))+'</span>':'')+'</h1>'
+   +'<h1 class="ent d2">'+attr(L(C.name))+(C.badge?' <span class="pbadge'+(C.badgeKind==='paid'?' paid':'')+'">'+attr(C.badgeKind==='paid'?L(C.badge):(isFa()?'رایگان':'FREE'))+'</span>':'')+'</h1>'
    +'<p class="stand ent d3">'+L(C.tagline)+'</p>'
    +'<div class="p-ctas ent d4">'+ctasHTML()+'</div>'
    +'<div class="p-meta ent d4">'+(C.price?'<span class="chip price">'+attr(L(C.price))+'</span>':'')
