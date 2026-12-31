@@ -15,13 +15,13 @@ var TXT={
   en:{ ann:"Position Manager v20.2 is live — 100+ features across 5 pages, with a complete bilingual user guide.",
        annLink:"See the product", dismiss:"Dismiss announcement",
        faqTitle:"Frequently Asked Questions", faqSub:"Payment, delivery and licenses — everything to know before you buy.",
-       navFaq:"FAQ", badgeFree:"FREE", badgeLive:"LIVE",
+       navFaq:"FAQ", navAbout:"About", badgeFree:"FREE", badgeLive:"LIVE",
        tg:"Chat on Telegram", moreSocial:"More channels", closeSocial:"Close channels", privacy:"Privacy Policy",
        privTitle:"MAHQuant — Privacy Policy", privUpd:"Last updated: December 2026 · MAHQuant Trading System" },
   fa:{ ann:"مدیر پوزیشن v20.2 منتشر شد — بیش از ۱۰۰ قابلیت در ۵ صفحه، همراه با راهنمای کامل دوزبانه.",
        annLink:"مشاهده محصول", dismiss:"بستن اعلان",
        faqTitle:"سؤالات پرتکرار", faqSub:"پرداخت، تحویل و لایسنس — هر آنچه پیش از خرید باید بدانید.",
-       navFaq:"سؤالات", badgeFree:"رایگان", badgeLive:"زنده",
+       navFaq:"سؤالات", navAbout:"درباره", badgeFree:"رایگان", badgeLive:"زنده",
        tg:"گفتگو در تلگرام", moreSocial:"شبکه‌های بیشتر", closeSocial:"بستن شبکه‌ها", privacy:"حریم خصوصی",
        privTitle:"MAHQuant — حریم خصوصی", privUpd:"آخرین به‌روزرسانی: دسامبر ۲۰۲۶ · سیستم معاملاتی MAHQuant" }
 };
@@ -247,10 +247,13 @@ function buildNavFaq(){
   navPortalA=document.createElement("a"); navPortalA.href="my-licenses.html";
   navPortalA.innerHTML=KEY_SVG+'<span class="mql-label"></span>';
   if(buy) nl.insertBefore(navPortalA,buy); else nl.appendChild(navPortalA);
+  navAboutA=document.createElement("a"); navAboutA.href="about.html";
+  nl.insertBefore(navAboutA,navPortalA);
   navFaqRender();
 }
 function navFaqRender(){
   if(navFaqA) navFaqA.textContent=t().navFaq;
+  if(navAboutA) navAboutA.textContent=t().navAbout;
   if(navPortalA){
     var lbl=(lang()==="fa")?"لایسنس‌های من":"My Licenses";
     var sp=navPortalA.querySelector(".mql-label"); if(sp) sp.textContent=lbl;
