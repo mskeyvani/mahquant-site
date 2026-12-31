@@ -201,7 +201,7 @@ function injectSchema(){
       {"@type":"ListItem","position":3,"name":nm,"item":url}
     ]}};
   if(C.priceNum) app.offers={"@type":"Offer","price":C.priceNum,"priceCurrency":"USD","availability":"https://schema.org/InStock","url":base+"/purchase.html"};
-  if(C.videos&&C.videos.length){
+  if(false){
     app.video=C.videos.map(function(v){
       return {"@type":"VideoObject",
         "name":(E(v)||'video')+" — "+nm,
