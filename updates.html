@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAHQuant — Updates & Changelog</title>
+<meta name="description" content="Latest updates to the MAHQuant trading platform: product pages, guides, licensing, checkout and SEO improvements.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mahquant.com/updates.html">
+<link rel="icon" type="image/png" href="/images/Favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script>
+/* زبان و تم را قبل از رندر اعمال کن — همان کلیدهای سراسریِ سایت */
+try{
+  if(localStorage.getItem('MAHQ_LANG')==='fa'){document.documentElement.lang='fa';document.documentElement.dir='rtl';document.documentElement.classList.add('fa');}
+  if(localStorage.getItem('MAHQ_THEME')==='light')document.documentElement.classList.add('light');
+}catch(e){}
+</script>
+<style>
+/* ── متغیرهای تم — سازگار با بقیه‌ی سایت ── */
+:root{--bg:#0a0e1a;--bg2:#0d1220;--card:#131826;--border:#1e2538;--text:#e6e8f0;--muted:#a0aabf;--gold:#d4af37;--gold-soft:rgba(212,175,55,.14);--bull:#3ddc84;--cyan:#39d0d8;--violet:#a78bfa}
+html.light{--bg:#f7f8fb;--bg2:#eef1f6;--card:#fff;--border:#dde3ec;--text:#1a2035;--muted:#5a6478;--gold:#a8860b;--gold-soft:rgba(168,134,11,.10);--bull:#0a7a2f;--cyan:#0e7490;--violet:#6d5bd0}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.85;transition:background .35s,color .35s;overflow-x:hidden}
+html.fa body{font-family:'Vazirmatn','Inter',sans-serif}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--gold);color:#0a0e1a}
+*{scrollbar-width:thin;scrollbar-color:var(--gold) var(--bg2)}
+*::-webkit-scrollbar{width:10px}
+*::-webkit-scrollbar-track{background:var(--bg2)}
+*::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold),#c99711);border-radius:8px;border:2px solid var(--bg2)}
+.aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(640px 380px at 12% -4%,rgba(212,175,55,.13),transparent 65%),radial-gradient(560px 360px at 92% 12%,rgba(57,208,216,.10),transparent 65%)}
+/* ── ناوبری ── */
+.nav{position:sticky;top:0;z-index:1000;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-in{max-width:880px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--gold);font-weight:800;font-size:19px}
+.logo img{width:38px;height:38px;object-fit:contain}
+.nav-back{color:var(--muted);font-size:13.5px;font-weight:600}
+.nav-back:hover{color:var(--gold)}
+.nav-sp{flex:1}
+.tbtn{background:var(--card);border:1px solid var(--border);color:var(--gold);padding:7px 14px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:700;font-family:inherit}
+.tbtn:hover{border-color:var(--gold)}
+/* ── سربرگ ── */
+.u-head{max-width:880px;margin:0 auto;padding:48px 22px 8px}
+.u-kicker{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 45%,var(--border));background:var(--gold-soft);padding:6px 14px;border-radius:20px;margin-bottom:16px}
+.u-kicker i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(212,175,55,.18)}
+h1{font-size:clamp(28px,4.2vw,40px);font-weight:800;line-height:1.28;margin-bottom:12px}
+.u-sub{color:var(--muted);font-size:16px;max-width:62ch}
+/* ── خطِ زمانی ── */
+.u-wrap{max-width:880px;margin:0 auto;padding:30px 22px 70px;position:relative}
+/* ستونِ عمودی که به لبه‌ها محو می‌شود — همان حسِ divider نازک */
+.u-wrap::before{content:"";position:absolute;inset-block:30px;inset-inline-start:31px;width:2px;background:linear-gradient(180deg,transparent,var(--gold) 10%,var(--gold) 90%,transparent);opacity:.55}
+html.fa .u-wrap::before{inset-inline-start:auto;inset-inline-end:31px}
+.cl-item{position:relative;padding-inline-start:64px;margin-bottom:26px}
+html.fa .cl-item{padding-inline-start:0;padding-inline-end:64px}
+/* گره‌ی دایره‌ایِ رنگی — به‌جای emoji */
+.cl-dot{position:absolute;inset-inline-start:24px;top:18px;width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--bg),0 0 0 5px color-mix(in srgb,var(--gold) 40%,transparent);z-index:2}
+html.fa .cl-dot{inset-inline-start:auto;inset-inline-end:24px}
+.cl-item.feature .cl-dot{background:var(--cyan);box-shadow:0 0 0 4px var(--bg),0 0 0 5px color-mix(in srgb,var(--cyan) 40%,transparent)}
+.cl-item.fix .cl-dot{background:var(--bull);box-shadow:0 0 0 4px var(--bg),0 0 0 5px color-mix(in srgb,var(--bull) 40%,transparent)}
+.cl-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 22px;transition:border-color .2s,transform .2s}
+.cl-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.cl-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.cl-date{font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.4px}
+.cl-tag{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:3px 10px;border-radius:14px}
+.cl-item.major .cl-tag{background:var(--gold-soft);color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+.cl-item.feature .cl-tag{background:color-mix(in srgb,var(--cyan) 14%,transparent);color:var(--cyan);border:1px solid color-mix(in srgb,var(--cyan) 45%,transparent)}
+.cl-item.fix .cl-tag{background:color-mix(in srgb,var(--bull) 14%,transparent);color:var(--bull);border:1px solid color-mix(in srgb,var(--bull) 45%,transparent)}
+.cl-card h2{font-size:17px;font-weight:800;margin-bottom:6px}
+.cl-card p{font-size:14.5px;color:var(--muted);margin:0}
+/* ── فوتر ── */
+footer{border-top:1px solid var(--border);padding:34px 22px;text-align:center;color:var(--muted);font-size:13px}
+footer img{width:44px;height:44px;object-fit:contain;margin-bottom:8px}
+.f-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:10px 0}
+.f-links a{color:var(--gold);font-weight:600}
+.f-links a:hover{text-decoration:underline}
+/* ── انیمیشن ورود ── */
+.ent{opacity:0;transform:translateY(16px);animation:entIn .6s ease forwards}
+@keyframes entIn{to{opacity:1;transform:none}}
+@media(max-width:640px){
+.nav-in{padding:10px 14px;gap:10px}
+.nav-back{display:none}
+.logo span{display:none}
+.u-head{padding:32px 16px 6px}
+.u-wrap{padding:24px 16px 50px}
+h1{font-size:26px}
+}
+@media (prefers-reduced-motion: reduce){
+.ent{animation:none!important;opacity:1;transform:none}
+html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"></div>
+<nav class="nav">
+  <div class="nav-in">
+    <a href="/" class="logo"><img src="/images/logo.png" alt="MAHQuant"><span>MAHQuant</span></a>
+    <a href="/" class="nav-back" id="navBack">← Home</a>
+    <div class="nav-sp"></div>
+    <button class="tbtn" id="langBtn" type="button">فا</button>
+    <button class="tbtn" id="themeBtn" type="button">☀</button>
+  </div>
+</nav>
+<header class="u-head">
+  <span class="u-kicker ent"><i></i><span id="kickerTxt">PLATFORM UPDATES</span></span>
+  <h1 class="ent" id="uTitle">What's new at MAHQuant</h1>
+  <p class="u-sub ent" id="uSub">A running log of everything we ship — product pages, guides, licensing, checkout and search visibility.</p>
+</header>
+<main class="u-wrap" id="timeline"></main>
+<footer>
+  <img src="/images/logo.png" alt="MAHQuant">
+  <div class="f-links">
+    <a href="/" id="fHome">Home</a>
+    <a href="/index.html#products" id="fProducts">Products</a>
+    <a href="/my-licenses.html" id="fPortal">My Licenses</a>
+    <a href="/purchase.html" id="fBuy">Purchase</a>
+  </div>
+  <div>© <span id="yr"></span> MAHQuant Trading System</div>
+</footer>
+<script>
+/* ── داده‌ی تغییرات — دوزبانه، واقعی، بر اساس آنچه ساخته شد ── */
+var CHANGELOG=[
+ {date:"2026-12-31",kind:"major",
+  en:{t:"14 standalone product pages",d:"Every tool now has its own rich page — how-it-works, technical specs, a real worked example, a gallery with click-to-enlarge, and a Q&A section."},
+  fa:{t:"۱۴ صفحه‌ی محصولِ مستقل",d:"هر ابزار حالا صفحه‌ی اختصاصیِ غنی دارد — نحوه‌ی کار، مشخصات فنی، یک مثالِ واقعیِ حل‌شده، گالری با بزرگ‌نماییِ کلیک‌کن، و بخشِ پرسش‌وپاسخ."}},
+ {date:"2026-12-31",kind:"feature",
+  en:{t:"Structured data verified",d:"Breadcrumbs and Software Application markup now validate clean in Google's Rich Results test across all product pages."},
+  fa:{t:"داده‌ی ساختاریافته تأییدشده",d:"نشانه‌گذاریِ مسیرِ ناوبری و نرم‌افزار حالا در آزمونِ نتایجِ غنیِ گوگل روی همه‌ی صفحاتِ محصول بدون خطا تأیید می‌شود."}},
+ {date:"2026-12-31",kind:"fix",
+  en:{t:"Bilingual video playback",d:"Product pages now play the Persian demo in Persian mode and the English demo in English mode, inline — no more broken or mismatched player."},
+  fa:{t:"پخشِ دوزبانه‌ی ویدیو",d:"صفحاتِ محصول حالا در حالتِ فارسی دموِ فارسی و در حالتِ انگلیسی دموِ انگلیسی را درونِ همان صفحه پخش می‌کنند — دیگر پلیرِ خراب یا ناهمخوان نیست."}},
+ {date:"2026-12-30",kind:"feature",
+  en:{t:"Seven expert guides",d:"Deep, standalone articles for Renko, Smart Money Concepts, Opening Range Breakout, Position Management, Portfolio Risk, Trailing Stops and Bitcoin DCA."},
+  fa:{t:"هفت راهنمای تخصصی",d:"مقاله‌های عمیق و مستقل برای رنکو، مفاهیم پول هوشمند، شکست رنج افتتاحیه، مدیریت پوزیشن، ریسک پورتفوی، تریلینگ استاپ و DCA بیت‌کوین."}},
+ {date:"2026-12-30",kind:"feature",
+  en:{t:"License portal + USDT checkout",d:"A bilingual 'My Licenses' area with email + 6-digit code lookup, renewals, and a dedicated checkout that settles in USDT."},
+  fa:{t:"پورتالِ لایسنس + چک‌اوتِ USDT",d:"بخشِ دوزبانه‌ی «لایسنس‌های من» با جست‌وجو با ایمیل و کدِ ۶ رقمی، تمدید، و یک چک‌اوتِ اختصاصی که با USDT تسویه می‌شود."}},
+ {date:"2026-12-29",kind:"feature",
+  en:{t:"Private analytics dashboard",d:"A first-party visit tracker and dashboard — no third-party cookies, full ownership of the numbers."},
+  fa:{t:"داشبوردِ آماریِ اختصاصی",d:"ردیابِ بازدید و داشبوردِ درون‌سایتی — بدون کوکی‌های شخص‌ثالث، مالکیتِ کاملِ اعداد."}},
+ {date:"2026-12-28",kind:"major",
+  en:{t:"Search Console live",d:"Sitemap submitted and accepted; 30 pages discovered and 20 indexed within the first day."},
+  fa:{t:"سرچ کنسول فعال شد",d:"نقشه‌ی سایت ثبت و تأیید شد؛ ۳۰ صفحه کشف و ۲۰ صفحه در همان روزِ اول ایندکس شدند."}}
+];
+function $(i){return document.getElementById(i);}
+function isFa(){return document.documentElement.classList.contains('fa');}
+function faD(n){return String(n).replace(/[0-9]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[+d];});}
+function fmtDate(s){return isFa()?faD(s):s;}
+var T={
+ en:{kicker:"PLATFORM UPDATES",title:"What's new at MAHQuant",sub:"A running log of everything we ship — product pages, guides, licensing, checkout and search visibility.",back:"← Home",home:"Home",products:"Products",portal:"My Licenses",buy:"Purchase",
+   tag:{major:"RELEASE",feature:"FEATURE",fix:"FIX"}},
+ fa:{kicker:"به‌روزرسانی‌های پلتفرم",title:"تازه‌های ماه‌کوانت",sub:"گزارشِ پیوسته‌ی هر آنچه عرضه می‌کنیم — صفحاتِ محصول، راهنماها، لایسنس، چک‌اوت و دیده‌شدن در جست‌وجو.",back:"خانه ←",home:"خانه",products:"محصولات",portal:"لایسنس‌های من",buy:"خرید",
+   tag:{major:"آپدیت",feature:"قابلیت",fix:"رفع باگ"}}
+};
+function render(){
+  var t=T[isFa()?'fa':'en'],h='',i,c;
+  for(i=0;i<CHANGELOG.length;i++){
+    c=CHANGELOG[i];
+    var body=isFa()?c.fa:c.en;
+    h+='<article class="cl-item '+c.kind+' ent" style="animation-delay:'+(i*0.06)+'s">'
+      +'<span class="cl-dot"></span>'
+      +'<div class="cl-card">'
+      +'<div class="cl-meta"><span class="cl-date">'+fmtDate(c.date)+'</span><span class="cl-tag">'+t.tag[c.kind]+'</span></div>'
+      +'<h2>'+body.t+'</h2><p>'+body.d+'</p>'
+      +'</div></article>';
+  }
+  $('timeline').innerHTML=h;
+  $('kickerTxt').textContent=t.kicker;
+  $('uTitle').textContent=t.title;
+  $('uSub').textContent=t.sub;
+  $('navBack').textContent=t.back;
+  $('fHome').textContent=t.home;
+  $('fProducts').textContent=t.products;
+  $('fPortal').textContent=t.portal;
+  $('fBuy').textContent=t.buy;
+  $('langBtn').textContent=isFa()?'EN':'فا';
+  var y=new Date().getFullYear(),r=(y<=2025)?'2025':('2025–'+y);
+  $('yr').textContent=isFa()?faD(r):r;
+  document.title=isFa()?'ماه‌کوانت — تازه‌ها و تغییرات':'MAHQuant — Updates & Changelog';
+}
+$('langBtn').addEventListener('click',function(){
+  var fa=!isFa();
+  document.documentElement.classList.toggle('fa',fa);
+  document.documentElement.lang=fa?'fa':'en';
+  document.documentElement.dir=fa?'rtl':'ltr';
+  try{localStorage.setItem('MAHQ_LANG',fa?'fa':'en');}catch(e){}
+  render();
+});
+$('themeBtn').addEventListener('click',function(){
+  var light=!document.documentElement.classList.contains('light');
+  document.documentElement.classList.toggle('light',light);
+  try{localStorage.setItem('MAHQ_THEME',light?'light':'dark');}catch(e){}
+  $('themeBtn').textContent=light?'☾':'☀';
+});
+$('themeBtn').textContent=document.documentElement.classList.contains('light')?'☾':'☀';
+render();
+</script>
+</body>
+</html>
