@@ -64,7 +64,7 @@ fa:"<h3>۱. چه چیزی جمع می‌کنیم</h3><p>در صفحه خرید: 
    "<h3>۶. حقوق شما</h3><p>برای دریافت نسخه یا حذف رکوردهای خود به mahquant.trading@gmail.com پیام بدهید. توجه: تا زمانی که لایسنس فعال است، رکورد آن برای اعتبارسنجی باید نگهداری شود.</p>"
 };
 
-var BADGES={ "position-manager":["free","ver"], "atr-scalp":["free"], "smart-timing":["free"], "whale-sonar":["live"] };
+var BADGES={ "position-manager":["free","ver"], "atr-scalp":["free"], "smart-timing":["free"], "whale-sonar":["live"], "renko-shadow":["free"], "fractal-signal":["free"], "supply-demand":["free"], "sessions":["free"], "weekly-daily-hl":["free"], "divergence":["free"], "sp2l":["free"] };
 
 /* ---------------- CSS ---------------- */
 function injectCSS(){
