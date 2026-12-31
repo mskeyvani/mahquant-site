@@ -94,6 +94,36 @@ html.light .pillar:hover{box-shadow:0 16px 40px rgba(26,32,53,.14)}
 .pillar .pic svg{width:30px;height:30px}
 .pillar h3{font-size:20px;font-weight:800;margin-bottom:8px}
 .pillar p{color:var(--muted);font-size:14.5px}
+/* ── THE MARK — رمزِ نام ── */
+.mk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.mk-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px 22px;position:relative;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+.mk-card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+html.light .mk-card{box-shadow:0 5px 16px rgba(26,32,53,.07)}
+html.light .mk-card:hover{box-shadow:0 16px 40px rgba(26,32,53,.14)}
+.mk-card .mk-init{position:absolute;top:-16px;inset-inline-end:8px;font-size:120px;font-weight:900;line-height:1;opacity:.07;pointer-events:none;font-family:'Inter',sans-serif}
+.mk-card.c-gold .mk-init{color:var(--gold)} .mk-card.c-cyan .mk-init{color:var(--cyan)} .mk-card.c-bull .mk-init{color:var(--bull)}
+.mk-card .mk-node{width:12px;height:12px;border-radius:50%;display:inline-block;margin-inline-end:10px;vertical-align:middle}
+.mk-card.c-gold .mk-node{background:var(--gold)} .mk-card.c-cyan .mk-node{background:var(--cyan)} .mk-card.c-bull .mk-node{background:var(--bull)}
+.mk-word{font-size:22px;font-weight:800;letter-spacing:.5px;display:inline;vertical-align:middle}
+.mk-gloss{display:block;color:var(--muted);font-size:13px;font-weight:600;margin:6px 0 12px;letter-spacing:1px}
+.mk-desc{color:var(--muted);font-size:14.5px;line-height:1.8;margin:12px 0 0}
+.mk-quant{margin-top:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--violet) 12%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--violet) 40%,var(--border));border-radius:16px;padding:26px 28px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.mk-quant .mk-qinit{width:54px;height:54px;border-radius:14px;background:color-mix(in srgb,var(--violet) 16%,transparent);color:var(--violet);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;flex:0 0 auto;font-family:'Inter',sans-serif}
+.mk-quant .mk-qbody{flex:1;min-width:240px}
+.mk-quant .mk-qword{font-size:20px;font-weight:800;color:var(--violet)}
+.mk-quant .mk-qgloss{color:var(--muted);font-size:13px;font-weight:600;margin-inline-start:10px;letter-spacing:1px}
+.mk-quant .mk-qdesc{color:var(--muted);font-size:14.5px;margin-top:6px;line-height:1.8}
+.mk-eq{direction:ltr;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:30px}
+.mk-lt{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;font-family:'Inter',sans-serif}
+.mk-lt.c-gold{background:var(--gold-soft);color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+.mk-lt.c-cyan{background:color-mix(in srgb,var(--cyan) 14%,transparent);color:var(--cyan);border:1px solid color-mix(in srgb,var(--cyan) 45%,transparent)}
+.mk-lt.c-bull{background:color-mix(in srgb,var(--bull) 14%,transparent);color:var(--bull);border:1px solid color-mix(in srgb,var(--bull) 45%,transparent)}
+.mk-op{color:var(--muted);font-size:22px;font-weight:700}
+.mk-mah{padding:8px 16px;border-radius:12px;font-size:20px;font-weight:900;letter-spacing:2px;color:var(--text);border:1px solid var(--border);background:var(--card);font-family:'Inter',sans-serif}
+.mk-qterm{color:var(--violet);border-color:color-mix(in srgb,var(--violet) 45%,transparent);letter-spacing:1px}
+.mk-brand{font-size:clamp(22px,3vw,30px);font-weight:900;letter-spacing:.5px;background:linear-gradient(100deg,var(--gold),#f5e6a8 50%,var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-family:'Inter',sans-serif}
+html.light .mk-brand{background-image:linear-gradient(100deg,#8a6d08,#c9a227 50%,#8a6d08)}
+.mk-cap{text-align:center;color:var(--muted);font-size:15.5px;margin-top:16px;font-weight:600}
 /* ── چه می‌سازیم ── */
 .builds{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .build-chip{display:inline-flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 18px;font-size:14.5px;font-weight:600}
@@ -130,6 +160,7 @@ footer img{width:44px;height:44px;object-fit:contain;margin-bottom:8px}
 @media(max-width:860px){
 .pillars{grid-template-columns:1fr}
 .stats{grid-template-columns:repeat(2,1fr)}
+.mk-grid{grid-template-columns:1fr}
 }
 @media(max-width:640px){
 .nav-in{padding:10px 16px;gap:10px}
@@ -142,6 +173,9 @@ footer img{width:44px;height:44px;object-fit:contain;margin-bottom:8px}
 .beliefs{padding-inline-start:40px}
 .belief .dot{inset-inline-start:-32px}
 html.fa .belief .dot{inset-inline-end:-32px}
+.mk-quant{padding:22px 20px}
+.mk-lt{width:40px;height:40px;font-size:18px}
+.mk-card .mk-init{font-size:90px}
 }
 @media (prefers-reduced-motion: reduce){
 .rv{transition:none;opacity:1;transform:none}
@@ -174,6 +208,18 @@ html{scroll-behavior:auto}
   <h2 class="rv" id="originTitle"></h2>
   <p class="big rv" id="originP1"></p>
   <p class="big rv" id="originP2"></p>
+</section>
+
+<div class="ab-div"></div>
+
+<section class="ab-sec">
+  <div class="ab-eyebrow rv" id="markEye"></div>
+  <h2 class="rv" id="markTitle"></h2>
+  <p class="big rv" id="markIntro"></p>
+  <div class="mk-grid" id="markWords"></div>
+  <div class="mk-quant rv" id="markQuant"></div>
+  <div class="mk-eq rv" id="markEq"></div>
+  <p class="mk-cap rv" id="markCap"></p>
 </section>
 
 <div class="ab-div"></div>
@@ -242,6 +288,18 @@ en:{
   originTitle:"Every tool began as a real problem",
   originP1:"In the complex, volatile landscape of global financial markets, success is rarely luck. It is the product of disciplined risk management, precise execution and intelligent automation — and the absence of hype.",
   originP2:"So we stopped building promises and started building instruments. Each product in this suite was forged against real market conditions, tested where it mattered, and shipped only when it earned its place.",
+  mark:{
+    eye:"OUR NAME IS OUR MANIFESTO",
+    title:"Mindset · Awareness · Harmony — bound by Quant",
+    intro:"Look closely at our mark and you find the whole philosophy written into three letters. MAH is not an acronym we invented for a logo — it is the order in which we believe a trader must operate. Quant is the engine that makes it measurable.",
+    words:[
+      {k:"M", c:"c-gold", w:"Mindset", g:"", d:"The discipline to act on logic, not emotion — the inner architecture every decision rests on."},
+      {k:"A", c:"c-cyan", w:"Awareness", g:"", d:"Reading the market as it truly is, not as you wish it to be — perception before action."},
+      {k:"H", c:"c-bull", w:"Harmony", g:"", d:"Risk, execution and time moving as one coherent system — nothing fighting the rest."}
+    ],
+    quant:{k:"Q", w:"Quant", g:"", d:"The mathematics that turns a philosophy into instruments you can measure, test and trust."},
+    eqCap:"Three human virtues, one quantitative engine — this is MAHQuant."
+  },
   beliefsEye:"WHAT WE STAND FOR",
   beliefsTitle:"Four principles, non-negotiable",
   beliefs:[
@@ -287,7 +345,19 @@ fa:{
   originEye:"از کجا آغاز شد",
   originTitle:"هر ابزار، از یک مسئله‌ی واقعی متولد شد",
   originP1:"در فضایِ پیچیده و پرنوسانِ بازارهایِ مالیِ جهانی، موفقیت به‌ندرت تصادفی است. آن، حاصلِ مدیریتِ ریسکِ منضبط، اجرایِ دقیق و اتوماسیونِ هوشمند است — و نبودِ هیاهو.",
-  originP2:"پس ما ساختنِ وعده را متوقف کردیم و شروع به ساختنِ ابزار کردیم. هر محصولِ این مجموعه، در برابرِ شرایطِ واقعیِ بازار ساخته شده، آن‌جا که مهم بود آزمایش شده، و تنها وقتی عرضه شده که جایگاهش را کسب کرده باشد.",
+  originP2:"پس ما ساختنِ وعده را متوقف کردیم و شروع به ساختنِ ابزار کردیم. هر محصولِ این مجموعه، در برابرِ شرایطِ واقعیِ بازار ساخته شده، آن‌ جا که مهم بود آزمایش شده، و تنها وقتی عرضه شده که جایگاهش را کسب کرده باشد.",
+  mark:{
+    eye:"نامِ ما، مانیفستِ ماست",
+    title:"مایندست · اورنس · هارمونی — پیوندخورده با کوانت",
+    intro:"با دقت به نشانِ ما نگاه کنید و تمامِ فلسفه را در سه حرف خواهید یافت. MAH مخففی نیست که برای لوگو ساخته باشیم — بلکه ترتیبی است که باور داریم یک معامله‌گر باید در آن عمل کند. و Quant موتوری است که آن را قابل‌سنجش می‌کند.",
+    words:[
+      {k:"M", c:"c-gold", w:"Mindset", g:"ذهنیت", d:"انضباطِ عمل بر پایه‌ی منطق، نه احساس — معماریِ درونی‌ای که هر تصمیم بر آن استوار است."},
+      {k:"A", c:"c-cyan", w:"Awareness", g:"آگاهی", d:"خواندنِ بازار آن‌گونه که واقعاً هست، نه آن‌گونه که می‌خواهید باشد — ادراک پیش از اقدام."},
+      {k:"H", c:"c-bull", w:"Harmony", g:"هارمونی", d:"ریسک، اجرا و زمان که چون یک سیستمِ منسجم حرکت می‌کنند — هیچ‌چیز علیه بقیه."}
+    ],
+    quant:{k:"Q", w:"Quant", g:"کمّی", d:"ریاضیاتی که یک فلسفه را به ابزارهایی قابل‌سنجش، قابل‌آزمون و قابل‌اعتماد بدل می‌کند."},
+    eqCap:"سه فضیلتِ انسانی، یک موتورِ کمّی — این است MAHQuant."
+  },
   beliefsEye:"به چه اعتقاد داریم",
   beliefsTitle:"چهار اصل، غیرقابل‌مذاکره",
   beliefs:[
@@ -342,6 +412,17 @@ function render(){
   $('heroLead').textContent=c.heroLead;
   $('originEye').textContent=c.originEye; $('originTitle').textContent=c.originTitle;
   $('originP1').textContent=c.originP1; $('originP2').textContent=c.originP2;
+  /* ── THE MARK ── */
+  $('markEye').textContent=c.mark.eye;
+  $('markTitle').textContent=c.mark.title;
+  $('markIntro').textContent=c.mark.intro;
+  h=''; for(i=0;i<c.mark.words.length;i++){ var mw=c.mark.words[i];
+    h+='<div class="mk-card '+mw.c+' rv" style="transition-delay:'+(i*0.08)+'s"><span class="mk-init">'+mw.k+'</span><span class="mk-node"></span><span class="mk-word">'+mw.w+'</span>'+(isFa()&&mw.g?'<span class="mk-gloss">'+mw.g+'</span>':'')+'<p class="mk-desc">'+mw.d+'</p></div>'; }
+  $('markWords').innerHTML=h;
+  var q=c.mark.quant;
+  $('markQuant').innerHTML='<span class="mk-qinit">'+q.k+'</span><div class="mk-qbody"><span class="mk-qword">'+q.w+'</span>'+(isFa()&&q.g?'<span class="mk-qgloss">'+q.g+'</span>':'')+'<p class="mk-qdesc">'+q.d+'</p></div>';
+  $('markEq').innerHTML='<span class="mk-lt c-gold">M</span><span class="mk-op">+</span><span class="mk-lt c-cyan">A</span><span class="mk-op">+</span><span class="mk-lt c-bull">H</span><span class="mk-op">=</span><span class="mk-mah">MAH</span><span class="mk-op">+</span><span class="mk-mah mk-qterm">Quant</span><span class="mk-op">=</span><span class="mk-brand">MAHQuant</span>';
+  $('markCap').textContent=c.mark.eqCap;
   $('beliefsEye').textContent=c.beliefsEye; $('beliefsTitle').textContent=c.beliefsTitle;
   h=''; for(i=0;i<c.beliefs.length;i++){ var b=c.beliefs[i];
     h+='<div class="belief '+b.c+' rv" style="transition-delay:'+(i*0.08)+'s"><span class="dot"></span><h3>'+b.h+'</h3><p>'+b.p+'</p></div>'; }
