@@ -101,7 +101,7 @@ PCONTENT["atr-scalp"] = {
     [{en:"Languages",fa:"زبان‌ها"},{en:"English / Persian",fa:"انگلیسی / فارسی"}]
   ]},
   sections:[
-    {h:{en:"Quiet by design",fa":"عمداً ساکت"},
+    {h:{en:"Quiet by design",fa:"عمداً ساکت"},
      p:{en:"Most scalp indicators scream on every candle and drown you in false entries. ATR Scalp is engineered to say nothing most of the time — it only speaks when volatility and pattern align, which is precisely when a scalp has an edge.",fa:"بیشتر اندیکاتورهای اسکلپ روی هر کندل فریاد می‌زنند و شما را در ورود‌های کاذب غرق می‌کنند. اسکلپ A طوری مهندسی شده که بیشترِ وقت هیچ نگوید — فقط وقتی نوسان و الگو هم‌راستا شوند حرف می‌زند، یعنی دقیقاً همان‌جا که اسکلپ لبه‌ی سود دارد."}},
     {h:{en:"The volatility gate, in plain terms",fa:"دروازه‌ی نوسان، به زبان ساده"},
      p:{en:"ATR measures how much price is truly moving. By refusing signals below your chosen floor, the gate filters the dead hours that eat scalpers alive and leaves only the moves worth trading.",fa:"ATR می‌سنجد قیمت چقدر واقعاً حرکت می‌کند. با ردّ سیگنال‌های زیر کفِ انتخابی‌ات، دروازه ساعات مرده‌ای را که اسکلپرها را زنده می‌خورند فیلتر می‌کند و فقط حرکت‌های ارزش معامله را می‌گذارد."}}
