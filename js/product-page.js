@@ -1,4 +1,4 @@
-/* موتور صفحه‌های محصول — نسخه ۵: پوسترِ ویدیو (کلیک‌به‌پخش) + canonicalِ زنده */
+/* موتور صفحه‌های محصول — نسخه ۹: بسته‌ی schema (FAQ + Breadcrumb + Video) */
 (function(){
 "use strict";
 var CFG=window.MQ_PRODUCT_CFG||{};
@@ -6,6 +6,7 @@ var C=(window.PCONTENT||{})[CFG.id]||{};
 function $(i){return document.getElementById(i);}
 function isFa(){return document.documentElement.classList.contains('fa');}
 function L(o){if(!o)return '';return isFa()?(o.fa||o.en||''):(o.en||o.fa||'');}
+function E(o){return (o&&(o.en||o.fa))||'';} /* همیشه انگلیسی برای schema */
 function t(k){return (CH[isFa()?'fa':'en']||{})[k]||'';}
 function faD(n){return String(n).replace(/[0-9]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[+d];});}
 function num(n){return isFa()?faD(n):String(n);}
@@ -86,12 +87,10 @@ function tableHTML(rows){
   for(var i=0;i<rows.length;i++) h+='<tr><td>'+L(rows[i][0])+'</td><td>'+L(rows[i][1])+'</td></tr>';
   return h+'</table></div>';
 }
-/* ── ویدیو: انتخاب زبانه ── */
+/* ── ویدیو: انتخاب زبانه (با fallback به متنِ برچسب) ── */
 function pickVideos(){
   var v=(C.videos||[]).slice(),cur=isFa()?'fa':'en',embed=null,i;
-  /* ۱) تطبیقِ دقیق با برچسب lang */
   for(i=0;i<v.length;i++){ if(v[i].lang===cur){embed=v[i];break;} }
-  /* ۲) اگر lang نبود، از روی متنِ برچسب تشخیص بده (فارسی/انگلیسی) */
   if(!embed){
     for(i=0;i<v.length;i++){
       var lab=String(v[i].en||'')+' '+String(v[i].fa||'');
@@ -117,7 +116,6 @@ function renderMain(){
     m+='</div></section>';
   }
   if(C.specs&&C.specs.rows&&C.specs.rows.length) m+='<section class="p-sec rv"><h2>'+t('specs')+'</h2>'+tableHTML(C.specs.rows)+'</section>';
-  /* پاراگراف‌های عمیق: هم deep و هم sections */
   var blocks=(C.deep||[]).concat(C.sections||[]);
   for(i=0;i<blocks.length;i++){
     m+='<section class="p-sec rv"><h2>'+L(blocks[i].h)+'</h2><p>'+L(blocks[i].p)+'</p>';
@@ -129,7 +127,6 @@ function renderMain(){
     for(i=0;i<C.example.rows.length;i++) m+='<div><span>'+L(C.example.rows[i][0])+'</span><b>'+L(C.example.rows[i][1])+'</b></div>';
     m+='</div></div></section>';
   }
-  /* ── ویدیو: پوستر + کلیک‌به‌پخش (دیگر جعبه‌ی خراب روی لود اولیه نیست) ── */
   var pv=pickVideos();
   if(pv.embed){
     m+='<section class="p-sec rv"><h2>'+t('vid')+'</h2>'
@@ -162,8 +159,7 @@ function wireGallery(){
   var zone=$('pHero'); if(!zone) return;
   zone.addEventListener('click',function(e){
     var el=(e.target&&e.target.closest)?e.target.closest('[data-lb]'):null;
-    if(!el) return;
-    openLB(parseInt(el.getAttribute('data-lb'),10));
+    if(!el) return; openLB(parseInt(el.getAttribute('data-lb'),10));
   });
   zone.addEventListener('keydown',function(e){
     if(e.key!=='Enter'&&e.key!==' ') return;
@@ -176,8 +172,7 @@ function openLB(idx){
   if(!lb) return;
   lb.querySelector('img').src=src;
   lb.querySelector('.lb-cap').textContent=L(C.name)+' · '+(idx+1)+' / '+imgs.length;
-  lb.classList.add('open');
-  document.body.style.overflow='hidden';
+  lb.classList.add('open'); document.body.style.overflow='hidden';
   var ths=document.querySelectorAll('.p-thumb');
   for(var i=0;i<ths.length;i++) ths[i].classList.toggle('on',i===idx);
   var main=document.querySelector('.p-shot img');
@@ -187,20 +182,43 @@ function closeLB(){
   var lb=$('pLightbox'); if(!lb) return;
   lb.classList.remove('open'); document.body.style.overflow='';
 }
+/* ═══ بسته‌ی schema: SoftwareApplication + Breadcrumb + FAQ + Video ═══ */
 function injectSchema(){
   var old=document.getElementById('mqProdSchema'); if(old) old.remove();
-  var imgs=images();
-  var o={"@context":"https://schema.org","@type":"SoftwareApplication",
-    "name":C.name?C.name.en:CFG.id,
-    "description":C.tagline?C.tagline.en:"",
+  var imgs=images(), base='https://mahquant.com', url=base+'/products/?id='+CFG.id;
+  var nm=E(C.name)||CFG.id, desc=E(C.tagline);
+  var app={"@context":"https://schema.org","@type":"SoftwareApplication",
+    "name":nm,"description":desc,
     "applicationCategory":"FinanceApplication",
-    "brand":{"@type":"Organization","name":"MAHQuant Trading System"},
-    "url":"https://mahquant.com/products/?id="+CFG.id,
-    "image":imgs.map(function(s){return 'https://mahquant.com'+s;}),
-    "inLanguage":["en","fa"]};
-  if(C.priceNum) o.offers={"@type":"Offer","price":C.priceNum,"priceCurrency":"USD","availability":"https://schema.org/InStock"};
+    "operatingSystem":C.tv?"TradingView":"MetaTrader 5",
+    "brand":{"@type":"Organization","name":"MAHQuant Trading System","url":base+"/"},
+    "url":url,
+    "image":imgs.map(function(s){return base+s;}),
+    "inLanguage":["en","fa"],
+    "breadcrumb":{"@type":"BreadcrumbList","itemListElement":[
+      {"@type":"ListItem","position":1,"name":"Home","item":base+"/"},
+      {"@type":"ListItem","position":2,"name":"Products","item":base+"/index.html#products"},
+      {"@type":"ListItem","position":3,"name":nm,"item":url}
+    ]}};
+  if(C.priceNum) app.offers={"@type":"Offer","price":C.priceNum,"priceCurrency":"USD","availability":"https://schema.org/InStock","url":base+"/purchase.html"};
+  if(C.videos&&C.videos.length){
+    app.video=C.videos.map(function(v){
+      return {"@type":"VideoObject",
+        "name":(E(v)||'video')+" — "+nm,
+        "description":desc,
+        "thumbnailUrl":"https://i.ytimg.com/vi/"+v.yt+"/hqdefault.jpg",
+        "embedUrl":"https://www.youtube.com/embed/"+v.yt,
+        "contentUrl":"https://www.youtube.com/watch?v="+v.yt};
+    });
+  }
+  var arr=[app];
+  if(C.faq&&C.faq.length){
+    arr.push({"@context":"https://schema.org","@type":"FAQPage","mainEntity":C.faq.map(function(f){
+      return {"@type":"Question","name":E(f.q),"acceptedAnswer":{"@type":"Answer","text":E(f.a)}};
+    })});
+  }
   var s=document.createElement('script'); s.type='application/ld+json'; s.id='mqProdSchema';
-  s.textContent=JSON.stringify(o); document.head.appendChild(s);
+  s.textContent=JSON.stringify(arr); document.head.appendChild(s);
 }
 function applyChrome(){
   var first=(C.ctas&&C.ctas[0])||null,nc=$('navCta');
@@ -239,12 +257,7 @@ function onScroll(){
   if(tt) tt.classList.toggle('show',(h.scrollTop||0)>500);
 }
 function boot(){
-  renderHero();
-  renderMain();
-  applyChrome();
-  injectSchema();
-  onScroll();
-  /* FAQ */
+  renderHero(); renderMain(); applyChrome(); injectSchema(); onScroll();
   $('pMain').addEventListener('click',function(e){
     var q=(e.target&&e.target.closest)?e.target.closest('.p-faq-q'):null;
     if(!q)return;
@@ -253,7 +266,6 @@ function boot(){
     q.setAttribute('aria-expanded',open?'true':'false');
     a.style.maxHeight=open?(a.scrollHeight+'px'):'0px';
   });
-  /* ── کلیک روی پوستر → بارگذاری پلیر درون‌خطی ── */
   $('pMain').addEventListener('click',function(e){
     var v=(e.target&&e.target.closest)?e.target.closest('.p-video[data-yt]'):null;
     if(!v||v.getAttribute('data-loaded')) return;
