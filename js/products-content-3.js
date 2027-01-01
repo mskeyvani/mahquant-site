@@ -31,7 +31,7 @@ PCONTENT["keylevel"] = {
     [{en:"Trend filter",fa:"فیلتر روند"},{en:"EMA on user-selected HTF",fa:"EMA روی HTF انتخابی کاربر"}]
   ]},
   sections:[
-    {h:{en:"Why four sources, not one",fa:"چرا چهار منبع، نه یکی"},p:{en:"A single-level tool reacts to noise. Four independent sources converging on the same zone is confluence — the kind of agreement that separates high-probability setups from random touches.",fa:"یک ابزارِ تک‌سطحی به نویز واکنش نشان می‌دهد. چهار منبع مستقل که روی یک ناحیه هم‌گرا شوند، هم‌گرایی است — همان نوع توافقی که ستاپ‌های با احتمال بالا را از لمس‌های تصادفی جدا می‌کند."}},
+    {h:{en:"Why four sources, not one",fa:"چرا چهار منبع، نه یکی"},p:{en:"A single-level tool reacts to noise. Four independent sources converging on the same zone is confluence — the kind of agreement that separates high-probability setups from random touches.",fa:"یک ابزار تک‌سطحی به نویز واکنش نشان می‌دهد. چهار منبع مستقل که روی یک ناحیه هم‌گرا شوند، هم‌گرایی است — همان نوع توافقی که ستاپ‌های با احتمال بالا را از لمس‌های تصادفی جدا می‌کند."}},
     {h:{en:"Transparency over magic",fa:"شفافیت به‌جای جادو"},p:{en:"Every skipped signal tells you why: flat too short, against HTF trend, no confirmation candle. No black box — just measurable rules you can trust.",fa:"هر سیگنال ردشده دلیلش را می‌گوید: تخت خیلی کوتاه، خلاف روند HTF، بدون کندل تأیید. بدون جعبه سیاه — فقط قوانین قابل اندازه‌گیری که می‌توانی بهشان اعتماد کنی."}}
   ],
   example:{title:{en:"Gold — four sources agree",fa:"طلا — چهار منبع توافق می‌کنند"},rows:[
@@ -140,12 +140,58 @@ PCONTENT["ichimquality"] = {
   ]
 };
 
+PCONTENT["structureflow"] = {
+  icon:"strat", img:"structureflow", images:["/images/products/structureflow.png"],
+  badge:{en:"Analysis Suite",fa:"مجموعه تحلیل"}, badgeKind:"paid",
+  name:{en:"MAHQuant StructureFlow",fa:"ماه‌کوانت استراکچرفلو"},
+  tag:{en:"MT5 Indicator",fa:"اندیکاتور MT5"},
+  tagline:{en:"Market structure decoded: BOS/CHoCH breaks, Origin & Flip order blocks, and break-candle quality scoring with full trade simulation.",fa:"ساختار بازار رمزگشایی‌شده: شکست‌های BOS/CHoCH، اوردر بلاک‌های Origin و Flip، و امتیازدهی کیفیت کندل شکست با شبیه‌سازی کامل معاملات."},
+  price:{en:"From $25",fa:"از ۲۵ دلار"}, priceNum:"25",
+  features:[
+    {en:"<b>BOS / CHoCH detection</b> — internal and swing layers with wick-sweep logic to filter out fake breaks.",fa:"<b>تشخیص BOS/CHoCH</b> — لایه‌های internal و swing با منطق wick-sweep برای فیلتر شکست‌های فیک."},
+    {en:"<b>Origin & Flip order blocks</b> — strong-zone 2/4 candle engulf patterns with FVG validation.",fa:"<b>اوردر بلاک‌های Origin و Flip</b> — الگوهای strong-zone ۲/۴ کندلی انگالف با اعتبارسنجی FVG."},
+    {en:"<b>Break-candle quality score</b> — grades (A/B/C) based on body%, break%, and opposite wick%.",fa:"<b>امتیاز کیفیت کندل شکست</b> — درجه‌بندی (A/B/C) بر اساس بدنه٪، شکست٪ و شدو مخالف٪."},
+    {en:"<b>Entry 1 + Entry 2</b> — pullback limit orders with independent targets and expiry management.",fa:"<b>ورود ۱ + ورود ۲</b> — سفارش‌های لیمیت در پولبک با اهداف مستقل و مدیریت انقضا."},
+    {en:"<b>Full trade simulation</b> — RF, partial exits, trailing stops, and CSV export for deep analysis.",fa:"<b>شبیه‌سازی کامل معاملات</b> — RF، خروج بخشی، تریلینگ استاپ، و خروجی CSV برای تحلیل عمیق."}
+  ],
+  how:[
+    {h:{en:"Map the structure",fa:"نقشه‌برداری ساختار"},p:{en:"The engine tracks internal and swing pivots, identifying valid BOS and CHoCH breaks while ignoring mere data shifts.",fa:"موتور پیوت‌های internal و swing را ردیابی و شکست‌های معتبر BOS و CHoCH را شناسایی می‌کند و جابجایی‌های ساده داده را نادیده می‌گیرد."}},
+    {h:{en:"Validate the break or OB",fa:"اعتبارسنجی شکست یا OB"},p:{en:"Signals fire on high-quality break candles or retraces into Origin/Flip order blocks that meet strong-zone engulf and FVG criteria.",fa:"سیگنال‌ها روی کندل‌های شکست باکیفیت یا پولبک‌ها به اوردر بلاک‌های Origin/Flip که معیارهای انگالف strong-zone و FVG را دارند شلیک می‌شوند."}},
+    {h:{en:"Manage the trade",fa:"مدیریت معامله"},p:{en:"The simulator applies your Risk-Free, partial exit, and trailing stop rules to every historical signal, showing the true edge.",fa:"شبیه‌ساز قوانین Risk-Free، خروج بخشی و تریلینگ استاپ شما را روی هر سیگنال تاریخی اعمال و لبه واقعی را نشان می‌دهد."}},
+    {h:{en:"Export and analyze",fa:"خروجی و تحلیل"},p:{en:"Use the CSV export to dive into every BOS and closed trade, filtering by quality score, OB type, or market phase.",fa:"از خروجی CSV برای بررسی عمیق هر BOS و معامله بسته‌شده استفاده کنید و بر اساس امتیاز کیفیت، نوع OB یا فاز بازار فیلتر کنید."}}
+  ],
+  specs:{rows:[
+    [{en:"Platform",fa:"پلتفرم"},{en:"MetaTrader 5",fa:"متاتریدر ۵"}],
+    [{en:"License",fa:"لایسنس"},{en:"Account-locked, online verification",fa:"قفل‌شده به حساب، تأیید آنلاین"}],
+    [{en:"Signals",fa:"سیگنال‌ها"},{en:"BOS, CHoCH, Origin OB, Flip OB",fa:"BOS، CHoCH، اوردر بلاک Origin، اوردر بلاک Flip"}],
+    [{en:"Management",fa:"مدیریت"},{en:"RF, Partial, Trailing, Entry 2",fa:"RF، خروج بخشی، تریلینگ، ورود ۲"}],
+    [{en:"Statistics",fa:"آمار"},{en:"Win rate, Net R, Max DD, CSV export",fa:"نرخ برد، خالص R، حداکثر DD، خروجی CSV"}]
+  ]},
+  sections:[
+    {h:{en:"Why structure matters",fa:"چرا ساختار مهم است"},p:{en:"Indicators lag, but market structure leads. By reading the actual breaks of internal and swing pivots, StructureFlow puts you on the right side of the institutional flow before the crowd catches on.",fa:"اندیکاتورها تأخیر دارند، اما ساختار بازار پیشرو است. با خواندن شکست‌های واقعی پیوت‌های internal و swing، استراکچرفلو شما را پیش از آنکه جمعیت متوجه شود در سمت درست جریان نهادی قرار می‌دهد."}},
+    {h:{en:"The strong-zone filter",fa:"فیلتر strong-zone"},p:{en:"Most order block tools draw every minor pullback. StructureFlow requires a 2- or 4-candle full engulf pattern and a confirmed FVG, stripping away the noise and leaving only the zones where smart money actually stepped in.",fa:"اکثر ابزارهای اوردر بلاک هر پولبک جزئی را رسم می‌کنند. استراکچرفلو نیاز به الگوی انگالف کامل ۲ یا ۴ کندلی و یک FVG تأییدشده دارد، نویز را حذف و فقط نواحی‌ای را باقی می‌گذارد که پول هوشمند واقعاً وارد آن‌ها شده است."}}
+  ],
+  example:{title:{en:"Gold — Flip OB retrace",fa:"طلا — پولبک به اوردر بلاک Flip"},rows:[
+    [{en:"Structure",fa:"ساختار"},{en:"Bullish BOS breaks internal swing high",fa:"BOS صعودی سقف internal را می‌شکند"}],
+    [{en:"OB Formation",fa:"تشکیل OB"},{en:"Flip OB forms at the last healthy pullback",fa:"اوردر بلاک Flip در آخرین پولبک سالم تشکیل می‌شود"}],
+    [{en:"Validation",fa:"اعتبارسنجی"},{en:"Strong-zone engulf + 15-pip FVG confirmed",fa:"انگالف strong-zone + FVG ۱۵ پیپی تأیید شد"}],
+    [{en:"Entry",fa:"ورود"},{en:"Limit fill at OB edge · SL below FVG",fa:"پر شدن لیمیت در لبه OB · SL زیر FVG"}],
+    [{en:"Result",fa:"نتیجه"},{en:"TP2 hit · +4.2R · RF locked",fa:"TP2 خورد · +۴٫۲R · RF قفل شد"}]
+  ]},
+  videos:[], ctas:[{kind:"gold",en:"Get license →",fa:"دریافت لایسنس ←",href:"/purchase.html?product=structureflow"}],
+  guide:null,
+  faq:[
+    {q:{en:"Does it repaint?",fa:"آیا ریپینت می‌کند؟"},a:{en:"No. Swings are confirmed only after N closed candles, and signals are locked on the bar close. The structure never moves backwards.",fa:"خیر. سوینگ‌ها فقط پس از N کندل بسته‌شده تأیید می‌شوند و سیگنال‌ها در بسته شدن کندل قفل می‌شوند. ساختار هرگز به عقب برنمی‌گردد."}},
+    {q:{en:"Can I use it with other indicators?",fa:"آیا می‌توانم آن را با اندیکاتورهای دیگر استفاده کنم؟"},a:{en:"Absolutely. It pairs perfectly with Ichi Radar for trend direction or DivergenceScope for momentum confirmation.",fa:"قطعاً. به خوبی با Ichi Radar برای جهت روند یا DivergenceScope برای تأیید مومنتوم جفت می‌شود."}}
+  ]
+};
+
 PCONTENT["divergencescope"] = {
   icon:"diverg", img:"divergencescope", images:["/images/products/divergencescope.png"],
   badge:{en:"Analysis Suite",fa:"مجموعه تحلیل"}, badgeKind:"paid",
   name:{en:"MAHQuant DivergenceScope",fa:"ماه‌کوانت دیورجنس‌اسکوپ"},
   tag:{en:"MT5 Indicator",fa:"اندیکاتور MT5"},
-  tagline:{en:"Divergence meets structure, sessions and smart money.",fa:"واگرایی با ساختار، سشن‌ها و پول هوشمند ملاقات می‌کند."},
+  tagline:{en:"Divergence meets structure: up to 10 oscillators must agree, and only at a meaningful level inside an active session.",fa:"واگرایی با ساختار بازار ملاقات می‌کند: تا ۱۰ اسیلاتور باید توافق کنند، و فقط در یک سطح معنادار داخل یک سشن فعال."},
   price:{en:"From $22",fa:"از ۲۲ دلار"}, priceNum:"22",
   features:[
     {en:"<b>Up to 10 oscillators</b> — RSI, MACD, Stoch, CCI, OBV, MFI and more must concur.",fa:"<b>تا ۱۰ اسیلاتور</b> — RSI، MACD، Stoch، CCI، OBV، MFI و بیشتر باید توافق کنند."},
@@ -183,52 +229,6 @@ PCONTENT["divergencescope"] = {
   faq:[
     {q:{en:"Can I choose which oscillators to use?",fa:"آیا می‌توانم انتخاب کنم کدام اسیلاتورها استفاده شوند؟"},a:{en:"Yes, each has an on/off toggle in Inputs.",fa:"بله، هر کدام کلید روشن/خاموش در Inputs دارد."}},
     {q:{en:"Does it draw the divergence lines?",fa:"آیا خطوط واگرایی را رسم می‌کند؟"},a:{en:"Yes, regular and hidden divergences are drawn with color-coded lines.",fa:"بله، واگرایی‌های معمولی و مخفی با خطوط رنگی رسم می‌شوند."}}
-  ]
-};
-
-PCONTENT["cloudshift"] = {
-  icon:"rainbow", img:"cloudshift", images:["/images/products/cloudshift.png"],
-  badge:{en:"Analysis Suite",fa:"مجموعه تحلیل"}, badgeKind:"paid",
-  name:{en:"MAHQuant CloudShift",fa:"ماه‌کوانت کلودشیفت"},
-  tag:{en:"MT5 Indicator",fa:"اندیکاتور MT5"},
-  tagline:{en:"Three Ichimoku dimensions confirm one entry.",fa:"سه بُعد ایچیموکو یک ورود را تأیید می‌کنند."},
-  price:{en:"From $26",fa:"از ۲۶ دلار"}, priceNum:"26",
-  features:[
-    {en:"<b>Two signal types</b> — Cloud Shift (TIP 1) and Flat Kijun (TIP 2), independently toggleable.",fa:"<b>دو نوع سیگنال</b> — چرخش ابر (TIP 1) و کیجون تخت (TIP 2)، مستقل قابل خاموش/روشن."},
-    {en:"<b>Proprietary Quality Line</b> — must sit inside the forming cloud to validate a real twist.",fa:"<b>خط کیفیت اختصاصی</b> — باید داخل ابر در حال تشکیل باشد تا چرخش واقعی را تأیید کند."},
-    {en:"<b>HTF + session filters</b> — only trade when the bigger picture and the clock agree.",fa:"<b>فیلترهای HTF + سشن</b> — فقط وقتی تصویر بزرگ‌تر و ساعت توافق کنند معامله کن."},
-    {en:"<b>Optional 2nd entry</b> — scale in at the mid-line with a volume multiplier.",fa:"<b>ورود دوم اختیاری</b> — در خط میانی با ضربدر حجم مقیاس‌دهی کن."},
-    {en:"<b>Full account sim</b> — net profit, return %, max drawdown with real costs.",fa:"<b>شبیه‌سازی کامل حساب</b> — سود خالص، بازده٪، حداکثر دراوداون با هزینه‌های واقعی."}
-  ],
-  how:[
-    {h:{en:"Compute all elements",fa:"همه عناصر را محاسبه کن"},p:{en:"Tenkan, Kijun, Span A/B (shifted), Chikou, Kijun52 and the Quality Line are calculated on every closed bar.",fa:"تنکان، کیجون، Span A/B (جابه‌جاشده)، چیکو، کیجون۵۲ و خط کیفیت در هر کندل بسته محاسبه می‌شوند."}},
-    {h:{en:"TIP 1: Cloud Shift",fa:"TIP 1: چرخش ابر"},p:{en:"Fires when the future cloud flips color AND the Quality Line is inside it AND Tenkan/Kijun/Kijun52 all agree.",fa:"وقتی ابر آینده تغییر رنگ دهد و خط کیفیت داخل آن باشد و تنکان/کیجون/کیجون۵۲ همه توافق کنند، شلیک می‌شود."}},
-    {h:{en:"TIP 2: Flat Kijun",fa:"TIP 2: کیجون تخت"},p:{en:"Fires when both Kijun 26 and 52 are flat for ≥3 candles AND price crosses Tenkan in the flat direction.",fa:"وقتی هر دو کیجون ۲۶ و ۵۲ ≥۳ کندل تخت باشند و قیمت از تنکان در جهت تخت عبور کند، شلیک می‌شود."}},
-    {h:{en:"Filter & simulate",fa:"فیلتر و شبیه‌سازی"},p:{en:"If HTF and session filters pass, Entry/SL/TP lines are drawn and the position is simulated with real spread and commission.",fa:"اگر فیلترهای HTF و سشن عبور کنند، خطوط Entry/SL/TP رسم و موقعیت با اسپرد و کمیسیون واقعی شبیه‌سازی می‌شود."}}
-  ],
-  specs:{rows:[
-    [{en:"Platform",fa:"پلتفرم"},{en:"MetaTrader 5",fa:"متاتریدر ۵"}],
-    [{en:"License",fa:"لایسنس"},{en:"Account-locked, online verification",fa:"قفل‌شده به حساب، تأیید آنلاین"}],
-    [{en:"Signal types",fa:"انواع سیگنال"},{en:"Cloud Shift (TIP 1), Flat Kijun (TIP 2)",fa:"چرخش ابر (TIP 1)، کیجون تخت (TIP 2)"}],
-    [{en:"Quality Line",fa:"خط کیفیت"},{en:"Forward-shifted Kijun inside forming cloud",fa:"کیجون جابه‌جاشده به جلو داخل ابر در حال تشکیل"}],
-    [{en:"Second entry",fa:"ورود دوم"},{en:"Optional mid-line with volume multiplier",fa:"اختیاری در خط میانی با ضربدر حجم"}]
-  ]},
-  sections:[
-    {h:{en:"The cloud twist is rare — and powerful",fa:"چرخش ابر نادر است — و قدرتمند"},p:{en:"Most Ichimoku tools react to any cloud flip. CloudShift requires the Quality Line to be inside the forming cloud — so only genuine twists, not noise, trigger entries.",fa:"اکثر ابزارهای ایچیموکو به هر چرخش ابر واکنش نشان می‌دهند. کلودشیفت نیاز دارد خط کیفیت داخل ابر در حال تشکیل باشد — پس فقط چرخش‌های واقعی، نه نویز، ورود می‌دهند."}},
-    {h:{en:"Harmony in scaling",fa:"هارمونی در مقیاس‌دهی"},p:{en:"The optional second entry at the mid-line lets you scale in with a smaller position — exactly as the MAH philosophy intends: Mindset, Awareness, Harmony.",fa:"ورود دوم اختیاری در خط میانی امکان مقیاس‌دهی با پوزیشن کوچک‌تر را می‌دهد — دقیقاً آن‌گونه که فلسفه MAH قصد دارد: ذهنیت، آگاهی، هارمونی."}}
-  ],
-  example:{title:{en:"XAUUSD — cloud twists bull, Quality Line confirms",fa:"طلا/دلار — ابر صعودی می‌چرخد، خط کیفیت تأیید می‌کند"},rows:[
-    [{en:"Cloud",fa:"ابر"},{en:"Future Span A crosses above Span B",fa:"Span A آینده از بالای Span B عبور می‌کند"}],
-    [{en:"Quality Line",fa:"خط کیفیت"},{en:"Sits inside the forming green cloud",fa:"داخل ابر سبز در حال تشکیل می‌نشیند"}],
-    [{en:"Kijuns",fa:"کیجون‌ها"},{en:"Tenkan > Kijun > Kijun52 — all aligned",fa:"تنکان > کیجون > کیجون۵۲ — همه هم‌راستا"}],
-    [{en:"Signal",fa:"سیگنال"},{en:"BUY arrow · SL below cloud · TP at 3R",fa:"فلش BUY · SL زیر ابر · TP در ۳R"}],
-    [{en:"Result",fa:"نتیجه"},{en:"TP3 hit · +3.0R · account +4.2%",fa:"TP3 خورد · +۳٫۰R · حساب +۴٫۲٪"}]
-  ]},
-  videos:[], ctas:[{kind:"gold",en:"Get license →",fa:"دریافت لایسنس ←",href:"/purchase.html?product=cloudshift"}],
-  guide:null,
-  faq:[
-    {q:{en:"Can I run both TIP 1 and TIP 2 together?",fa:"آیا می‌توانم TIP 1 و TIP 2 را با هم اجرا کنم؟"},a:{en:"Yes, they are independent and can fire on the same or different bars.",fa:"بله، مستقل‌اند و می‌توانند روی یک کندل یا کندل‌های مختلف شلیک کنند."}},
-    {q:{en:"What is the Quality Line?",fa:"خط کیفیت چیست؟"},a:{en:"A proprietary forward-shifted Kijun that must sit inside the forming cloud to confirm a real twist.",fa:"یک کیجون اختصاصی جابه‌جاشده به جلو که باید داخل ابر در حال تشکیل باشد تا چرخش واقعی را تأیید کند."}}
   ]
 };
 
