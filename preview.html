@@ -19,7 +19,7 @@ h1{text-align:center;font-size:26px;margin-bottom:6px}
 .fake-nav{display:flex;align-items:center;justify-content:center;gap:14px;background:#0d1220;border:1px solid var(--border);border-radius:12px;padding:16px 18px;position:relative;overflow:hidden}
 .logo-wrap{position:relative;display:inline-flex;align-items:center}
 .logo-img{width:52px;height:52px;object-fit:contain;border-radius:8px;background:#0a1230;display:block}
-.brand{color:var(--gold);font-weight:800;font-size:19px}
+.brand{color:var(--gold);font-weight:800;font-size:21px;line-height:1;letter-spacing:.5px}
 /* کلاه بابانوئل روی لوگو (SVG) */
 .santa-hat{position:absolute;top:-14px;left:50%;transform:translateX(-46%) rotate(-8deg);width:40px;height:auto;z-index:5;filter:drop-shadow(0 3px 5px rgba(0,0,0,.4))}
 /* هفت‌سین مینیاتوری کنار لوگو (SVG) */
@@ -62,12 +62,8 @@ h1{text-align:center;font-size:26px;margin-bottom:6px}
   <!-- نوروز: SVG من -->
   <div class="box">
     <h2>🌸 هفت‌سین مینیاتوری کنار لوگو (SVG من)</h2>
-    <p class="note">یک نمادِ ساده: سبزه + سیب + ماهی، کنارِ لوگو و مجزا.</p>
+    <p class="note">یک نمادِ ساده: سبزه + سیب + ماهی، بیرونِ لوگو و سمتِ چپ.</p>
     <div class="fake-nav">
-      <span class="logo-wrap">
-        <img class="logo-img" src="/images/logo.png" alt="logo" onerror="this.style.background='#0a1230'">
-      </span>
-      <span class="divider-v"></span>
       <svg class="haftsin-mini" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
         <!-- بشقاب -->
         <ellipse cx="32" cy="50" rx="26" ry="8" fill="#1e2538"/>
@@ -92,6 +88,10 @@ h1{text-align:center;font-size:26px;margin-bottom:6px}
           <circle cx="-2.5" cy="-0.6" r="0.8" fill="#0a0e1a"/>
         </g>
       </svg>
+      <span class="divider-v"></span>
+      <span class="logo-wrap">
+        <img class="logo-img" src="/images/logo.png" alt="logo" onerror="this.style.background='#0a1230'">
+      </span>
       <span class="brand">MAHQuant</span>
     </div>
     <div style="text-align:center"><span class="tag alt">بدون فایل خارجی — همیشه خوانا</span></div>
@@ -100,13 +100,13 @@ h1{text-align:center;font-size:26px;margin-bottom:6px}
   <!-- نوروز: تصویر خودت -->
   <div class="box">
     <h2>🖼️ تصویرِ هفت‌سینِ خودت کنار لوگو</h2>
-    <p class="note">اگر ابعاد را درست کنی و آپلود کنی، اینجا جای آن است.</p>
+    <p class="note">اگر ابعاد را درست کنی و آپلود کنی، اینجا جای آن است (بیرونِ لوگو).</p>
     <div class="fake-nav">
+      <div class="user-slot">PNG شفاف<br>≈۵۲×۵۲px</div>
+      <span class="divider-v"></span>
       <span class="logo-wrap">
         <img class="logo-img" src="/images/logo.png" alt="logo" onerror="this.style.background='#0a1230'">
       </span>
-      <span class="divider-v"></span>
-      <div class="user-slot">PNG شفاف<br>≈۵۲×۵۲px</div>
       <span class="brand">MAHQuant</span>
     </div>
     <div style="text-align:center"><span class="tag">کیفیتش با خودت — واترمارک نداشته باشد</span></div>
