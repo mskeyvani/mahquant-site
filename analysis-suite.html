@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAHQuant Analysis Suite — Five Instruments for the Disciplined Trader</title>
+<meta name="description" content="MAHQuant Analysis Suite: five professional MT5 indicators engineered for confluence, quality and discipline — KeyLevel, Ichi Radar, Ichimoku Quality Line, DivergenceScope and CloudShift.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mahquant.com/analysis-suite.html">
+<link rel="icon" type="image/png" href="/images/Favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MAHQuant">
+<meta property="og:title" content="Analysis Suite — Where Discipline Meets Decision">
+<meta property="og:description" content="Five MT5 instruments that think with you, not for you. Confluence, quality scoring, divergence + structure, cloud shifts — all locked to your account.">
+<meta property="og:url" content="https://mahquant.com/analysis-suite.html">
+<meta property="og:image" content="https://mahquant.com/images/logo-large.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ItemList","name":"MAHQuant Analysis Suite","itemListElement":[{"@type":"ListItem","position":1,"name":"KeyLevel","url":"https://mahquant.com/analysis-suite.html#keylevel"},{"@type":"ListItem","position":2,"name":"Ichi Radar","url":"https://mahquant.com/analysis-suite.html#ichiradar"},{"@type":"ListItem","position":3,"name":"Ichimoku Quality Line","url":"https://mahquant.com/analysis-suite.html#ichimquality"},{"@type":"ListItem","position":4,"name":"DivergenceScope","url":"https://mahquant.com/analysis-suite.html#divergencescope"},{"@type":"ListItem","position":5,"name":"CloudShift","url":"https://mahquant.com/analysis-suite.html#cloudshift"}]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script>
+try{
+  if(localStorage.getItem('MAHQ_LANG')==='fa'){document.documentElement.lang='fa';document.documentElement.dir='rtl';document.documentElement.classList.add('fa');}
+  if(localStorage.getItem('MAHQ_THEME')==='light')document.documentElement.classList.add('light');
+}catch(e){}
+</script>
+<style>
+:root{--bg:#0a0e1a;--bg2:#0d1220;--card:#131826;--border:#1e2538;--text:#e6e8f0;--muted:#a0aabf;--gold:#d4af37;--gold-soft:rgba(212,175,55,.14);--bull:#3ddc84;--cyan:#39d0d8;--violet:#a78bfa;--red:#f05454}
+html.light{--bg:#f7f8fb;--bg2:#eef1f6;--card:#fff;--border:#dde3ec;--text:#1a2035;--muted:#5a6478;--gold:#a8860b;--gold-soft:rgba(168,134,11,.10);--bull:#0a7a2f;--cyan:#0e7490;--violet:#6d5bd0;--red:#b91c1c}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.85;transition:background .35s,color .35s;overflow-x:hidden}
+html.fa body{font-family:'Vazirmatn','Inter',sans-serif}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--gold);color:#0a0e1a}
+*{scrollbar-width:thin;scrollbar-color:var(--gold) var(--bg2)}
+*::-webkit-scrollbar{width:10px}
+*::-webkit-scrollbar-track{background:var(--bg2)}
+*::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold),#c99711);border-radius:8px;border:2px solid var(--bg2)}
+.aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(720px 420px at 10% -6%,rgba(212,175,55,.14),transparent 65%),radial-gradient(620px 400px at 94% 10%,rgba(57,208,216,.11),transparent 65%),radial-gradient(520px 360px at 50% 108%,rgba(61,220,132,.08),transparent 65%)}
+/* nav */
+.nav{position:sticky;top:0;z-index:1000;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-in{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--gold);font-weight:800;font-size:19px}
+.logo img{width:38px;height:38px;object-fit:contain}
+.nav-back{color:var(--muted);font-size:13.5px;font-weight:600}
+.nav-back:hover{color:var(--gold)}
+.nav-sp{flex:1}
+.tbtn{background:var(--card);border:1px solid var(--border);color:var(--gold);padding:7px 14px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:700;font-family:inherit;transition:all .2s}
+.tbtn:hover{border-color:var(--gold);background:var(--gold-soft)}
+/* hero */
+.as-hero{max-width:1180px;margin:0 auto;padding:72px 24px 24px;text-align:center}
+.as-kicker{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 45%,var(--border));background:var(--gold-soft);padding:7px 16px;border-radius:22px;margin-bottom:20px}
+.as-kicker i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(212,175,55,.18)}
+.as-hero h1{font-size:clamp(30px,5.4vw,52px);font-weight:900;line-height:1.14;letter-spacing:-.5px;margin-bottom:18px}
+.as-hero h1 .grad{background:linear-gradient(100deg,var(--gold),#f5e6a8 50%,var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+html.light .as-hero h1 .grad{background-image:linear-gradient(100deg,#8a6d08,#c9a227 50%,#8a6d08)}
+.as-hero .lead{font-size:clamp(15.5px,2vw,19px);color:var(--muted);max-width:62ch;margin:0 auto}
+/* divider */
+.as-div{max-width:1180px;margin:30px auto;height:2px;background:linear-gradient(90deg,transparent,var(--bull),var(--cyan) 45%,var(--gold) 70%,transparent);opacity:.5}
+/* section */
+.as-sec{max-width:1180px;margin:0 auto;padding:30px 24px}
+.as-eyebrow{font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);margin-bottom:10px}
+.as-sec h2{font-size:clamp(23px,3.2vw,32px);font-weight:800;line-height:1.25;margin-bottom:14px}
+.as-sec p.big{font-size:clamp(15.5px,1.9vw,18px);color:var(--muted);max-width:66ch}
+/* product grid */
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:22px;margin-top:26px}
+.prod-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px 24px;display:flex;flex-direction:column;transition:transform .25s,border-color .25s,box-shadow .25s;position:relative;overflow:hidden}
+.prod-card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+html.light .prod-card{box-shadow:0 5px 16px rgba(26,32,53,.07)}
+html.light .prod-card:hover{box-shadow:0 16px 40px rgba(26,32,53,.14)}
+.prod-rank{position:absolute;top:14px;inset-inline-end:16px;font-size:12px;font-weight:800;color:var(--muted);opacity:.7}
+.prod-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:24px;font-weight:900;font-family:'Inter',sans-serif}
+.prod-card.c-gold .prod-icon{background:var(--gold-soft);color:var(--gold)}
+.prod-card.c-cyan .prod-icon{background:color-mix(in srgb,var(--cyan) 14%,transparent);color:var(--cyan)}
+.prod-card.c-bull .prod-icon{background:color-mix(in srgb,var(--bull) 14%,transparent);color:var(--bull)}
+.prod-card.c-violet .prod-icon{background:color-mix(in srgb,var(--violet) 14%,transparent);color:var(--violet)}
+.prod-card.c-red .prod-icon{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.prod-name{font-size:19px;font-weight:800;margin-bottom:4px}
+.prod-ver{font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:12px}
+.prod-pitch{font-size:14.5px;color:var(--muted);line-height:1.8;margin-bottom:16px;flex:1}
+.prod-feats{list-style:none;margin:0 0 18px;padding:0}
+.prod-feats li{font-size:13.5px;color:var(--text);padding:5px 0 5px 22px;position:relative;line-height:1.6}
+.prod-feats li::before{content:"";position:absolute;inset-inline-start:0;top:11px;width:8px;height:8px;border-radius:50%;background:var(--gold);opacity:.7}
+.prod-card.c-cyan .prod-feats li::before{background:var(--cyan)}
+.prod-card.c-bull .prod-feats li::before{background:var(--bull)}
+.prod-card.c-violet .prod-feats li::before{background:var(--violet)}
+.prod-card.c-red .prod-feats li::before{background:var(--red)}
+/* pricing */
+.prod-price-head{font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.price-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px}
+.price-row:last-of-type{border-bottom:none}
+.price-plan{color:var(--muted);font-weight:600}
+.price-val{font-weight:800;color:var(--text)}
+.price-save{font-size:11px;color:var(--bull);font-weight:700;margin-inline-start:6px}
+.prod-cta{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 20px;background:var(--gold);color:#0a0e1a;font-weight:800;border-radius:9px;transition:transform .2s,box-shadow .2s;font-size:14px;text-align:center;flex:1;min-width:120px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px var(--gold-soft)}
+.btn-outline{background:transparent;border:2px solid var(--gold);color:var(--gold)}
+.btn-outline:hover{background:var(--gold-soft)}
+/* how they work together */
+.flow-wrap{margin-top:26px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:30px 24px}
+.flow-steps{display:flex;flex-direction:column;gap:14px}
+.flow-step{display:flex;align-items:flex-start;gap:16px}
+.flow-num{width:34px;height:34px;border-radius:50%;background:var(--gold-soft);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;flex:0 0 auto;font-family:'Inter',sans-serif}
+.flow-step:nth-child(2) .flow-num{background:color-mix(in srgb,var(--cyan) 14%,transparent);color:var(--cyan)}
+.flow-step:nth-child(3) .flow-num{background:color-mix(in srgb,var(--bull) 14%,transparent);color:var(--bull)}
+.flow-step:nth-child(4) .flow-num{background:color-mix(in srgb,var(--violet) 14%,transparent);color:var(--violet)}
+.flow-step:nth-child(5) .flow-num{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.flow-txt h3{font-size:16px;font-weight:800;margin-bottom:3px}
+.flow-txt p{font-size:14px;color:var(--muted);line-height:1.7}
+/* comparison table */
+.cmp-table{width:100%;border-collapse:collapse;margin-top:22px;font-size:14px}
+.cmp-table th,.cmp-table td{border:1px solid var(--border);padding:11px 14px;text-align:start}
+.cmp-table th{background:var(--gold-soft);color:var(--gold);font-weight:800;font-size:13px;letter-spacing:.5px}
+.cmp-table td:first-child{font-weight:700;color:var(--text)}
+.cmp-table tr:nth-child(even) td{background:color-mix(in srgb,var(--card) 60%,var(--bg))}
+.cmp-yes{color:var(--bull);font-weight:800}
+.cmp-no{color:var(--muted)}
+/* promise */
+.promise{max-width:1180px;margin:10px auto 0;padding:40px 24px 64px;text-align:center}
+.promise .quote{font-size:clamp(20px,3vw,28px);font-weight:800;line-height:1.4;max-width:26ch;margin:0 auto 10px}
+.promise .quote .grad{background:linear-gradient(100deg,var(--gold),#f5e6a8 50%,var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+html.light .promise .quote .grad{background-image:linear-gradient(100deg,#8a6d08,#c9a227 50%,#8a6d08)}
+.promise .sub{color:var(--muted);font-size:15.5px;margin-bottom:26px}
+.cta-row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+/* footer */
+footer{border-top:1px solid var(--border);padding:34px 24px;text-align:center;color:var(--muted);font-size:13px}
+footer img{width:44px;height:44px;object-fit:contain;margin-bottom:8px}
+.f-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:10px 0}
+.f-links a{color:var(--gold);font-weight:600}
+.f-links a:hover{text-decoration:underline}
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(max-width:640px){
+.nav-in{padding:10px 16px;gap:10px}
+.nav-back{display:none}
+.logo span{display:none}
+.as-hero{padding:52px 16px 18px}
+.as-sec{padding:24px 16px}
+.as-div{margin:22px 16px}
+.prod-grid{grid-template-columns:1fr}
+.promise{padding:32px 16px 50px}
+.cmp-table{font-size:12.5px}
+.cmp-table th,.cmp-table td{padding:8px 10px}
+}
+@media (prefers-reduced-motion: reduce){
+.rv{transition:none;opacity:1;transform:none}
+html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"></div>
+<nav class="nav">
+  <div class="nav-in">
+    <a href="/" class="logo"><img src="/images/logo.png" alt="MAHQuant"><span>MAHQuant</span></a>
+    <a href="/" class="nav-back" id="navBack">← Home</a>
+    <div class="nav-sp"></div>
+    <button class="tbtn" id="langBtn" type="button">فا</button>
+    <button class="tbtn" id="themeBtn" type="button">☀</button>
+  </div>
+</nav>
+
+<header class="as-hero">
+  <span class="as-kicker rv"><i></i><span id="kickerTxt"></span></span>
+  <h1 class="rv" id="heroTitle"></h1>
+  <p class="lead rv" id="heroLead"></p>
+</header>
+
+<div class="as-div"></div>
+
+<section class="as-sec">
+  <div class="as-eyebrow rv" id="suiteEye"></div>
+  <h2 class="rv" id="suiteTitle"></h2>
+  <p class="big rv" id="suiteP"></p>
+  <div class="prod-grid" id="prodGrid"></div>
+</section>
+
+<div class="as-div"></div>
+
+<section class="as-sec">
+  <div class="as-eyebrow rv" id="flowEye"></div>
+  <h2 class="rv" id="flowTitle"></h2>
+  <div class="flow-wrap rv">
+    <div class="flow-steps" id="flowSteps"></div>
+  </div>
+</section>
+
+<div class="as-div"></div>
+
+<section class="as-sec">
+  <div class="as-eyebrow rv" id="cmpEye"></div>
+  <h2 class="rv" id="cmpTitle"></h2>
+  <p class="big rv" id="cmpP"></p>
+  <div style="overflow-x:auto" class="rv">
+    <table class="cmp-table" id="cmpTable"></table>
+  </div>
+</section>
+
+<div class="as-div"></div>
+
+<section class="promise">
+  <div class="quote rv" id="promiseQuote"></div>
+  <p class="sub rv" id="promiseSub"></p>
+  <div class="cta-row rv">
+    <a href="/purchase.html" class="btn" id="ctaBuy"></a>
+    <a href="/about.html" class="btn btn-outline" id="ctaAbout"></a>
+  </div>
+</section>
+
+<footer>
+  <img src="/images/logo.png" alt="MAHQuant">
+  <div class="f-links">
+    <a href="/" id="fHome">Home</a>
+    <a href="/index.html#products" id="fProducts">Products</a>
+    <a href="/updates.html" id="fUpdates">Updates</a>
+    <a href="/about.html" id="fAbout">About</a>
+    <a href="/my-licenses.html" id="fPortal">My Licenses</a>
+  </div>
+  <div id="footCopy"></div>
+</footer>
+
+<script>
+var PRODUCTS=[
+ {id:"keylevel",rank:"🥇",cls:"c-gold",icon:"K",ver:"v1.01",
+  en:{name:"KeyLevel",pitch:"Four signal sources — previous week/day levels, today's supply-demand, Ichimoku flats and order blocks — converge on one disciplined entry, validated by a confirmation candle in the higher-timeframe trend.",
+   feats:["4 confluence sources in one chart","Confirmation candle + HTF trend filter","Live stats panel: win rate, PF, net $","“Why no signal” tooltip on every rejection","Account-locked online license"]},
+  fa:{name:"کی‌لول",pitch:"چهار منبعِ سیگنال — سطوحِ هفته/روز قبل، عرضه-تقاضای امروز، تختیِ ایچیموکو و اوردر بلاک‌ها — در یک ورودِ منضبط هم‌گرا می‌شوند، با تأییدِ کندل در جهتِ روندِ تایم‌فریم بالاتر.",
+   feats:["۴ منبعِ هم‌گرایی در یک چارت","کندلِ تأیید + فیلترِ روندِ HTF","پنلِ آمارِ زنده: نرخ برد، PF، خالص دلار","tooltip «چرا سیگنال نداد» روی هر رد","لایسنسِ آنلاینِ قفل‌شده به حساب"]},
+  prices:[{p:"3m",v:"$29"},{p:"6m",v:"$49",s:"−15%"},{p:"1y",v:"$79"},{p:"lifetime",v:"$119",s:"−25%"}]},
+ {id:"ichiradar",rank:"🥈",cls:"c-cyan",icon:"R",ver:"v1.00",
+  en:{name:"Ichi Radar",pitch:"A living radar of Ichimoku direction through valid flats only — three independent compasses (Tenkan, Kijun, Span B) feed a single phase dial, with a built-in position simulator and a 20-variant Lab.",
+   feats:["Valid-flat logic filters Ichimoku noise","Phase dial: aligned / turning / reversal / diverge","Built-in position simulator (win rate, equity curve)","Lab mode compares 20+ strategy variants","Rotation alerts + 24h offline grace"]},
+  fa:{name:"ایچی‌رادار",pitch:"یک رادارِ زنده از جهتِ ایچیموکو فقط از طریقِ تخت‌های معتبر — سه قطب‌نمای مستقل (تنکان، کیجون، اسپن بی) یک صفحه‌ی فازِ واحد را تغذیه می‌کنند، با شبیه‌سازِ موقعیتِ داخلی و Labِ بیست‌واریانتی.",
+   feats:["منطقِ تختِ معتبر → حذف نویز ایچیموکو","صفحه‌ی فاز: هم‌راستا / در حال چرخش / بازگشت / واگرا","شبیه‌سازِ موقعیتِ داخلی (نرخ برد، منحنی سرمایه)","حالت Lab: مقایسه‌ی ۲۰+ واریانت استراتژی","هشدارِ چرخش + کش ۲۴ ساعته آفلاین"]},
+  prices:[{p:"3m",v:"$24"},{p:"6m",v:"$39",s:"−19%"},{p:"1y",v:"$69"},{p:"lifetime",v:"$99",s:"−28%"}]},
+ {id:"ichimquality",rank:"🥉",cls:"c-bull",icon:"Q",ver:"v8",
+  en:{name:"Ichimoku Quality Line",pitch:"Not every line deserves a trade. Each Tenkan, Kijun and Span B is scored 0–100 on flat duration, touches and break strength — signals fire only on a validated candle beyond a high-quality line, with the macro trend.",
+   feats:["Quality score 0–100 per Ichimoku line","Single-candle confirmation (body ≥ ATR × factor)","Higher-timeframe trend gate","Rejection reason shown live in panel","Stripped of noise — only institutional-grade levels"]},
+  fa:{name:"ایچیموکو کوالیتی لاین",pitch:"هر خطی لایق معامله نیست. به هر تنکان، کیجون و اسپن بی امتیاز ۰–۱۰۰ بر اساس طول تختی، لمس‌ها و قدرت شکست داده می‌شود — سیگنال فقط روی کندل تأییدشده فراتر از یک خط باکیفیت، هم‌جهت با روند کلان شلیک می‌شود.",
+   feats:["امتیاز کیفیت ۰–۱۰۰ برای هر خط ایچیموکو","تأیید تک‌کندلی (بدنه ≥ ATR × ضریب)","دروازه‌ی روند تایم‌فریم بالاتر","دلیل رد به‌صورت زنده در پنل","عاری از نویز — فقط سطوح درجه‌نهادی"]},
+  prices:[{p:"3m",v:"$19"},{p:"6m",v:"$34",s:"−11%"},{p:"1y",v:"$59"},{p:"lifetime",v:"$89",s:"−25%"}]},
+ {id:"divergencescope",rank:"4",cls:"c-violet",icon:"D",ver:"v1.00",
+  en:{name:"DivergenceScope",pitch:"Divergence meets structure: up to 10 oscillators must agree, and only at a meaningful level (daily/weekly, swing, order block) inside an active session — with BOS/CHoCH, FVG and a full historical simulation.",
+   feats:["Up to 10 oscillators must concur","Signal only at validated levels + sessions","BOS/CHoCH, order blocks, fair value gaps","Built-in sim: win rate, net R/$, max DD","Global session boxes (Sydney→New York)"]},
+  fa:{name:"دیورجنس‌اسکوپ",pitch:"واگرایی با ساختار ملاقات می‌کند: تا ۱۰ اسیلاتور باید توافق کنند، و فقط در یک سطح معنادار (روزانه/هفتگی، سوینگ، اوردر بلاک) داخل سشن فعال — همراه با BOS/CHoCH، FVG و شبیه‌سازی کامل تاریخی.",
+   feats:["تا ۱۰ اسیلاتور باید هم‌زمان توافق کنند","سیگنال فقط در سطوح معتبر + سشن‌ها","BOS/CHoCH، اوردر بلاک، شکاف ارزش منصفانه","شبیه‌ساز داخلی: نرخ برد، خالص R/$، حداکثر DD","جعبه‌های سشن جهانی (سیدنی→نیویورک)"]},
+  prices:[{p:"3m",v:"$22"},{p:"6m",v:"$37",s:"−16%"},{p:"1y",v:"$64"},{p:"lifetime",v:"$94",s:"−27%"}]},
+ {id:"cloudshift",rank:"5",cls:"c-red",icon:"C",ver:"v1.00",
+  en:{name:"CloudShift",pitch:"When the future cloud twists, the dual Kijuns flatten and the Quality Line sits inside the forming cloud — three Ichimoku dimensions confirm one entry, with an optional harmonious second entry at the mid-line.",
+   feats:["Two signal types: Cloud Shift + Flat Kijun","Proprietary Quality Line validates real twists","Higher-timeframe + session filters","Optional 2nd entry at mid-line (scale-in)","Full account sim: net profit, return %, drawdown"]},
+  fa:{name:"کلودشیفت",pitch:"وقتی ابر آینده می‌چرخد، دو کیجون تخت می‌شوند و خط کیفیت داخل ابر در حال تشکیل می‌نشیند — سه بُعد ایچیموکو یک ورود را تأیید می‌کنند، با ورود دوم هماهنگ اختیاری در خط میانی.",
+   feats:["دو نوع سیگنال: چرخش ابر + کیجون تخت","خط کیفیت اختصاصی → تأیید چرخش واقعی","فیلترهای تایم‌فریم بالاتر + سشن","ورود دوم اختیاری در خط میانی (مقیاس‌دهی)","شبیه‌سازی کامل حساب: سود خالص، بازده٪، دراوداون"]},
+  prices:[{p:"3m",v:"$26"},{p:"6m",v:"$44",s:"−15%"},{p:"1y",v:"$74"},{p:"lifetime",v:"$109",s:"−26%"}]}
+];
+
+var CONTENT={
+en:{
+ kicker:"THE ANALYSIS SUITE",
+ heroT1:"Five instruments.", heroT2:"One disciplined mind.",
+ heroLead:"These tools do not trade for you — they think with you. Each one filters noise, scores quality and shows its reasoning, so every decision you make is measured, not guessed.",
+ suiteEye:"WHAT YOU GET",
+ suiteTitle:"A suite engineered for confluence, not coincidence",
+ suiteP:"Every instrument shares the same DNA: online account-locked licensing, a live statistics panel, and a refusal to signal without validation. Pick one, or combine them — they are designed to agree with each other.",
+ flowEye:"HOW THEY WORK TOGETHER",
+ flowTitle:"From raw chart to confident decision",
+ flow:[
+  {t:"KeyLevel finds the zone",d:"Four sources converge on where price is likely to react — previous levels, today's zones, Ichimoku flats and order blocks."},
+  {t:"Ichi Radar reads the direction",d:"The phase dial tells you whether Tenkan, Kijun and Span B are aligned, turning or diverging — the macro bias in one glance."},
+  {t:"Quality Line validates the level",d:"Only lines that score high on flat duration and break strength survive the filter. Noise is stripped away."},
+  {t:"DivergenceScope confirms the trigger",d:"Oscillator divergence at that exact zone, inside an active session, with market structure backing it — the final confluence."},
+  {t:"CloudShift times the entry",d:"A cloud twist or flat-Kijun setup on the validated level gives the precise candle to act, with risk math ready."}
+ ],
+ cmpEye:"SUITE vs PREMIUM TOOLS",
+ cmpTitle:"Analysis Suite or Premium Tools?",
+ cmpP:"The Analysis Suite helps you decide; the Premium Tools (Rainbow, TrailEdge) execute automatically. Many traders use a Suite tool to find the setup, then let a Premium tool run it.",
+ cmpHead:["Feature","Analysis Suite (these 5)","Premium Tools"],
+ cmpRows:[
+  ["Purpose","Analysis + decision support","Automated execution"],
+  ["Trades for you","No — you decide","Yes — within your risk caps"],
+  ["Online account lock","Yes","Yes"],
+  ["Live stats panel","Yes","Yes"],
+  ["Best for","Discretionary traders","Systematic / hands-off traders"],
+  ["Internet needed","On start + hourly recheck","On start + hourly recheck"]
+ ],
+ promiseQ1:"We do not sell shortcuts.", promiseQ2:"We sell the discipline to avoid them.",
+ promiseSub:"Every instrument here is locked to your account, scored for quality, and honest about why it stays silent. That is the MAHQuant standard.",
+ ctaBuy:"Get a license", ctaAbout:"Our philosophy",
+ back:"← Home", home:"Home", products:"Products", updates:"Updates", about:"About", portal:"My Licenses",
+ planNames:{p3m:"3 months",p6m:"6 months",p1y:"1 year",plt:"Lifetime"},
+ copy:"© 2025–2026 MAHQuant Trading System. All rights reserved."
+},
+fa:{
+ kicker:"مجموعه‌ی تحلیل",
+ heroT1:"پنج ابزار.", heroT2:"یک ذهنِ منضبط.",
+ heroLead:"این ابزارها به‌جای شما معامله نمی‌کنند — با شما فکر می‌کنند. هر کدام نویز را فیلتر، کیفیت را امتیازدهی و دلیلش را نشان می‌دهند، تا هر تصمیمی که می‌گیرید سنجیده باشد، نه حدسی.",
+ suiteEye:"چه دریافت می‌کنید",
+ suiteTitle:"مجموعه‌ای مهندسی‌شده برای هم‌گرایی، نه تصادف",
+ suiteP:"هر ابزار همان DNA را دارد: لایسنسِ آنلاینِ قفل‌شده به حساب، پنلِ آمارِ زنده، و خودداری از سیگنال بدون اعتبارسنجی. یکی را انتخاب کنید یا ترکیبشان کنید — آن‌ها طوری طراحی شده‌اند که با هم توافق کنند.",
+ flowEye:"چطور با هم کار می‌کنند",
+ flowTitle:"از چارتِ خام تا تصمیمِ مطمئن",
+ flow:[
+  {t:"کی‌لول ناحیه را پیدا می‌کند",d:"چهار منبع روی جایی که قیمت احتمالاً واکنش می‌دهد هم‌گرا می‌شوند — سطوح قبلی، نواحی امروز، تختی ایچیموکو و اوردر بلاک‌ها."},
+  {t:"ایچی‌رادار جهت را می‌خواند",d:"صفحه‌ی فاز می‌گوید آیا تنکان، کیجون و اسپن بی هم‌راستا، در حال چرخش یا واگرایند — سوگیری کلان در یک نگاه."},
+  {t:"کوالیتی لاین سطح را اعتبارسنجی می‌کند",d:"فقط خطوطی که در طول تختی و قدرت شکست امتیاز بالا بگیرند از فیلتر عبور می‌کنند. نویز حذف می‌شود."},
+  {t:"دیورجنس‌اسکوپ محرک را تأیید می‌کند",d:"واگرایی اسیلاتور دقیقاً در آن ناحیه، داخل سشن فعال، با پشتیبانی ساختار بازار — هم‌گرایی نهایی."},
+  {t:"کلودشیفت زمانِ ورود را تنظیم می‌کند",d:"یک چرخش ابر یا ستاپ کیجون تخت روی سطح معتبر، کندل دقیق اقدام را با ریاضی ریسک آماده می‌دهد."}
+ ],
+ cmpEye:"مجموعه در برابر ابزارهای پولی",
+ cmpTitle:"مجموعه‌ی تحلیل یا ابزارهای پریمیوم؟",
+ cmpP:"مجموعه‌ی تحلیل به شما کمک می‌کند تصمیم بگیرید؛ ابزارهای پریمیوم (رینبو، تریل‌اج) به‌صورت خودکار اجرا می‌کنند. بسیاری از معامله‌گران با یک ابزار مجموعه ستاپ را پیدا، سپس با یک ابزار پریمیوم اجرا می‌کنند.",
+ cmpHead:["ویژگی","مجموعه‌ی تحلیل (این ۵ تا)","ابزارهای پریمیوم"],
+ cmpRows:[
+  ["هدف","تحلیل + پشتیبانی تصمیم","اجرای خودکار"],
+  ["به‌جای شما معامله می‌کند","خیر — شما تصمیم می‌گیرید","بله — در سقف ریسک شما"],
+  ["قفل آنلاین روی حساب","بله","بله"],
+  ["پنل آمار زنده","بله","بله"],
+  ["مناسب برای","معامله‌گران اختیاری","معامله‌گران سیستماتیک"],
+  ["نیاز به اینترنت","هنگام شروع + چک ساعتی","هنگام شروع + چک ساعتی"]
+ ],
+ promiseQ1:"ما میانبر نمی‌فروشیم.", promiseQ2:"ما انضباطِ پرهیز از آن را می‌فروشیم.",
+ promiseSub:"هر ابزار اینجا به حساب شما قفل، برای کیفیت امتیازدهی، و درباره‌ی دلیل سکوتش صادق است. این استاندارد ماه‌کوانت است.",
+ ctaBuy:"دریافت لایسنس", ctaAbout:"فلسفه ما",
+ back:"خانه ←", home:"خانه", products:"محصولات", updates:"تازه‌ها", about:"درباره", portal:"لایسنس‌های من",
+ planNames:{p3m:"۳ ماهه",p6m:"۶ ماهه",p1y:"۱ ساله",plt:"همیشگی"},
+ copy:"© ۲۰۲۵–۲۰۲۶ سیستم معاملاتی ماه‌کوانت. تمامی حقوق محفوظ است."
+}
+};
+
+function $(i){return document.getElementById(i);}
+function isFa(){return document.documentElement.classList.contains('fa');}
+function C(){return CONTENT[isFa()?'fa':'en'];}
+function planKey(i){return ["p3m","p6m","p1y","plt"][i];}
+
+function render(){
+  var c=C(),i,h;
+  $('kickerTxt').textContent=c.kicker;
+  $('heroTitle').innerHTML=c.heroT1+' <span class="grad">'+c.heroT2+'</span>';
+  $('heroLead').textContent=c.heroLead;
+  $('suiteEye').textContent=c.suiteEye; $('suiteTitle').textContent=c.suiteTitle; $('suiteP').textContent=c.suiteP;
+
+  /* product cards */
+  h='';
+  for(i=0;i<PRODUCTS.length;i++){
+    var P=PRODUCTS[i], d=isFa()?P.fa:P.en, pk=planKey(0);
+    var feats=''; for(var f=0;f<d.feats.length;f++) feats+='<li>'+d.feats[f]+'</li>';
+    var prices=''; for(var q=0;q<P.prices.length;q++){
+      var pr=P.prices[q];
+      prices+='<div class="price-row"><span class="price-plan">'+c.planNames[planKey(q)]+'</span><span><span class="price-val">'+pr.v+'</span>'+(pr.s?'<span class="price-save">'+pr.s+'</span>':'')+'</span></div>';
+    }
+    h+='<article class="prod-card '+P.cls+' rv" id="'+P.id+'" style="transition-delay:'+(i*0.07)+'s">'
+      +'<span class="prod-rank">'+P.rank+'</span>'
+      +'<div class="prod-icon">'+P.icon+'</div>'
+      +'<div class="prod-name">'+d.name+'</div>'
+      +'<div class="prod-ver">MT5 Indicator · '+P.ver+'</div>'
+      +'<p class="prod-pitch">'+d.pitch+'</p>'
+      +'<ul class="prod-feats">'+feats+'</ul>'
+      +'<div class="prod-price-head">'+(isFa()?'پلن‌های لایسنس':'License plans')+'</div>'
+      +prices
+      +'<div class="prod-cta">'
+      +'<a class="btn" href="/purchase.html?product='+P.id+'">'+(isFa()?'خرید لایسنس':'Get license')+'</a>'
+      +'<a class="btn btn-outline" href="/products/?id='+P.id+'">'+(isFa()?'جزئیات بیشتر':'Full details')+'</a>'
+      +'</div></article>';
+  }
+  $('prodGrid').innerHTML=h;
+
+  /* flow */
+  $('flowEye').textContent=c.flowEye; $('flowTitle').textContent=c.flowTitle;
+  h=''; for(i=0;i<c.flow.length;i++){ var fl=c.flow[i];
+    h+='<div class="flow-step"><div class="flow-num">'+(i+1)+'</div><div class="flow-txt"><h3>'+fl.t+'</h3><p>'+fl.d+'</p></div></div>'; }
+  $('flowSteps').innerHTML=h;
+
+  /* comparison */
+  $('cmpEye').textContent=c.cmpEye; $('cmpTitle').textContent=c.cmpTitle; $('cmpP').textContent=c.cmpP;
+  h='<thead><tr>'; for(i=0;i<c.cmpHead.length;i++) h+='<th>'+c.cmpHead[i]+'</th>'; h+='</tr></thead><tbody>';
+  for(i=0;i<c.cmpRows.length;i++){
+    h+='<tr><td>'+c.cmpRows[i][0]+'</td>';
+    for(var j=1;j<c.cmpRows[i].length;j++){
+      var cell=c.cmpRows[i][j];
+      var cls=(cell.indexOf(isFa()?'بله':'Yes')===0)?'cmp-yes':((cell.indexOf(isFa()?'خیر':'No')===0)?'cmp-no':'');
+      h+='<td class="'+cls+'">'+cell+'</td>';
+    }
+    h+='</tr>';
+  }
+  h+='</tbody>';
+  $('cmpTable').innerHTML=h;
+
+  /* promise + footer */
+  $('promiseQuote').innerHTML=c.promiseQ1+' <span class="grad">'+c.promiseQ2+'</span>';
+  $('promiseSub').textContent=c.promiseSub;
+  $('ctaBuy').textContent=c.ctaBuy; $('ctaAbout').textContent=c.ctaAbout;
+  $('navBack').textContent=c.back; $('fHome').textContent=c.home; $('fProducts').textContent=c.products;
+  $('fUpdates').textContent=c.updates; $('fAbout').textContent=c.about; $('fPortal').textContent=c.portal;
+  $('footCopy').textContent=c.copy;
+  $('langBtn').textContent=isFa()?'EN':'فا';
+  document.title=isFa()?'مجموعه‌ی تحلیل ماه‌کوانت — پنج ابزار برای معامله‌گر منضبط':'MAHQuant Analysis Suite — Five Instruments for the Disciplined Trader';
+  revealAll();
+}
+
+var ro=null;
+function revealAll(){
+  var items=document.querySelectorAll('.rv:not(.in)');
+  if(!('IntersectionObserver' in window)){for(var i=0;i<items.length;i++)items[i].classList.add('in');return;}
+  if(!ro)ro=new IntersectionObserver(function(en){for(var i=0;i<en.length;i++)if(en[i].isIntersecting){en[i].target.classList.add('in');ro.unobserve(en[i].target);}},{threshold:.1});
+  for(var j=0;j<items.length;j++)if(items[j].offsetParent!==null)ro.observe(items[j]);
+}
+
+$('langBtn').addEventListener('click',function(){
+  var fa=!isFa();
+  document.documentElement.classList.toggle('fa',fa);
+  document.documentElement.lang=fa?'fa':'en';
+  document.documentElement.dir=fa?'rtl':'ltr';
+  try{localStorage.setItem('MAHQ_LANG',fa?'fa':'en');}catch(e){}
+  render();
+});
+$('themeBtn').addEventListener('click',function(){
+  var light=!document.documentElement.classList.contains('light');
+  document.documentElement.classList.toggle('light',light);
+  try{localStorage.setItem('MAHQ_THEME',light?'light':'dark');}catch(e){}
+  $('themeBtn').textContent=light?'☾':'☀';
+});
+$('themeBtn').textContent=document.documentElement.classList.contains('light')?'☾':'☀';
+render();
+</script>
+</body>
+</html>
