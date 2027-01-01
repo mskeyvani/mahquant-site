@@ -42,7 +42,7 @@ PCONTENT["keylevel"] = {
     [{en:"Result",fa:"نتیجه"},{en:"BUY arrow · TP hit · +2.4R",fa:"فلش BUY · TP خورد · +۲٫۴R"}]
   ]},
   videos:[], ctas:[{kind:"gold",en:"Get license →",fa:"دریافت لایسنس ←",href:"/purchase.html?product=keylevel"}],
-  guide:null,
+  guide:{href:"/guides/keylevel.html",en:"Read the complete KeyLevel user guide →",fa:"راهنمای کامل کاربرِ کی‌لول را بخوانید ←"},
   faq:[
     {q:{en:"Does it trade automatically?",fa:"آیا خودکار معامله می‌کند؟"},a:{en:"No. It is an analysis tool that draws signals; you decide when to act.",fa:"خیر. یک ابزار تحلیلی است که سیگنال رسم می‌کند؛ شما تصمیم می‌گیرید کی عمل کنید."}},
     {q:{en:"Can I use it offline?",fa:"آیا می‌توانم آفلاین استفاده کنم؟"},a:{en:"Yes, for up to 24 hours after the last successful license check.",fa:"بله، تا ۲۴ ساعت بعد از آخرین بررسی موفق لایسنس."}}
