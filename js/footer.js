@@ -16,8 +16,8 @@
   document.head.appendChild(css);
 
   var TXT={
-    en:{products:"Products",free:"Free Tools",paid:"Premium Tools",purchase:"Purchase",guides:"Guides",blog:"Trading Guides",daily:"Daily Gold (Live)",updates:"Updates",connect:"Connect",about:"About",contact:"Contact",support:"Support / Donate",telegram:"Telegram Channel",follow:"Follow",tag1:"MAHQuant Innovation Hub — Professional Infrastructure for Systematic Trading.",tag2:"© 2025–2026 MAHQuant Trading System. All rights reserved.",terms:"Terms of Service",risk:"Risk Disclosure"},
-    fa:{products:"محصولات",free:"ابزارهای رایگان",paid:"ابزارهای پولی",purchase:"خرید",guides:"راهنماها",blog:"راهنماهای معاملاتی",daily:"دیلی گلد (زنده)",updates:"تازه‌ها",connect:"ارتباط",about:"درباره ما",contact:"تماس",support:"حمایت / دونیت",telegram:"کانال تلگرام",follow:"ما را دنبال کنید",tag1:"مرکز نوآوری MAHQuant — زیرساخت حرفه‌ای برای معاملات سیستماتیک.",tag2:"© ۲۰۲۵–۲۰۲۶ سیستم معاملاتی MAHQuant. تمامی حقوق محفوظ است.",terms:"شرایط استفاده",risk:"هشدار ریسک"}
+    en:{products:"Products",free:"Free Tools",paid:"Premium Tools",suite:"Analysis Suite",purchase:"Purchase",guides:"Guides",blog:"Trading Guides",daily:"Daily Gold (Live)",updates:"Updates",connect:"Connect",about:"About",contact:"Contact",support:"Support / Donate",telegram:"Telegram Channel",follow:"Follow",tag1:"MAHQuant Innovation Hub — Professional Infrastructure for Systematic Trading.",tag2:"© 2025–2026 MAHQuant Trading System. All rights reserved.",terms:"Terms of Service",risk:"Risk Disclosure"},
+    fa:{products:"محصولات",free:"ابزارهای رایگان",paid:"ابزارهای پولی",suite:"مجموعه تحلیل",purchase:"خرید",guides:"راهنماها",blog:"راهنماهای معاملاتی",daily:"دیلی گلد (زنده)",updates:"تازه‌ها",connect:"ارتباط",about:"درباره ما",contact:"تماس",support:"حمایت / دونیت",telegram:"کانال تلگرام",follow:"ما را دنبال کنید",tag1:"مرکز نوآوری MAHQuant — زیرساخت حرفه‌ای برای معاملات سیستماتیک.",tag2:"© ۲۰۲۵–۲۰۲۶ سیستم معاملاتی MAHQuant. تمامی حقوق محفوظ است.",terms:"شرایط استفاده",risk:"هشدار ریسک"}
   };
   var SOC=[
     {u:"https://www.youtube.com/@MAHQuant2025",s:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.5 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>'},
@@ -34,7 +34,7 @@
     foot.innerHTML='<div class="container">'
       +'<img src="images/logo.png" alt="MAHQuant" class="footer-logo">'
       +'<div class="foot-cols">'
-      +'<div class="foot-col"><h3>'+t.products+'</h3><a href="#products">'+t.free+'</a><a href="#paid">'+t.paid+'</a><a href="purchase.html">'+t.purchase+'</a></div>'
+      +'<div class="foot-col"><h3>'+t.products+'</h3><a href="#products">'+t.free+'</a><a href="#paid">'+t.paid+'</a><a href="analysis-suite.html">'+t.suite+'</a><a href="purchase.html">'+t.purchase+'</a></div>'
       +'<div class="foot-col"><h3>'+t.guides+'</h3><a href="#blog">'+t.blog+'</a><a href="daily-gold.html">'+t.daily+'</a><a href="updates.html">'+t.updates+'</a></div>'
       +'<div class="foot-col"><h3>'+t.connect+'</h3><a href="about.html">'+t.about+'</a><a href="#contact">'+t.contact+'</a><a href="#donate">'+t.support+'</a><a href="https://t.me/MAHQuantTradingSystem" target="_blank" rel="noopener">'+t.telegram+'</a></div>'
       +'<div class="foot-col"><h3>'+t.follow+'</h3><div class="foot-social">'+soc+'</div></div>'
