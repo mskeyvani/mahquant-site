@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAHQuant KeyLevel — Complete User Guide</title>
+<meta name="description" content="The complete beginner-friendly guide to MAHQuant KeyLevel: installation, licensing, inputs, signal logic, panel reading, debug dots, daily workflow and a fully worked gold example.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mahquant.com/guides/keylevel.html">
+<link rel="icon" type="image/png" href="/images/Favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script>
+try{
+  if(localStorage.getItem('MAHQ_LANG')==='fa'){document.documentElement.lang='fa';document.documentElement.dir='rtl';document.documentElement.classList.add('fa');}
+  if(localStorage.getItem('MAHQ_THEME')==='light')document.documentElement.classList.add('light');
+}catch(e){}
+</script>
+<style>
+:root{--bg:#0a0e1a;--bg2:#0d1220;--card:#131826;--border:#1e2538;--text:#e6e8f0;--muted:#a0aabf;--gold:#d4af37;--gold-soft:rgba(212,175,55,.14);--bull:#3ddc84;--cyan:#39d0d8;--violet:#a78bfa;--red:#f05454}
+html.light{--bg:#f7f8fb;--bg2:#eef1f6;--card:#fff;--border:#dde3ec;--text:#1a2035;--muted:#5a6478;--gold:#a8860b;--gold-soft:rgba(168,134,11,.10);--bull:#0a7a2f;--cyan:#0e7490;--violet:#6d5bd0;--red:#b91c1c}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.85;transition:background .35s,color .35s}
+html.fa body{font-family:'Vazirmatn','Inter',sans-serif}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--gold);color:#0a0e1a}
+*{scrollbar-width:thin;scrollbar-color:var(--gold) var(--bg2)}
+*::-webkit-scrollbar{width:10px}
+*::-webkit-scrollbar-track{background:var(--bg2)}
+*::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold),#c99711);border-radius:8px;border:2px solid var(--bg2)}
+.aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(720px 420px at 10% -6%,rgba(212,175,55,.14),transparent 65%),radial-gradient(620px 400px at 94% 10%,rgba(57,208,216,.11),transparent 65%)}
+.nav{position:sticky;top:0;z-index:1000;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-in{max-width:1080px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--gold);font-weight:800;font-size:19px}
+.logo img{width:38px;height:38px;object-fit:contain}
+.nav-back{color:var(--muted);font-size:13.5px;font-weight:600}
+.nav-back:hover{color:var(--gold)}
+.nav-sp{flex:1}
+.tbtn{background:var(--card);border:1px solid var(--border);color:var(--gold);padding:7px 14px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:700;font-family:inherit;transition:all .2s}
+.tbtn:hover{border-color:var(--gold);background:var(--gold-soft)}
+.g-hero{max-width:1080px;margin:0 auto;padding:64px 24px 10px;text-align:center}
+.g-kicker{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 45%,var(--border));background:var(--gold-soft);padding:7px 16px;border-radius:22px;margin-bottom:18px}
+.g-kicker i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(212,175,55,.18)}
+.g-hero h1{font-size:clamp(28px,5vw,46px);font-weight:900;line-height:1.15;letter-spacing:-.5px;margin-bottom:14px}
+.g-hero h1 .grad{background:linear-gradient(100deg,var(--gold),#f5e6a8 50%,var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+html.light .g-hero h1 .grad{background-image:linear-gradient(100deg,#8a6d08,#c9a227 50%,#8a6d08)}
+.g-hero .lead{font-size:clamp(15px,2vw,18px);color:var(--muted);max-width:64ch;margin:0 auto}
+.toc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:22px auto 6px;max-width:900px;padding:0 16px}
+.toc a{font-size:12.5px;font-weight:700;color:var(--muted);border:1px solid var(--border);padding:6px 13px;border-radius:20px;transition:.2s;background:var(--card)}
+.toc a:hover{color:var(--gold);border-color:var(--gold)}
+.g-div{max-width:1080px;margin:26px auto;height:2px;background:linear-gradient(90deg,transparent,var(--bull),var(--cyan) 45%,var(--gold) 70%,transparent);opacity:.5}
+.g-sec{max-width:980px;margin:0 auto;padding:30px 24px}
+.g-sec h2{font-size:clamp(21px,3vw,28px);font-weight:800;margin-bottom:14px;color:var(--text);scroll-margin-top:80px}
+.g-sec p{color:var(--muted);font-size:15px;line-height:1.9;margin-bottom:12px}
+.g-sec p b,.g-sec li b{color:var(--text)}
+.steps{counter-reset:st;margin:14px 0}
+.steps li{list-style:none;position:relative;padding:10px 14px;padding-inline-start:52px;margin-bottom:10px;background:var(--card);border:1px solid var(--border);border-radius:12px;font-size:14.5px;color:var(--muted);line-height:1.8}
+.steps li::before{counter-increment:st;content:counter(st);position:absolute;inset-inline-start:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--gold-soft);color:var(--gold);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:13px}
+.glist{margin:12px 0}
+.glist li{list-style:none;position:relative;padding-inline-start:22px;margin-bottom:9px;font-size:14.5px;color:var(--muted);line-height:1.8}
+.glist li::before{content:"";position:absolute;inset-inline-start:2px;top:10px;width:8px;height:8px;border-radius:50%;background:var(--cyan)}
+.gtblwrap{overflow-x:auto;margin:14px 0}
+.gtbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.gtbl th,.gtbl td{border:1px solid var(--border);padding:10px 12px;text-align:start;vertical-align:top}
+.gtbl th{background:var(--gold-soft);color:var(--gold);font-weight:800;font-size:12.5px;letter-spacing:.4px}
+.gtbl td{color:var(--muted);line-height:1.7}
+.gtbl td b{color:var(--text)}
+.gtbl code{background:var(--bg2);border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:12px;color:var(--cyan);font-family:Consolas,monospace;white-space:nowrap}
+.callout{border-radius:12px;padding:14px 16px;margin:14px 0;font-size:14px;line-height:1.8;border:1px solid;color:var(--muted)}
+.callout .ct{font-weight:800;display:block;margin-bottom:4px;font-size:13.5px}
+.callout.tip{background:color-mix(in srgb,var(--bull) 8%,var(--card));border-color:color-mix(in srgb,var(--bull) 35%,var(--border))}
+.callout.tip .ct{color:var(--bull)}
+.callout.warn{background:color-mix(in srgb,var(--red) 8%,var(--card));border-color:color-mix(in srgb,var(--red) 35%,var(--border))}
+.callout.warn .ct{color:var(--red)}
+.ticket{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin:14px 0}
+.ticket .th{background:var(--gold-soft);color:var(--gold);font-weight:800;padding:10px 16px;font-size:14px}
+.ticket .tr{display:flex;justify-content:space-between;gap:14px;padding:9px 16px;border-top:1px solid var(--border);font-size:13.5px}
+.ticket .tr span{color:var(--muted);font-weight:700;flex:0 0 36%}
+.ticket .tr b{color:var(--text);font-weight:600;text-align:end}
+details.faq{border:1px solid var(--border);border-radius:12px;margin-bottom:10px;background:var(--card);overflow:hidden}
+details.faq summary{cursor:pointer;padding:13px 16px;font-weight:700;font-size:14.5px;color:var(--text);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";color:var(--gold);font-size:18px;font-weight:800;transition:.2s;flex:0 0 auto}
+details.faq[open] summary::after{transform:rotate(45deg)}
+details.faq .fabody{padding:10px 16px 14px;color:var(--muted);font-size:14px;line-height:1.9;border-top:1px dashed var(--border)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:14px 0}
+.gloss div{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--muted);line-height:1.7}
+.gloss b{color:var(--cyan);display:block;font-size:13.5px;margin-bottom:2px}
+.cta-row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:26px 0 10px}
+.btn{display:inline-block;padding:11px 22px;background:var(--gold);color:#0a0e1a;font-weight:800;border-radius:9px;transition:transform .2s,box-shadow .2s;font-size:14px;text-align:center}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px var(--gold-soft)}
+.btn-outline{background:transparent;border:2px solid var(--gold);color:var(--gold)}
+.btn-outline:hover{background:var(--gold-soft)}
+footer{border-top:1px solid var(--border);padding:30px 24px;text-align:center;color:var(--muted);font-size:13px}
+.f-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:8px 0}
+.f-links a{color:var(--gold);font-weight:600}
+.f-links a:hover{text-decoration:underline}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+@media(max-width:640px){
+.nav-in{padding:10px 16px;gap:10px}
+.nav-back{display:none}
+.logo span{display:none}
+.g-hero{padding:48px 16px 6px}
+.g-sec{padding:24px 16px}
+.ticket .tr{flex-direction:column;gap:2px}
+.ticket .tr b{text-align:start}
+}
+@media (prefers-reduced-motion: reduce){.rv{transition:none;opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"></div>
+<nav class="nav">
+  <div class="nav-in">
+    <a href="/" class="logo"><img src="/images/logo.png" alt="MAHQuant"><span>MAHQuant</span></a>
+    <a href="/analysis-suite.html" class="nav-back" id="navBack">← Analysis Suite</a>
+    <div class="nav-sp"></div>
+    <button class="tbtn" id="langBtn" type="button">فا</button>
+    <button class="tbtn" id="themeBtn" type="button">☀</button>
+  </div>
+</nav>
+
+<header class="g-hero">
+  <span class="g-kicker rv"><i></i><span id="kicker"></span></span>
+  <h1 class="rv" id="h1"></h1>
+  <p class="lead rv" id="lead"></p>
+  <div class="toc rv" id="toc"></div>
+</header>
+
+<div class="g-div"></div>
+<main id="guide"></main>
+<div class="g-div"></div>
+
+<section class="g-sec" style="text-align:center">
+  <div class="cta-row rv">
+    <a class="btn" id="ctaSuite" href="/analysis-suite.html"></a>
+    <a class="btn btn-outline" id="ctaBuy" href="/purchase.html?product=keylevel"></a>
+  </div>
+</section>
+
+<footer>
+  <div class="f-links">
+    <a href="/" id="fHome">Home</a>
+    <a href="/analysis-suite.html" id="fSuite">Analysis Suite</a>
+    <a href="/my-licenses.html" id="fPortal">My Licenses</a>
+  </div>
+  <div id="footCopy"></div>
+</footer>
+
+<script>
+var T=[
+["USER GUIDE · KEYLEVEL v1.01","راهنمای کاربر · کی‌لول v1.01"],
+["KeyLevel: the complete guide","کی‌لول: راهنمای کامل"],
+["From the first install to reading every line on the chart — written so a complete beginner never has to guess. Everything below matches the indicator exactly as shipped.","از اولین نصب تا خواندنِ تک‌تک خطوط روی چارت — نوشته‌شده طوری که یک مبتدیِ کامل هرگز مجبور نباشد حدس بزند. همه‌چیز دقیقاً مطابق اندیکاتورِ ارسال‌شده است."],
+["Install & license","نصب و لایسنس","install"],
+["First look","نگاه اول","chart"],
+["Inputs","ورودی‌ها","inputs"],
+["The eight gates","هشت دروازه","gates"],
+["The panel","پنل","panel"],
+["Debug dots","نقطه‌های دیباگ","debug"],
+["Daily workflow","جریان روزانه","workflow"],
+["Worked example","مثال واقعی","example"],
+["FAQ","پرسش‌ها","faq"],
+["Risk & promise","ریسک و قول","risk"],
+["Glossary","واژه‌نامه","gloss"]
+];
+var BLOCKS=[
+{k:"h2",id:"install",t:["1 · Install & activate your license","۱ · نصب و فعال‌سازی لایسنس"]},
+{k:"p",t:["Have three things ready before you start: MetaTrader 5 installed, your license e-mail (the key that starts with MQ1 and the attached KeyLevel.ex5 file), and five quiet minutes.","پیش از شروع سه چیز آماده داشته باشید: متاتریدر ۵ نصب‌شده، ایمیلِ لایسنس‌تان (کلیدی که با MQ1 شروع می‌شود و فایل پیوستِ KeyLevel.ex5)، و پنج دقیقه آرام."]},
+{k:"steps",items:[
+ ["<b>Save the file.</b> Download the KeyLevel.ex5 attachment from your license e-mail. In MT5: File → Open Data Folder → MQL5 → Indicators, and paste the file there.","<b>فایل را ذخیره کنید.</b> پیوستِ KeyLevel.ex5 را از ایمیل لایسنس دانلود کنید. در MT5: منوی File → Open Data Folder → MQL5 → Indicators و فایل را آنجا کپی کنید."],
+ ["<b>Restart MT5</b> completely so the Navigator sees the new indicator (or right-click Navigator → Indicators → Refresh).","<b>MT5 را کامل ری‌استارت کنید</b> تا Navigator اندیکاتور جدید را ببیند (یا راست‌کلیک روی Navigator → Indicators → Refresh)."],
+ ["<b>Attach to a chart.</b> Recommended chart: XAUUSD, M5. Drag 'MAHQuant KeyLevel' from Navigator → Indicators onto the chart.","<b>به چارت وصل کنید.</b> چارت پیشنهادی: XAUUSD تایم M5. «MAHQuant KeyLevel» را از Navigator → Indicators روی چارت بکشید."],
+ ["<b>Allow DLL imports.</b> In the settings window go to the Dependencies tab and tick 'Allow DLL imports'. Without it the license check cannot run and the panel will stay LOCKED.","<b>اجازه DLL.</b> در پنجره تنظیمات به تب Dependencies بروید و تیک 'Allow DLL imports' را بزنید. بدون آن بررسی لایسنس اجرا نمی‌شود و پنل LOCKED می‌ماند."],
+ ["<b>Paste your key.</b> Inputs tab → License Key → paste the full key starting with MQ1 from your e-mail → OK.","<b>کلید را پیست کنید.</b> تب Inputs → License Key → کلید کامل شروع‌شونده با MQ1 از ایمیل‌تان را پیست کنید → OK."]],
+ t:["",""]},
+{k:"p",t:["Success looks like this: the panel appears (top-left by default) on its SIGNAL tab, candles get MAHQuant colors, and level lines with right-side labels cover the chart. If anything is wrong, the panel says LOCKED and tells you exactly why — use the table below.","موفقیت این‌طور دیده می‌شود: پنل (پیش‌فرض بالا-چپ) روی تب SIGNAL ظاهر می‌شود، کندل‌ها رنگ MAHQuant می‌گیرند و خطوط سطوح با برچسب سمت راست روی چارت می‌نشینند. اگر چیزی ایراد داشته باشد، پنل LOCKED می‌گوید و دقیقاً دلیلش را می‌نویسد — جدول زیر را ببینید."]},
+{k:"table",head:[["Panel message","پیام پنل"],["What it means","یعنی چه"],["Fix","راه‌حل"]],rows:[
+ [["Enable: Allow DLL imports","Enable: Allow DLL imports"],["DLL permission is off","مجوز DLL خاموش است"],["Dependencies tab → tick Allow DLL imports","تب Dependencies → تیک Allow DLL imports"]],
+ [["Paste your License Key (MQ1...)","Paste your License Key (MQ1...)"],["The key field is empty","فیلد کلید خالی است"],["Inputs → paste the full key","Inputs → کلید کامل را پیست کنید"]],
+ [["Log in to your MT5 account","Log in to your MT5 account"],["Terminal is not logged in","ترمینال لاگین نیست"],["Log in to your account","به حساب‌تان لاگین کنید"]],
+ [["Key belongs to another MT5 account","Key belongs to another MT5 account"],["Key is locked to a different account number","کلید به شماره حساب دیگری قفل است"],["Use the account entered at checkout, or contact support","از حسابی که هنگام خرید وارد کردید استفاده کنید، یا با پشتیبانی تماس بگیرید"]],
+ [["License expired","License expired"],["Plan end date passed","تاریخ پایان پلن گذشته"],["Renew or contact support","تمدید کنید یا با پشتیبانی تماس بگیرید"]],
+ [["License inactive or revoked","License inactive or revoked"],["License disabled server-side","لایسنس سمت سرور غیرفعال شده"],["Contact support","با پشتیبانی تماس بگیرید"]],
+ [["License not found","License not found"],["Key copied partially or typed wrong","کلید ناقص کپی یا اشتباه تایپ شده"],["Re-copy from the e-mail, exactly","دقیقاً از ایمیل دوباره کپی کنید"]],
+ [["Key is damaged - copy it again","Key is damaged - copy it again"],["Signature mismatch (a character changed)","امضا نمی‌خواند (یک کاراکتر عوض شده)["],["Re-copy; no spaces before/after","دوباره کپی کنید؛ بدون فاصله قبل/بعد"]],
+ [["License server not reachable","License server not reachable"],["Offline and the 24h grace expired","آفلاین هستید و مهلت ۲۴ ساعته تمام شده"],["Check internet; it retries every 60s","اینترنت را چک کنید؛ هر ۶۰ ثانیه دوباره تلاش می‌کند"]]]},
+{k:"callout",w:"tip",t:["Offline grace & re-checks: after one successful online check the indicator keeps working up to 24 hours without internet. While online it re-checks every hour. A revoked license locks the chart within ≤1 hour. While locked it retries every 60 seconds.","مهلت آفلاین و بررسی‌ها: بعد از یک بررسی موفقِ آنلاین، اندیکاتور تا ۲۴ ساعت بدون اینترنت کار می‌کند. وقتی آنلاین باشید هر ساعت دوباره بررسی می‌کند. لایسنس ابطال‌شده طی ≤۱ ساعت چارت را قفل می‌کند. در حالت قفل، هر ۶۰ ثانیه تلاش مجدد می‌شود."]},
+{k:"callout",w:"warn",t:["Your key is locked to the MT5 account number you entered at checkout. Sending the .ex5 file or the key to someone else will not work on their account — the server compares the account number on every start. This is what makes sharing useless and keeps your purchase yours.","کلید شما به شماره حساب MT5ای قفل است که هنگام خرید وارد کردید. فرستادن فایل .ex5 یا کلید برای کس دیگر روی حساب او کار نمی‌کند — سرور در هر شروع شماره حساب را مقایسه می‌کند. همین باعث می‌شود اشتراک‌گذاری بی‌فایده باشد و خرید شما مال خودتان بماند."]},
+
+{k:"h2",id:"chart",t:["2 · First look: what is on your chart","۲ · نگاه اول: چه چیزی روی چارت شماست"]},
+{k:"p",t:["KeyLevel draws six families of objects. Learn their colors once and the chart reads like a dashboard instead of a soup of lines.","کی‌لول شش خانواده شیء رسم می‌کند. رنگ‌هایشان را یک‌بار یاد بگیرید و چارت مثل یک داشبورد خوانده می‌شود، نه سوپی از خطوط."]},
+{k:"list",items:[
+ ["<b>Colored candles</b> — dark green: strong bullish (big body + volume above the 40-candle average); light green: any other bullish; red: strong bearish; orange: weak bearish or doji.","<b>کندل‌های رنگی</b> — سبز تیره: صعودی قوی (بدنه بزرگ + حجم بالای میانگین ۴۰ کندل)؛ سبز روشن: هر صعودی دیگر؛ قرمز: نزولی قوی؛ نارنجی: نزولی ضعیف یا دوجی."],
+ ["<b>Fixed levels</b> — Previous Week High/Low (green), Previous Day High/Low (dark orange), Current Week Mon–Wed (royal blue). Solid line = the level, dotted line = the zone depth; the right-side label shows the price and a 'broken Nx' counter when it has been strongly broken.","<b>سطوح ثابت</b> — سقف/کف هفته قبل (سبز)، سقف/کف روز قبل (نارنجی تیره)، هفته جاری دوشنبه–چهارشنبه (آبی سلطنتی). خط توپر = سطح، خط‌چین = عمق ناحیه؛ برچسب سمت راست قیمت و شمارنده 'broken Nx' را نشان می‌دهد وقتی قوی شکسته شده."],
+ ["<b>Today's Ichimoku zones (gold boxes)</b> — clusters of flat Kijun/SpanB lines gathered from M5 to H4; the label shows which timeframes contribute and the score, e.g. 'H4 SB + H1 KJ [9]'.","<b>ناحیه‌های ایچیموکوی امروز (باکس طلایی)</b> — خوشه‌های خطوط تخت کیجون/اسپن‌بی از M5 تا H4؛ برچسب نشان می‌دهد کدام تایم‌فریم‌ها مشارکت دارند و امتیاز چند است، مثلاً 'H4 SB + H1 KJ [9]'."],
+ ["<b>Today's supply & demand zones</b> — colored boxes per timeframe with a dotted POI (middle) line; the label shows the timeframe and how many timeframes stack on it (x2, x3).","<b>نواحی عرضه و تقاضای امروز</b> — باکس‌های رنگی به تفکیک تایم‌فریم با خط‌چین POI (میانه)؛ برچسب تایم‌فریم و تعداد تایم‌فریمهای انباشته (x2، x3) را نشان می‌دهد."],
+ ["<b>Order blocks</b> — demand in blue, supply in purple, built from structure breaks.","<b>اوردر بلاک‌ها</b> — تقاضا آبی، عرضه بنفش، ساخته‌شده از شکست‌های ساختار."],
+ ["<b>Signals & plans</b> — lime up-arrow (buy) below the candle, red down-arrow (sell) above it. For the last 30 signals you also get EN (white dashed), SL (red), TP1 (green dotted) and final TP (green) lines, a snapshot box of the exact zone that fired, and a silver dotted outline of the higher-timeframe confirmation candle.","<b>سیگنال‌ها و پلن‌ها</b> — فلش سبز لیمویی رو به بالا (خرید) زیر کندل، فلش قرمز رو به پایین (فروش) بالای آن. برای ۳۰ سیگنال آخر خطوط EN (سفید خط‌چین)، SL (قرمز)، TP1 (سبز خط‌چین) و TP نهایی (سبز)، یک باکس اسنپ‌شات از همان ناحیه‌ای که شلیک کرده، و قاب نقطه‌چین نقره‌ای کندل تأیید تایم‌فریم بالاتر هم رسم می‌شود."],
+ ["<b>Result marks</b> — ✓ target hit, ✗ stopped, — risk-free exit, gray ○ pending order expired unfilled; placed beyond the arrow so they never cover candles.","<b>علامت‌های نتیجه</b> — ✓ هدف خورد، ✗ استاپ خورد، — خروج ریسک‌فری، ○ خاکستری پندینگ منقضی‌شده بدون پر شدن؛ آن‌طرف فلش قرار می‌گیرند تا هرگز کندل‌ها را نپوشانند."],
+ ["<b>Debug dots</b> — small gray marks where a signal was rejected; hover them for the full reason (section 6).","<b>نقطه‌های دیباگ</b> — علامت‌های کوچک خاکستری جایی که سیگنال رد شده؛ برای دلیل کامل hover کنید (بخش ۶)."]]},
+{k:"callout",w:"tip",t:["Hover everything: lines, boxes, dots and labels all carry tooltips with zone scores, sweep counts and gate results. The tooltip on an EN label is the full biography of that signal.","روی همه‌چیز hover کنید: خطوط، باکس‌ها، نقطه‌ها و برچسب‌ها همگی tooltip دارند با امتیاز ناحیه، شمارش سوئپ و نتیجه دروازه‌ها. tooltip روی برچسب EN، شناسنامه کامل آن سیگنال است."]},
+
+{k:"h2",id:"inputs",t:["3 · Inputs tour (what you can change)","۳ · تور ورودی‌ها (چه چیزی را می‌توانید عوض کنید)"]},
+{k:"p",t:["KeyLevel exposes only the inputs that are safe to change. Everything else is fixed and tuned on purpose, so the logic you bought stays exactly the logic that was tested.","کی‌لول فقط ورودی‌هایی را باز می‌کند که تغییرشان امن است. بقیه عمدتاً ثابت و تنظیم‌شده‌اند تا منطقی که خریده‌اید دقیقاً همان منطقی بماند که تست شده است."]},
+{k:"table",head:[["Input","ورودی"],["Default","پیش‌فرض"],["What it does","چه می‌کند"],["Beginner advice","توصیه به مبتدی"]],rows:[
+ [["<code>LicenseKey</code>","<code>LicenseKey</code>"],["empty","خالی"],["Your MQ1... key from the e-mail","کلید MQ1... شما از ایمیل"],["Paste once; never share","یک‌بار پیست کنید؛ هرگز به اشتراک نگذارید"]],
+ [["<code>InpPW_Signal</code>","<code>InpPW_Signal</code>"],["true","true"],["Signals from Previous Week zones","سیگنال از نواحی هفته قبل"],["Keep on","روشن بماند"]],
+ [["<code>InpPD_Signal</code>","<code>InpPD_Signal</code>"],["true","true"],["Signals from Previous Day zones","سیگنال از نواحی روز قبل"],["Keep on","روشن بماند"]],
+ [["<code>InpIC_Signal</code>","<code>InpIC_Signal</code>"],["true","true"],["Signals from today's Ichimoku zones","سیگنال از نواحی ایچیموکوی امروز"],["Keep on","روشن بماند"]],
+ [["<code>InpOB_Signal</code>","<code>InpOB_Signal</code>"],["true","true"],["Signals from order blocks","سیگنال از اوردر بلاک‌ها"],["Keep on","روشن بماند"]],
+ [["<code>InpTrendFilter</code>","<code>InpTrendFilter</code>"],["true","true"],["Only signals in the H1 trend direction (EMA 200)","فقط سیگنال‌ها در جهت روند H1 (EMA 200)"],["Keep on — the single most valuable filter","روشن بماند — ارزشمندترین فیلتر"]],
+ [["<code>InpTrendTF</code>","<code>InpTrendTF</code>"],["H1","H1"],["Timeframe of the trend EMA","تایم‌فریم EMA روند"],["Keep H1","H1 بماند"]],
+ [["<code>InpEntryMode</code>","<code>InpEntryMode</code>"],["Stop","Stop"],["How the simulated entry is placed: Market = at the confirmation close; Pending = limit on a 30% retrace into the candle; Stop = beyond the candle high/low","ورود شبیه‌سازی چطور گذاشته می‌شود: Market = روی کلوز تأیید؛ Pending = لیمیت روی پولبک ۳۰٪ داخل کندل؛ Stop = آن‌طرف های/لو کندل"],["Start with Stop (default): it fills only if the market commits","با Stop (پیش‌فرض) شروع کنید: فقط وقتی پر می‌شود که بازار متعهد شود"]],
+ [["<code>InpSLOffsetPips</code>","<code>InpSLOffsetPips</code>"],["5.0","5.0"],["Extra pips beyond the confirmation candle for the SL","پیپ اضافی آن‌طرف کندل تأیید برای SL"],["Keep","نگه دارید"]],
+ [["<code>InpRR</code>","<code>InpRR</code>"],["3.0","3.0"],["Final target in R (TP1 is always 1R with a half close)","هدف نهایی بر حسب R (TP1 همیشه 1R با بستن نصف)"],["Keep 3","۳ بماند"]],
+ [["<code>InpBEAfterTP1</code>","<code>InpBEAfterTP1</code>"],["false","false"],["After TP1, move the remainder stop to entry","بعد از TP1 استاپ باقی‌مانده به ورود منتقل شود"],["Off by design (the SL-never-moves rule); enable only after comparing RESULTS both ways","خاموش طبق طراحی (قانون SL جابه‌جا نمی‌شود)؛ فقط بعد از مقایسه RESULTS در دو حالت روشن کنید"]],
+ [["<code>InpPointsPerPip</code>","<code>InpPointsPerPip</code>"],["10","10"],["Points per pip (gold, 2 digits: 10 points = $0.10)","포인트... "],["Keep","نگه دارید"]],
+ [["<code>InpDays</code>","<code>InpDays</code>"],["90","90"],["History window for the statistics","پنجره تاریخچه برای آمار"],["Keep ≥ 90 for honest stats","برای آمار صادق ≥ ۹۰ نگه دارید"]],
+ [["<code>InpLot</code>","<code>InpLot</code>"],["0.02","0.02"],["Lot used for the dollar column","لاتی که برای ستون دلاری استفاده می‌شود"],["Set to the lot you actually plan to trade","روی لاتی که واقعاً قصد معامله‌اش دارید بگذارید"]],
+ [["<code>InpCommission</code>","<code>InpCommission</code>"],["6.0","6.0"],["$ per 1 lot round turn","دلار به ازای ۱ لات رفت‌وبرگشت"],["Set to your broker's real commission","کمیسیون واقعی بروکرتان را بگذارید"]],
+ [["<code>InpColorCandles</code>","<code>InpColorCandles</code>"],["true","true"],["MAHQuant candle coloring","رنگ‌آمیزی کندل MAHQuant"],["On","روشن"]],
+ [["<code>InpShowStats</code>","<code>InpShowStats</code>"],["true","true"],["Show the panel","نمایش پنل"],["On","روشن"]],
+ [["<code>InpStatsCorner</code>","<code>InpStatsCorner</code>"],["left upper","بالا-چپ"],["Panel corner","گوشه پنل"],["Taste","سلیقه‌ای"]],
+ [["<code>InpAlertPopup</code>","<code>InpAlertPopup</code>"],["true","true"],["Popup alert on a new signal","هشدار پنجره‌ای روی سیگنال جدید"],["On","روشن"]],
+ [["<code>InpAlertPush</code>","<code>InpAlertPush</code>"],["false","false"],["Phone push notification","اعلان push به گوشی"],["Optional","اختیاری"]]]},
+{k:"callout",w:"tip",t:["The dollar numbers in RESULTS are only as honest as InpLot and InpCommission. Set them once to your real size and the panel becomes your personal expectancy meter.","عددهای دلاری در RESULTS فقط به صداقت InpLot و InpCommission هستند. یک‌بار روی اندازه واقعی خودتان تنظیمشان کنید و پنل تبدیل می‌شود به امیدِ ریاضیِ شخصی شما."]},
+
+{k:"h2",id:"gates",t:["4 · How a signal is born — the eight gates","۴ · تولد یک سیگنال — هشت دروازه"]},
+{k:"p",t:["Every arrow you see has passed eight checks. This is why the chart stays quiet most of the time — and why an arrow deserves your full attention.","هر فلشی که می‌بینید از هشت بررسی عبور کرده. به همین دلیل چارت بیشتر اوقات ساکت است — و به همین دلیل یک فلش لایق توجه کامل شماست."]},
+{k:"steps",items:[
+ ["<b>Gate 1 — Touch.</b> Price must reach the zone edge within 3 pips; the touch window is the confirmation candle plus the one before it.","<b>دروازه ۱ — لمس.</b> قیمت باید لبه ناحیه را با تحمل ۳ پیپ لمس کند؛ پنجره لمس، کندل تأیید به‌علاوه کندل قبل از آن است."],
+ ["<b>Gate 2 — Side.</b> The close before the touch decides the side: above the zone → buys only from it; below → sells only. A zone that flips side restarts its story.","<b>دروازه ۲ — سمت.</b> کلوزِ قبل از لمس سمت را تعیین می‌کند: بالای ناحیه → فقط خرید از آن؛ پایین → فقط فروش. ناحیه‌ای که سمتش عوض شود داستانش از نو شروع می‌شود."],
+ ["<b>Gate 3 — Confirmation candle.</b> Color in the trade direction; opposite shadow ≤ 15% of the range; close beyond the high (buy) / low (sell) of the previous 3 candles; body ≥ 0.8 × ATR(50) of the confirming timeframe.","<b>دروازه ۳ — کندل تأیید.</b> رنگ در جهت معامله؛ شدو مخالف ≤ ۱۵٪ دامنه؛ کلوز آن‌طرف های (خرید) / لو (فروش) سه کندل قبل؛ بدنه ≥ ۰٫۸ × ATR(50) تایم‌فریم تأییدکننده."],
+ ["<b>Gate 4 — Calm pullback.</b> If the zone flipped side earlier, the pullback back into it must take ≥ 3 candles and no single candle may cover more than 50% of it — fast one-candle pullbacks are fake-break fuel.","<b>دروازه ۴ — پولبک آرام.</b> اگر ناحیه قبلاً سمت عوض کرده، پولبک برگشتی باید ≥ ۳ کندل طول بکشد و هیچ کندل tunggal بیش از ۵۰٪ آن را پوشش ندهد — پولبک‌های تک‌کندلی سوختِ شکست جعلی‌اند."],
+ ["<b>Gate 5 — Trend.</b> H1 close versus EMA 200 allows only one side; the panel row reads 'UP - buys only' or 'DOWN - sells only'.","<b>دروازه ۵ — روند.</b> کلوز H1 در برابر EMA 200 فقط یک سمت را مجاز می‌کند؛ ردیف پنل می‌نویسد 'UP - buys only' یا 'DOWN - sells only'."],
+ ["<b>Gate 6 — Extreme.</b> If another level sits within 40 pips just beyond this one, the near signal is skipped — the market is sent to the farther, stronger level first.","<b>دروازه ۶ — اکستریم.</b> اگر سطح دیگری تا ۴۰ پیپ آن‌طرفِ این سطح نشسته باشد، سیگنال نزدیک رد می‌شود — بازار اول به سطح دورتر و قوی‌تر فرستاده می‌شود."],
+ ["<b>Gate 7 — Exhaustion.</b> A level strongly broken (candle body ≥ 50% of its range through the zone) more than 2 times is retired; its label reads 'broken 3x - NO SIGNAL'.","<b>دروازه ۷ — فرسودگی.</b> سطحی که قوی (بدنه کندل ≥ ۵۰٪ دامنه‌اش از میان ناحیه) بیش از ۲ بار شکسته شده بازنشسته می‌شود؛ برچسبش می‌نویسد 'broken 3x - NO SIGNAL'."],
+ ["<b>Gate 8 — Sweep.</b> A zone whose edge was already wicked through (swept) and closed back is considered used; swept zones give no signal.","<b>دروازه ۸ — سوئپ.</b> ناحیه‌ای که لبه‌اش قبلاً با شدو رد شده (سوئپ) و برگشته، مصرف‌شده حساب می‌شود؛ نواحی سوئپ‌شده سیگنال نمی‌دهند."]],
+ t:["",""]},
+{k:"p",t:["When several zones pass on the same candle, only the best fires: priority Previous Week → Previous Day → Today's zones → Order Blocks; inside a group, a swept-then-recovered zone and a higher confirmation timeframe win.","وقتی چند ناحیه روی یک کندل قبول شوند، فقط بهترین شلیک می‌کند: اولویت هفته قبل → روز قبل → نواحی امروز → اوردر بلاک‌ها؛ داخل هر گروه، ناحیه سوئپ‌شده-و-برگشته و تایم‌فریم تأیید بالاتر برنده است."]},
+{k:"callout",w:"tip",t:["Silence is information. A quiet chart means no zone passed the gates — exactly what you paid the filters for.","سکوت، اطلاعات است. چارت ساکت یعنی هیچ ناحیه‌ای از دروازه‌ها رد نشده — دقیقاً همان چیزی که بابتش پولِ فیلترها را داده‌اید."]},
+
+{k:"h2",id:"panel",t:["5 · The panel, tab by tab","۵ · پنل، تب به تب"]},
+{k:"p",t:["Three tabs and one minimize button. Click a tab name to switch; click − / + at the top-right of the panel to collapse or expand it.","سه تب و یک دکمه کوچک‌سازی. روی نام تب کلیک کنید تا عوض شود؛ روی − / + بالای پنل کلیک کنید تا جمع یا باز شود."]},
+{k:"table",head:[["SIGNAL tab","تب SIGNAL"],["Meaning","معنی"]],rows:[
+ [["Badge: BUY/SELL + status","بج: BUY/SELL + وضعیت"],["The newest signal and its life: ACTIVE (running), PENDING ORDER (stop/limit waiting), TP1 REACHED (half closed), TARGET HIT, STOPPED, RISK FREE EXIT, NOT FILLED (expired)","جدیدترین سیگنال و زندگی‌اش: ACTIVE (در جریان)، PENDING ORDER (استاپ/لیمیت منتظر)، TP1 REACHED (نصف بسته)، TARGET HIT، STOPPED، RISK FREE EXIT، NOT FILLED (منقضی)"]],
+ [["Level","Level"],["Which source fired: Prev Week/Day, Today Supply/Demand, Ichimoku Resistance/Support, Order Block","کدام منبع شلیک کرده: هفته/روز قبل، عرضه/تقاضای امروز، مقاومت/حمایت ایچیموکو، اوردر بلاک"]],
+ [["Time / Entry / Stop loss / TP1 / Final target","Time / Entry / Stop loss / TP1 / Final target"],["The exact simulated plan for that signal","پلن دقیقِ شبیه‌سازی‌شده آن سیگنال"]],
+ [["Trend H1","Trend H1"],["Gate 5's verdict right now","حکم دروازه ۵ در همین لحظه"]]]},
+{k:"table",head:[["RESULTS tab","تب RESULTS"],["How to read","چطور بخوانیم"]],rows:[
+ [["Days scanned / Signals / closed","Days scanned / Signals / closed"],["The volume of evidence","حجم شواهد"]],
+ [["Target hit / Stopped / Risk free","Target hit / Stopped / Risk free"],["The three possible endings","سه پایان ممکن"]],
+ [["Not filled / active","Not filled / active"],["Pending orders that expired / still running","پندینگ‌های منقضی‌شده / هنوز در جریان"]],
+ [["Win rate","Win rate"],["Target hit ÷ closed trades","هدف‌خورده ÷ معاملات بسته"]],
+ [["Profit factor (R)","Profit factor (R)"],["Gross winning R ÷ gross losing R","مجموع R برنده ÷ مجموع R بازنده"]],
+ [["Net R / Net $ after commission","Net R / Net $ after commission"],["The bottom line at your InpLot and InpCommission","خط آخر با InpLot و InpCommission شما"]],
+ [["'Simulated on history'","'Simulated on history'"],["A measurement of the past, not a promise","اندازه‌گیری گذشته، نه یک وعده"]]]},
+{k:"table",head:[["LEVELS tab","تب LEVELS"],["How to read","چطور بخوانیم"]],rows:[
+ [["Per group: Signals TP / RF / SL","به تفکیک گروه: Signals TP / RF / SL"],["How each source (Prev Week, Prev Day, Today Zones, Cur Week, Order Blocks) performed","عملکرد هر منبع (هفته قبل، روز قبل، نواحی امروز، هفته جاری، اوردر بلاک)"]],
+ [["Net R per group","Net R هر گروه"],["Which source earns its place on your symbol — and which one doesn't","کدام منبع جای خودش را روی نماد شما کسب می‌کند — و کدام نه"]]]},
+{k:"callout",w:"tip",t:["Once a month, compare the LEVELS groups on your symbol. If one source is consistently negative for you, its signal switch (InpPW_Signal, InpPD_Signal, InpIC_Signal, InpOB_Signal) is your dial — but change one thing at a time and re-read RESULTS before touching anything else.","ماهی یک‌بار گروه‌های LEVELS را روی نماد خودتان مقایسه کنید. اگر یک منبع برای شما پیوسته منفی است، کلید سیگنالش (InpPW_Signal و...) ولوم شماست — ولی هر بار فقط یک چیز را عوض کنید و پیش از دست‌زدن به بقیه، RESULTS را دوباره بخوانید."]},
+
+{k:"h2",id:"debug",t:["6 · Debug dots: learning from silence","۶ · نقطه‌های دیباگ: یاد گرفتن از سکوت"]},
+{k:"p",t:["For the last 2 days, every candle that came within 30 pips of a level in the right color but failed a gate gets a small gray dot. Hover it: the tooltip lists every failed gate with real numbers.","در ۲ روز اخیر، هر کندلی که تا ۳۰ پیپی یک سطح با رنگ درست رسیده ولی یک دروازه را رد نکرده، یک نقطه خاکستری کوچک می‌گیرد. hover کنید: tooltip هر دروازه ردشده را با عدد واقعی فهرست می‌کند."]},
+{k:"list",items:[
+ ["'opposite shadow 22% (max 15%)' — the candle fought back too hard.","'opposite shadow 22% (max 15%)' — کندل زیادی پس‌زده."],
+ ["'body 0.5x ATR (min 0.8x)' — too small to be conviction.","'body 0.5x ATR (min 0.8x)' — کوچک‌تر از آنکه conviction باشد."],
+ ["'did not reach the zone: 4.1 pips away (tolerance 3.0)' — close, but not a touch.","'did not reach the zone: 4.1 pips away (tolerance 3.0)' — نزدیک، ولی لمس نه."],
+ ["'zone already swept 1 time(s) before (max 0)' — the liquidity was already taken.","'zone already swept 1 time(s) before (max 0)' — نقدینگی قبلاً برداشته شده."],
+ ["'against the H1 trend (EMA 200)' — gate 5 said no.","'against the H1 trend (EMA 200)' — دروازه ۵ نه گفته."],
+ ["'level strongly broken 3 times (max 2)' — the level is exhausted.","'level strongly broken 3 times (max 2)' — سطح فرسوده است."],
+ ["'pullback after the break too fast or too few candles' — gate 4 said no.","'pullback after the break too fast or too few candles' — دروازه ۴ نه گفته."]]},
+{k:"p",t:["Spend two minutes a day reading dots. After a week you will think in gates — and your manual entries will inherit the same discipline for free.","روزی دو دقیقه نقطه‌ها را بخوانید. بعد از یک هفته با دروازه‌ها فکر می‌کنید — و ورودهای دستی‌تان همان انضباط را مجانی به ارث می‌برند."]},
+
+{k:"h2",id:"workflow",t:["7 · Your daily workflow (checklist)","۷ · جریان کاری روزانه شما (چک‌لیست)"]},
+{k:"steps",items:[
+ ["Open your chart (design target: XAUUSD M5). Confirm the panel is not LOCKED or CALCULATING.","چارت‌تان را باز کنید (هدف طراحی: XAUUSD M5). مطمئن شوید پنل LOCKED یا CALCULATING نیست."],
+ ["Read the Trend row. UP → today you only look at buy arrows. DOWN → only sells.","ردیف Trend را بخوانید. UP → امروز فقط فلش‌های خرید را نگاه می‌کنید. DOWN → فقط فروش."],
+ ["Scan which zones price is approaching; hover the labels for score and stacking.","ببینید قیمت به کدام ناحیه‌ها نزدیک می‌شود؛ روی برچسب‌ها hover کنید برای امتیاز و انباشت."],
+ ["When an arrow appears, read its EN/SL/TP lines and the Level row; hover the EN label for the full gate summary.","وقتی فلشی ظاهر شد، خطوط EN/SL/TP و ردیف Level را بخوانید؛ روی برچسب EN hover کنید برای خلاصه کامل دروازه‌ها."],
+ ["If you choose to act, execute manually in your broker terminal — the indicator never trades. The default simulation assumes a stop order beyond the candle; a manual trader usually enters at the confirmation candle close with the same drawn SL/TP.","اگر خواستید اقدام کنید، دستی در ترمینال بروکرتان اجرا کنید — اندیکاتور هرگز معامله نمی‌کند. شبیه‌سازی پیش‌فرض سفارش استاپ آن‌طرف کندل را فرض می‌کند؛ معامله‌گر دستی معمولاً روی کلوز کندل تأیید با همان SL/TP رسم‌شده وارد می‌شود."],
+ ["Manage as simulated: at TP1 close half; the remainder runs to the final TP with the SL untouched (the default rule) — or enable BE after TP1 only if your RESULTS justify it.","مثل شبیه‌سازی مدیریت کنید: در TP1 نصف را ببندید؛ باقی‌مانده با SL دست‌نخورده (قاعده پیش‌فرض) تا TP نهایی می‌رود — یا BE بعد از TP1 را فقط اگر RESULTS توجیهش کند روشن کنید."],
+ ["Journal it: note the Level source and the outcome. Weekly, read the RESULTS and LEVELS tabs and let the numbers argue with your feelings.","ژورنال کنید: منبع Level و نتیجه را بنویسید. هفتگی تب‌های RESULTS و LEVELS را بخوانید و بگذارید عددها با احساس‌تان بحث کنند."],
+ ["Close the day with the debug dots: two minutes of education, every day.","روز را با نقطه‌های دیباگ ببندید: دو دقیقه آموزش، هر روز."]],
+ t:["",""]},
+
+{k:"h2",id:"example",t:["8 · Worked example on gold (every number)","۸ · مثال کامل روی طلا (با همه اعداد)"]},
+{k:"p",t:["Setup: XAUUSD M5. H1 close above EMA 200 → buys only. Previous Day Low = 2,381.40 → demand zone [2,381.40 – 2,382.35] (0.04% depth).","ستاپ: XAUUSD M5. کلوز H1 بالای EMA 200 → فقط خرید. کف روز قبل = 2,381.40 → ناحیه تقاضا [2,381.40 – 2,382.35] (عمق 0.04%)."]},
+{k:"ticket",title:["The trade, line by line","معامله، خط به خط"],rows:[
+ ["Touch","لمس"],["Wick to 2,381.95 — inside the zone, tolerance OK","شدو تا 2,381.95 — داخل ناحیه، تحمل OK"],
+ ["Confirmation candle","کندل تأیید"],["Bullish; range 2.10; body 1.75 (83%); upper shadow 0.21 (10% ≤ 15%); closes above the previous 3 candles' high; body 1.75 ≥ 0.8 × ATR50 (1.20) ✓","صعودی؛ دامنه 2.10؛ بدنه 1.75 (83%)؛ شدوی بالا 0.21 (10% ≤ 15%)؛ کلوز بالای های سه کندل قبل؛ بدنه 1.75 ≥ 0.8 × ATR50 (1.20) ✓"],
+ ["Entry (Stop mode)","ورود (حالت Stop)"],["Candle high 2,383.10 + spread 0.35 → Buy Stop 2,383.45","های کندل 2,383.10 + اسپرد 0.35 → Buy Stop روی 2,383.45"],
+ ["Stop loss","حد ضرر"],["Candle low 2,381.35 − 5 pips (0.50) → 2,380.85 · Risk = 2.60","لو کندل 2,381.35 − 5 پیپ (0.50) → 2,380.85 · ریسک = 2.60"],
+ ["TP1 (1R)","TP1 (1R)"],["2,386.05 — half of the lot closes here","2,386.05 — نصف لات اینجا بسته می‌شود"],
+ ["Final TP (3R)","TP نهایی (3R)"],["2,391.25","2,391.25"]]},
+{k:"p",t:["Four possible endings, all marked on the chart:","چهار پایان ممکن، همه روی چارت علامت‌گذاری می‌شوند:"]},
+{k:"list",items:[
+ ["✓ <b>Target hit:</b> TP1 then TP3 → 0.5×1R + 0.5×3R = +2.0R.","✓ <b>هدف خورد:</b> TP1 بعد TP3 → 0.5×1R + 0.5×3R = +2.0R."],
+ ["— <b>Risk-free:</b> TP1 then SL (the SL never moved, by default) → 0.5×1R − 0.5×1R = 0.0R. The half-close already paid for the risk. This is the philosophy: pay yourself first.","— <b>ریسک‌فری:</b> TP1 بعد SL (استاپ طبق پیش‌فرض جابه‌جا نشده) → 0.5×1R − 0.5×1R = 0.0R. بستنِ نصف از قبل هزینه ریسک را پرداخت کرده. این فلسفه است: اول به خودت پرداخت کن."],
+ ["✗ <b>Stopped</b> before TP1 → −1R. One lesson, small tuition.","✗ <b>استاپ</b> قبل از TP1 → −1R. یک درس، شهریه کوچک."],
+ ["○ <b>Not filled:</b> price reversed before touching the Buy Stop → no trade, no loss; the gray circle records it.","○ <b>پر نشد:</b> قیمت قبل از لمس Buy Stop برگشت → نه معامله‌ای، نه ضرری؛ دایره خاکستری ثبتش می‌کند."]]},
+{k:"callout",w:"tip",t:["Change InpRR to build your own ladder; TP1 stays 1R with a half close in every configuration.","InpRR را عوض کنید تا نردبان خودتان را بسازید؛ TP1 در هر پیکربندی 1R با بستن نصف می‌ماند."]},
+
+{k:"h2",id:"faq",t:["9 · Questions beginners actually ask","۹ · پرسش‌هایی که مبتدی‌ها واقعاً می‌پرسند"]},
+{k:"faq",items:[
+ [["Does KeyLevel place trades for me?","آیا کی‌لول برای من معامله باز می‌کند؟"],["No. It is an analysis and simulation tool. Its buffers (Buy/Sell/Entry/SL/TP) are exposed so your own EA can read them via iCustom, but the indicator itself never sends an order.","نه. یک ابزار تحلیل و شبیه‌سازی است. بافرهایش (Buy/Sell/Entry/SL/TP) باز هستند تا EA خودتان بتواند با iCustom بخواندشان، ولی خود اندیکاتور هرگز سفارش نمی‌فرستد."]],
+ [["Does it repaint?","آیا ریپینت می‌کند؟"],["No. Everything is computed on closed candles only; past arrows, lines and zones never move. The zone that produced a signal is snapshotted at fire time, so you always see what the signal saw.","نه. همه‌چیز فقط روی کندل‌های بسته محاسبه می‌شود؛ فلش‌ها، خطوط و نواحی گذشته هرگز جابه‌جا نمی‌شوند. ناحیه‌ای که سیگنال را ساخته در لحظه شلیک اسنپ‌شات می‌شود، پس همیشه می‌بینید سیگنال چه دیده بود."]],
+ [["Which symbol and timeframe?","کدام نماد و تایم‌فریم؟"],["Designed and tuned on XAUUSD M5. It works on any symbol with enough history (300+ bars plus D1/W1 data), but the statistics are per chart — judge each symbol on its own RESULTS tab.","روی XAUUSD M5 طراحی و تنظیم شده. روی هر نمادی با تاریخچه کافی (۳۰۰+ کندل به‌علاوه داده D1/W1) کار می‌کند، ولی آمار به‌ازای هر چارت است — هر نماد را با تب RESULTS خودش قضاوت کنید."]],
+ [["Do I need internet all the time?","آیا همیشه اینترنت لازم است؟"],["No. Only for the license check: at start and then hourly, with a 24-hour offline grace after the last good check.","نه. فقط برای بررسی لایسنس: هنگام شروع و بعد ساعتی، با مهلت ۲۴ ساعته آفلاین بعد از آخرین بررسی موفق."]],
+ [["Can I use one license on two accounts?","یک لایسنس روی دو حساب؟"],["No. The license is locked to the MT5 account number entered at checkout. A second account needs a second license.","نه. لایسنس به شماره حساب MT5 واردشده هنگام خرید قفل است. حساب دوم، لایسنس دوم می‌خواهد."]],
+ [["The panel says CALCULATING... for a while?","پنل مدتی می‌گوید CALCULATING...؟"],["It is loading history. Make sure D1 and W1 data exist for the symbol (open those timeframes once), then give it a few seconds on a cold start.","در حال بارگیری تاریخچه است. مطمئن شوید داده D1 و W1 برای نماد موجود است (یک‌بار آن تایم‌فریم‌ها را باز کنید)، بعد در شروع سرد چند ثانیه صبر کنید."]],
+ [["No signals for days — is it broken?","روزها سیگنال نیست — خراب است؟"],["Not broken: the gates are strict by design. Check the Trend row (maybe only the other side is allowed), read the debug dots, and remember that quiet markets produce few touches.","خراب نیست: دروازه‌ها طبق طراحی سخت‌گیرند. ردیف Trend را چک کنید (شاید فقط سمت دیگر مجاز است)، نقطه‌های دیباگ را بخوانید، و یادتان باشد بازارهای ساکت لمس کمی تولید می‌کنند."]],
+ [["Can I change zone colors or depths?","رنگ یا عمق ناحیه‌ها را عوض کنم؟"],["Depths and rules are fixed (that is the tested logic). Display corner, candle coloring and panel visibility are yours via inputs.","عمق‌ها و قواعد ثابت‌اند (این همان منطق تست‌شده است). گوشه نمایش، رنگ کندل‌ها و دیده‌شدن پنل با ورودی‌ها مال شماست."]],
+ [["How do updates work?","آپدیت چطور کار می‌کند؟"],["You receive a new .ex5 by e-mail; your existing MQ1 key keeps working — the key belongs to your license, not to a file version.",".ex5 جدید را با ایمیل می‌گیرید؛ کلید MQ1 موجودتان کار می‌کند — کلید مال لایسنس شماست، نه نسخه فایل."]],
+ [["Is the win rate a promise?","آیا وین‌ریت یک وعده است؟"],["Never. It is a simulation on history using your spread and commission assumptions. The future differs; demo first, size small, judge later.","هرگز. شبیه‌سازی روی تاریخچه با فرض اسپرد و کمیسیون شماست. آینده متفاوت است؛ اول دمو، حجم کوچک، بعد قضاوت."]]]},
+
+{k:"h2",id:"risk",t:["10 · Risk, honesty, and the MAHQuant promise","۱۰ · ریسک، صداقت و قول ماه‌کوانت"]},
+{k:"list",items:[
+ ["This is an analysis tool — not financial advice and not an auto-trader.","این یک ابزار تحلیل است — نه توصیه مالی و نه معامله‌گر خودکار."],
+ ["Every win rate and dollar figure on the panel is a simulation on history. The past is evidence, not a promise.","هر وین‌ریت و رقم دلاری روی پنل شبیه‌سازی روی تاریخچه است. گذشته شاهد است، نه وعده."],
+ ["Size positions so that a single −1R is a rounding error on your equity; many professionals risk ≤ 1% per idea.","حجم را طوری بگذارید که یک −1R tunggal خطای گردکردن روی موجودی‌تان باشد؛ خیلی از حرفه‌ای‌ها ≤ ۱٪ در هر ایده ریسک می‌کنند."],
+ ["Run KeyLevel on a demo account for at least two weeks before trusting any number on its panel.","کی‌لول را حداقل دو هفته روی حساب دمو اجرا کنید پیش از آنکه به هیچ عددی روی پنلش اعتماد کنید."],
+ ["When a signal confuses you, the debug dot and the tooltips already explain it. Read before you trade.","وقتی سیگنال گیج‌تان می‌کند، نقطه دیباگ و tooltipها از قبل توضیحش داده‌اند. قبل از معامله بخوانید."]]},
+{k:"p",t:["<b>We do not sell shortcuts. We sell the discipline to avoid them.</b>","<b>ما میانبر نمی‌فروشیم. ما انضباطِ پرهیز از میانبرها را می‌فروشیم.</b>"]},
+
+{k:"h2",id:"gloss",t:["Appendix · Glossary","پیوست · واژه‌نامه"]},
+{k:"gloss",items:[
+ ["Pip","On 5-digit FX and 2-digit gold: 10 points. Set by InpPointsPerPip.","روی فارکس ۵ رقمی و طلای ۲ رقمی: ۱۰ پوینت. با InpPointsPerPip تنظیم می‌شود."],
+ ["R","The risk of one trade: the entry→SL distance. Every target is a multiple of R.","ریسک یک معامله: فاصله ورود→SL. هر هدف مضربی از R است."],
+ ["SL / TP","Stop loss / take profit.","حد ضرر / حد سود."],
+ ["BE","Break-even: stop moved to entry (optional here, off by default).","سربه‌سر: استاپ به ورود منتقل شود (اینجا اختیاری، پیش‌فرض خاموش)."],
+ ["HTF trend","Higher-timeframe direction via EMA 200 on H1 (gate 5).","جهت تایم‌فریم بالاتر با EMA 200 روی H1 (دروازه ۵)."],
+ ["Zone","A price band (level ± depth), not a single line.","یک نوار قیمتی (سطح ± عمق)، نه یک خط tunggal."],
+ ["POI","Point of interest: the middle line of a zone.","نقطه مورد علاقه: خط میانی یک ناحیه."],
+ ["Order block","The last opposite candle before a structure break.","آخرین کندل مخالف قبل از شکست ساختار."],
+ ["Ichimoku flat","A stretch where a Kijun/SpanB value does not change.","بازه‌ای که مقدار کیجون/اسپن‌بی عوض نمی‌شود."],
+ ["Sweep","A wick through a zone edge that closes back inside.","شدویی که از لبه ناحیه رد می‌شود و داخل برمی‌گردد."],
+ ["Strong break","A close through the zone with a body ≥ 50% of the candle range.","کلوز آن‌طرف ناحیه با بدنه ≥ ۵۰٪ دامنه کندل."],
+ ["Confirmation candle","The candle that proves intent (gate 3).","کندلی که نیت را ثابت می‌کند (دروازه ۳)."],
+ ["Grace period","24h of offline operation after a good license check.","۲۴ ساعت کارکرد آفلاین بعد از یک بررسی موفق لایسنس."]]}
+];
+
+function $(i){return document.getElementById(i);}
+function isFa(){return document.documentElement.classList.contains('fa');}
+function L(p){return isFa()?p[1]:p[0];}
+function esc(s){return String(s);}
+function render(){
+  $('kicker').textContent=L(T[0]);
+  $('h1').innerHTML='<span class="grad">'+L(T[1])+'</span>';
+  $('lead').textContent=L(T[2]);
+  var toc='';
+  for(var i=3;i<T.length;i++) toc+='<a href="#'+T[i][2]+'">'+L(T[i])+'</a>';
+  $('toc').innerHTML=toc;
+  var h='';
+  for(var b=0;b<BLOCKS.length;b++){
+    var B=BLOCKS[b];
+    if(B.k==='h2') h+='<section class="g-sec rv" id="'+B.id+'"><h2>'+L(B.t)+'</h2>';
+    else if(B.k==='p') h+='<p>'+L(B.t)+'</p>';
+    else if(B.k==='steps'){ h+='<ol class="steps">'; for(var s=0;s<B.items.length;s++) h+='<li>'+L(B.items[s])+'</li>'; h+='</ol>'; }
+    else if(B.k==='list'){ h+='<ul class="glist">'; for(var l=0;l<B.items.length;l++) h+='<li>'+L(B.items[l])+'</li>'; h+='</ul>'; }
+    else if(B.k==='callout') h+='<div class="callout '+B.w+'"><span class="ct">'+(B.w==='tip'?(isFa()?'نکته':'TIP'):(isFa()?'هشدار':'WARNING'))+'</span>'+L(B.t)+'</div>';
+    else if(B.k==='table'){ h+='<div class="gtblwrap"><table class="gtbl"><thead><tr>'; for(var hd=0;hd<B.head.length;hd++) h+='<th>'+L(B.head[hd])+'</th>'; h+='</tr></thead><tbody>'; for(var r=0;r<B.rows.length;r++){ h+='<tr>'; for(var c=0;c<B.rows[r].length;c++) h+='<td>'+L(B.rows[r][c])+'</td>'; h+='</tr>'; } h+='</tbody></table></div>'; }
+    else if(B.k==='ticket'){ h+='<div class="ticket"><div class="th">'+L(B.title)+'</div>'; for(var t2=0;t2<B.rows.length;t2++) h+='<div class="tr"><span>'+L(B.rows[t2][0])+'</span><b>'+L(B.rows[t2][1])+'</b></div>'; h+='</div>'; }
+    else if(B.k==='faq'){ for(var f=0;f<B.items.length;f++) h+='<details class="faq"><summary>'+L(B.items[f][0])+'</summary><div class="fabody">'+L(B.items[f][1])+'</div></details>'; }
+    else if(B.k==='gloss'){ h+='<div class="gloss">'; for(var g=0;g<B.items.length;g++) h+='<div><b>'+B.items[g][0]+'</b>'+L([B.items[g][1],B.items[g][2]])+'</div>'; h+='</div></section>'; }
+    if(B.k==='h2' && b>0) h+='</section>';
+  }
+  h+='</section>';
+  $('guide').innerHTML=h;
+  $('ctaSuite').textContent=isFa()?'بازگشت به مجموعه تحلیل':'Back to Analysis Suite';
+  $('ctaBuy').textContent=isFa()?'خرید لایسنس کی‌لول':'Get KeyLevel license';
+  $('navBack').textContent=isFa()?'مجموعه تحلیل ←':'← Analysis Suite';
+  $('fHome').textContent=isFa()?'خانه':'Home';
+  $('fSuite').textContent=isFa()?'مجموعه تحلیل':'Analysis Suite';
+  $('fPortal').textContent=isFa()?'لایسنس‌های من':'My Licenses';
+  $('footCopy').textContent=isFa()?'© ۲۰۲۵–۲۰۲۷ سیستم معاملاتی ماه‌کوانت. تمامی حقوق محفوظ است.':'© 2025–2027 MAHQuant Trading System. All rights reserved.';
+  $('langBtn').textContent=isFa()?'EN':'فا';
+  document.title=isFa()?'راهنمای کامل کی‌لول — ماه‌کوانت':'MAHQuant KeyLevel — Complete User Guide';
+  revealAll();
+}
+var ro=null;
+function revealAll(){
+  var items=document.querySelectorAll('.rv:not(.in)');
+  if(!('IntersectionObserver' in window)){for(var i=0;i<items.length;i++)items[i].classList.add('in');return;}
+  if(!ro)ro=new IntersectionObserver(function(en){for(var i=0;i<en.length;i++)if(en[i].isIntersecting){en[i].target.classList.add('in');ro.unobserve(en[i].target);}},{threshold:.06});
+  for(var j=0;j<items.length;j++)if(items[j].offsetParent!==null)ro.observe(items[j]);
+}
+$('langBtn').addEventListener('click',function(){
+  var fa=!isFa();
+  document.documentElement.classList.toggle('fa',fa);
+  document.documentElement.lang=fa?'fa':'en';
+  document.documentElement.dir=fa?'rtl':'ltr';
+  try{localStorage.setItem('MAHQ_LANG',fa?'fa':'en');}catch(e){}
+  render();
+});
+$('themeBtn').addEventListener('click',function(){
+  var light=!document.documentElement.classList.contains('light');
+  document.documentElement.classList.toggle('light',light);
+  try{localStorage.setItem('MAHQ_THEME',light?'light':'dark');}catch(e){}
+  $('themeBtn').textContent=light?'☾':'☀';
+});
+$('themeBtn').textContent=document.documentElement.classList.contains('light')?'☾':'☀';
+render();
+</script>
+</body>
+</html>
