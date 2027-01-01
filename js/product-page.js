@@ -231,7 +231,7 @@ function applyChrome(){
   var nb=$('navBack');
   if(nb){
     nb.textContent=isFa()?'مجموعه تحلیل ←':'← Analysis Suite';
-    var suiteIds=['keylevel','ichiradar','ichimquality','divergencescope','cloudshift'];
+    var suiteIds=['keylevel','ichiradar','ichimquality','structureflow','divergencescope'];
     nb.href=(suiteIds.indexOf(CFG.id)>=0)?'/analysis-suite.html':'/index.html#products';
   }
   var y=new Date().getFullYear(),r=(y<=2025)?'2025':('2025–'+y);
