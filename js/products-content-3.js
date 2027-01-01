@@ -1,295 +1,234 @@
-/* محتوای غنی — گروه ۳ از ۳ (پنج محصولِ مانده) — جایگزینِ کاملِ نسخه‌ی لاغر */
+/* محتوای غنی — گروه ۳ از ۳ (پنج محصول Analysis Suite) */
 (function(){
 "use strict";
 window.PCONTENT = window.PCONTENT || {};
 
-/* ═══ ۶. اندیکاتور سشن‌ها ═══ */
-PCONTENT["sessions"] = {
-  icon:"clock",
-  img:"sessions",
-  images:["/images/products/sessions.png"],
-  badge:{en:"TradingView",fa:"تریدینگ‌ویو"},
-  badgeKind:"free",
-  name:{en:"MAHQuant Sessions Indicator",fa:"اندیکاتور سشن‌های ماه‌کوانت"},
-  tag:{en:"TradingView Indicator",fa:"اندیکاتور تریدینگ‌ویو"},
-  tagline:{
-    en:"A global market clock with London and New York Kill Zone lines — know exactly when each session opens, peaks, and closes, and trade only the hours that matter.",
-    fa:"ساعت جهانی بازار با خطوط Kill Zone لندن و نیویورک — دقیقاً بدان هر سشن کی باز می‌شود، کی اوج می‌گیرد و کی بسته می‌شود، و فقط ساعت‌های مهم را معامله کن."
-  },
-  price:null,
+PCONTENT["keylevel"] = {
+  icon:"levels", img:"keylevel", images:["/images/products/keylevel.png"],
+  badge:{en:"Analysis Suite",fa:"مجموعه تحلیل"}, badgeKind:"paid",
+  name:{en:"MAHQuant KeyLevel",fa:"ماه‌کوانت کی‌لول"},
+  tag:{en:"MT5 Indicator",fa:"اندیکاتور MT5"},
+  tagline:{en:"Four signal sources converge on one disciplined entry.",fa:"چهار منبع سیگنال در یک ورود منضبط هم‌گرا می‌شوند."},
+  price:{en:"From $29",fa:"از ۲۹ دلار"}, priceNum:"29",
   features:[
-    {en:"<b>Global market clock</b> — Sydney, Tokyo, London and New York all labelled on one chart, at a glance.",fa:"<b>ساعت جهانی بازار</b> — سیدنی، توکیو، لندن و نیویورک همه روی یک چارت برچسب‌خورده، در یک نگاه."},
-    {en:"<b>London & New York Kill Zones</b> — vertical lines mark the high-liquidity windows where institutional flow concentrates.",fa:"<b>Kill Zone لندن و نیویورک</b> — خطوط عمودی پنجره‌های پرنقدینگی را که جریان نهادی در آن‌ها متمرکز می‌شود علامت می‌زنند."},
-    {en:"<b>Session start/end markers</b> — visual cues for every transition, so you never trade the wrong half of the day.",fa:"<b>نشانگرهای شروع/پایان سشن</b> — نشانه‌های بصری برای هر گذار، تا هرگز نیمه‌ی غلط روز معامله نکنی."},
-    {en:"<b>Exchange-timezone aware</b> — lines land correctly regardless of your chart's timezone setting.",fa:"<b>آگاه از تایم‌زون صرافی</b> — خطوط صرف‌نظر از تنظیم تایم‌زون چارتت درست می‌نشینند."}
+    {en:"<b>4 confluence sources</b> — prev week/day levels, today's S/D zones, Ichimoku flats and order blocks on one chart.",fa:"<b>۴ منبع هم‌گرایی</b> — سطوح هفته/روز قبل، نواحی S/D امروز، تختی ایچیموکو و اوردر بلاک روی یک چارت."},
+    {en:"<b>Confirmation candle filter</b> — body ≥ ATR × factor, close beyond N candles, limited opposite shadow.",fa:"<b>فیلتر کندل تأیید</b> — بدنه ≥ ATR × ضریب، بسته شدن فراتر از N کندل، سایه مخالف محدود."},
+    {en:"<b>HTF trend gate</b> — only signals aligned with the EMA of a higher timeframe.",fa:"<b>دروازه روند HTF</b> — فقط سیگنال‌های هم‌جهت با EMA تایم‌فریم بالاتر."},
+    {en:"<b>Live stats panel</b> — win rate, profit factor, net R and net $ after commission.",fa:"<b>پنل آمار زنده</b> — نرخ برد، ضریب سود، خالص R و خالص دلار پس از کمیسیون."},
+    {en:"<b>“Why no signal” tooltip</b> — every rejected candle explains itself on hover.",fa:"<b>tooltip «چرا سیگنال نداد»</b> — هر کندل ردشده با hover دلیلش را می‌گوید."}
   ],
   how:[
-    {h:{en:"Add it to any chart",fa:"به هر چارتی اضافه کن"},p:{en:"Drop it on FX, gold, or index charts. It reads the exchange time and draws every session boundary automatically — no configuration needed to start.",fa:"روی چارت فارکس، طلا یا شاخص بینداز. زمان صرافی را می‌خواند و همه‌ی مرزهای سشن را خودکار رسم می‌کند — برای شروع بدون هیچ تنظیمی."}},
-    {h:{en:"Pick your kill zone",fa:"Kill Zone خودت را بردار"},p:{en:"Enable London, New York, or both. The overlap — London afternoon with New York morning — is where the day's biggest moves live.",fa:"لندن، نیویورک یا هر دو را فعال کن. هم‌پوشانی — بعدازظهر لندن با صبح نیویورک — جایی است که بزرگ‌ترین حرکت‌های روز زندگی می‌کنند."}},
-    {h:{en:"Trade the window, skip the desert",fa:"پنجره را معامله کن، کویر را رد کن"},p:{en:"Setups inside the highlighted windows carry institutional participation. Outside them you are mostly trading against your own emotions.",fa:"ستاپ‌ها داخل پنجره‌های برجسته مشارکت نهادی دارند. بیرون از آن‌ها عمدتاٌ علیه احساسات خودت معامله می‌کنی."}}
-  ],
-  specs:{rows:[
-    [{en:"Platform",fa:"پلتفرم"},{en:"TradingView",fa:"تریدینگ‌ویو"}],
-    [{en:"Type",fa:"نوع"},{en:"Indicator with vertical lines and labels",fa:"اندیکاتور با خطوط عمودی و برچسب"}],
-    [{en:"Sessions",fa:"سشن‌ها"},{en:"Sydney, Tokyo, London, New York",fa:"سیدنی، توکیو، لندن، نیویورک"}],
-    [{en:"Kill zones",fa:"Kill Zoneها"},{en:"London & New York (configurable)",fa:"لندن و نیویورک (قابل‌تنظیم)"}],
-    [{en:"Markets",fa:"بازارها"},{en:"FX, metals, indices, crypto",fa:"فارکس، فلزات، شاخص‌ها، کریپتو"}],
-    [{en:"Access",fa:"دسترسی"},{en:"Public script on TradingView",fa:"اسکریپت عمومی در تریدینگ‌ویو"}]
-  ]},
-  sections:[
-    {h:{en:"Why timing beats strategy",fa:"چرا زمان‌بندی بر استراتژی می‌چربد"},
-     p:{en:"Ask a hundred losing traders and most have a decent strategy — they simply trade it at the wrong hours. Dead sessions produce chop, spreads widen, and the moves you catch are the ones institutions are not participating in. Making the live session visible on your chart is the cheapest edge in trading: change nothing about your method, only when you apply it.",fa:"از صد معامله‌گر بازنده بپرس و بیشترشان استراتژی قابل‌قبولی دارند — فقط آن را در ساعت‌های غلط اجرا می‌کنند. سشن‌های مرده نوسان بی‌جهت تولید می‌کنند، اسپرد باز می‌شود، و حرکت‌هایی که می‌گیری آن‌هایی‌اند که نهادها در آن‌ها شرکت ندارند. قابل‌مشاهده کردن سشن زنده روی چارت، ارزان‌ترین لبه‌ی معاملاتی است: هیچ‌چیز در متدت عوض نکن، فقط کی‌اش را."}},
-    {h:{en:"What a Kill Zone actually is",fa:"یک Kill Zone واقعاً چیست"},
-     p:{en:"The first hours of London and New York carry the day's directional intent. Institutions position there, stop clusters get swept, and the day's range is often decided before the retail crowd even wakes up. Trading inside the kill zone means trading with the flow that sets the direction; trading outside it means being the liquidity.",fa:"اولین ساعات لندن و نیویورک قصدِ جهت‌دار روز را حمل می‌کنند. نهادها آنجا موضع می‌گیرند، خوشه‌های استاپ جارو می‌شوند، و محدوده‌ی روز اغلب پیش از آنکه جمعیتِ خرد بیدار شود تعیین می‌گردد. معامله داخل Kill Zone یعنی معامله با جریانی که جهت را می‌سازد؛ بیرون از آن یعنی تو نقدینگی باشی."}},
-    {h:{en:"The London–New York overlap",fa:"هم‌پوشانی لندن–نیویورک"},
-     p:{en:"One window per day has two major financial centers active simultaneously: liquidity peaks, spreads tighten, and breakouts that form here tend to hold. If you can only trade one hour a day, this is the hour the indicator is built to show you.",fa:"یک پنجره در روز دو مرکز مالیِ اصلی را همزمان فعال دارد: نقدینگی به اوج می‌رسد، اسپردها تنگ می‌شوند، و شکست‌های شکل‌گرفته اینجا تمایل به پایداری دارند. اگر فقط می‌توانی روزی یک ساعت معامله کنی، این همان ساعتی است که اندیکاتور برای نشان‌دادنش ساخته شده."}}
-  ],
-  example:{title:{en:"Gold inside the London kill zone",fa:"طلا داخل Kill Zone لندن"},rows:[
-    [{en:"Overnight",fa:"شبانه"},{en:"Gold consolidates in a tight Asian range",fa:"طلا در رنج تنگ آسیایی نوسان می‌کند"}],
-    [{en:"Window",fa:"پنجره"},{en:"London open — kill zone line prints",fa:"گشایش لندن — خط Kill Zone چاپ می‌شود"}],
-    [{en:"Event",fa:"اتفاق"},{en:"Sweep of the Asian high, then rejection",fa:"جاروی سقف آسیا، سپس ردّ شدن"}],
-    [{en:"Direction",fa:"جهت"},{en:"Long from the sweep low",fa:"لانگ از کفِ جارو"}],
-    [{en:"Result",fa:"نتیجه"},{en:"Move extends into the New York session",fa:" حرکت تا سشن نیویورک ادامه می‌یابد"}]
-  ]},
-  videos:[],
-  tv:"https://www.tradingview.com/script/sI7cEubx-MAHQuant-IND-Sessions-v1-0/",
-  ctas:[{kind:"gold",en:"View on TradingView →",fa:"مشاهده در تریدینگ‌ویو ←",href:"https://www.tradingview.com/script/sI7cEubx-MAHQuant-IND-Sessions-v1-0/"}],
-  guide:null,
-  faq:[
-    {q:{en:"Does it work on crypto charts?",fa:"روی چارت کریپتو کار می‌کند؟"},a:{en:"Yes. Crypto has no true daily open, but the session lines still mark when the FX and money-flow desks that move crypto are active — which is most of its volume.",fa:"بله. کریپتو گشایشِ روزانه‌ی واقعی ندارد، ولی خطوط سشن همچنان ساعت‌هایی را علامت می‌زنند که میزهای فارکس و جریانِ پولی که کریپتو را حرکت می‌دهند فعال‌اند — یعنی بیشترِ حجمش."}},
-    {q:{en:"Can I change the kill zone hours?",fa:"می‌توانم ساعت‌های Kill Zone را عوض کنم؟"},a:{en:"Yes — both windows are fully configurable in the indicator inputs, so you can match them to your broker's session timing.",fa:"بله — هر دو پنجره کاملاً در ورودی‌های اندیکاتور قابل‌تنظیم‌اند، پس می‌توانی آن‌ها با زمان‌بندی سشن بروکرت هماهنگ کنی."}},
-    {q:{en:"Why vertical lines instead of shaded boxes?",fa:"چرا خط عمودی به‌جای کادر سایه‌دار؟"},a:{en:"Lines stay readable across every timeframe and do not hide your candles. Labels can be toggled if you want a cleaner chart.",fa:"خطوط روی همه‌ی تایم‌فریم‌ها خوانا می‌مانند و کندل‌هایت را نمی‌پوشانند. برچسب‌ها در صورت تمایل به چارتِ تمیزتر قابل‌خاموش‌کردن‌اند."}}
-  ]
-};
-
-/* ═══ ۷. سطوح هفتگی و روزانه High-Low ═══ */
-PCONTENT["weekly-daily-hl"] = {
-  icon:"levels",
-  img:"weekly-daily-hl",
-  images:["/images/products/weekly-daily-hl.png"],
-  badge:{en:"TradingView",fa:"تریدینگ‌ویو"},
-  badgeKind:"free",
-  name:{en:"MAHQuant Weekly & Daily High-Low Levels",fa:"سطوح هفتگی و روزانه High-Low ماه‌کوانت"},
-  tag:{en:"TradingView Indicator · Price Action",fa:"اندیکاتور تریدینگ‌ویو · پرایس اکشن"},
-  tagline:{
-    en:"Previous week and day highs/lows, plus the current week's range — drawn permanently, with automatic reversal signals when candles reject these levels.",
-    fa:"سقف و کف هفته و روز قبل، به‌علاوه‌ی محدوده‌ی هفته‌ی جاری — دائم رسم می‌شوند، با سیگنال‌های بازگشتِ خودکار وقتی کندل‌ها این سطوح را رد می‌کنند."
-  },
-  price:null,
-  features:[
-    {en:"<b>Previous-week high/low</b> — the levels institutions defend, drawn permanently so they are never missed.",fa:"<b>سقف / کف هفته‌ی قبل</b> — سطوحی که نهادها از آن‌ها دفاع می‌کنند، دائم رسم می‌شوند تا هرگز جا نیفتند."},
-    {en:"<b>Previous-day high/low</b> — intraday context at a glance for day traders and scalpers.",fa:"<b>سقف / کف روز قبل</b> — زمینه‌ی روزانه در یک نگاه برای دی‌تردرها و اسکلپرها."},
-    {en:"<b>Current-week range</b> — see instantly where price sits inside the week's structure.",fa:"<b>محدوده‌ی هفته‌ی جاری</b> — یکجا ببین قیمت کجای ساختارِ هفته نشسته است."},
-    {en:"<b>Candle-comparison signals</b> — an arrow prints when a candle closes rejecting one of these levels.",fa:"<b>سیگنال‌های مقایسه‌ی کندل</b> — وقتی کندلی یکی از این سطوح را رد کند و بسته شود، فلش چاپ می‌شود."}
-  ],
-  how:[
-    {h:{en:"Attach and let the levels print",fa:"وصل کن و بگذار سطوح چاپ شوند"},p:{en:"The indicator computes each level from completed weeks and days — nothing to configure, nothing to draw by hand.",fa:"اندیکاتور هر سطح را از هفته‌ها و روزهای تکمیل‌شده محاسبه می‌کند — نه تنظیمی دارد نه دستی کشیدن."}},
-    {h:{en:"Read premium vs discount",fa:"پریمیوم در برابر دیسکانت را بخوان"},p:{en:"Price above the previous weekly high is premium territory; below the previous weekly low is discount. The current week's range tells you which side you are on.",fa:"قیمت بالای سقفِ هفته‌ی قبل قلمرو پریمیوم است؛ زیر کفِ هفته‌ی قبل دیسکانت. محدوده‌ی هفته‌ی جاری می‌گوید کدام طرف ایستاده‌ای."}},
-    {h:{en:"Wait for the rejection candle",fa:"منتظر کندلِ رد باش"},p:{en:"A wick through the level with a close back inside is a rejection — the signal prints. A close beyond the level is a breakout — a different trade entirely.",fa:"فتیله از سطح رد شود و کندل داخلِ سطح بسته گردد، یعنی ردّ شدن — سیگنال چاپ می‌شود. بسته‌شدن آن‌سوی سطح یعنی شکست — معامله‌ای کاملاً متفاوت."}},
-    {h:{en:"Target the opposite level",fa:"هدف را سطح مقابل بگذار"},p:{en:"Trades from the weekly high aim at the weekly low and vice versa — the range itself is your take-profit map.",fa:"معامله از سقفِ هفته به کفِ هفته هدف می‌گیرد و برعکس — همین محدوده نقشه‌ی حد سود توست."}}
-  ],
-  specs:{rows:[
-    [{en:"Platform",fa:"پلتفرم"},{en:"TradingView",fa:"تریدینگ‌ویو"}],
-    [{en:"Type",fa:"نوع"},{en:"Indicator with reversal signals",fa:"اندیکاتور با سیگنال بازگشت"}],
-    [{en:"Levels",fa:"سطوح"},{en:"Prev week H/L, prev day H/L, current week range",fa:"سقف/کف هفته قبل، سقف/کف روز قبل، محدوده هفته جاری"}],
-    [{en:"Timeframes",fa:"تایم‌فریم‌ها"},{en:"Any (designed H1 to D1)",fa:"هرکدام (طراحی H1 تا D1)"}],
-    [{en:"Markets",fa:"بازارها"},{en:"FX, gold, indices, BTC",fa:"فارکس، طلا، شاخص‌ها، BTC"}],
-    [{en:"Access",fa:"دسترسی"},{en:"Public script on TradingView",fa:"اسکریپت عمومی در تریدینگ‌ویو"}]
-  ]},
-  sections:[
-    {h:{en:"Why extremes are liquidity magnets",fa:"چرا نقاط افراطی آهنربای نقدینگی‌اند"},
-     p:{en:"Every obvious high and low concentrates two things: the stop-losses of traders who positioned there, and the breakout orders of traders waiting for the break. Institutional size needs exactly that cluster to fill against. So price revisits these levels not by accident but by design — and a tool that marks them permanently turns every chart into a liquidity map.",fa:"هر سقف و کفِ آشکار دو چیز را متراکم می‌کند: استاپ‌های معامله‌گرانی که آنجا موضع گرفته‌اند، و سفارش‌های شکستِ معامله‌گرانی که منتظر شکست‌اند. حجمِ نهادی دقیقاٌ به آن خوشه نیاز دارد تا پر شود. پس قیمت به این سطوح تصادفاٌ بازنمی‌گردد بلکه طبق طراحی — و ابزاری که آن‌ها را دائم علامت بزند هر چارت را به نقشه‌ی نقدینگی تبدیل می‌کند."}},
-    {h:{en:"Rejection versus break — the two most misread events",fa:"رد در برابر شکست — دو پرخوانش‌غلط‌ترین رویداد"},
-     p:{en:"Most traders treat every touch of a level the same. The candle comparison separates them: a close back inside the level after a wick through it is rejection (fade the move), while a close beyond it is acceptance (follow the move). Getting this one distinction right is worth more than adding any indicator to your chart.",fa:"بیشتر معامله‌گرها هر لمسِ سطح را یکسان می‌بینند. مقایسه‌ی کندل آن‌ها را جدا می‌کند: بسته‌شدن داخلِ سطح پس از فتیله‌ی عبوری یعنی ردّ شدن (خلاف جهت برو)، بسته‌شدن آن‌سوی سطح یعنی پذیرش (با جهت برو). درست‌خواندنِ همین یک تمایز از اضافه‌کردن هر اندیکاتوری به چارتت ارزش‌مندتر است."}}
-  ],
-  example:{title:{en:"Gold fading the previous weekly high",fa:"طلا که سقفِ هفته‌ی قبلِ خود را رد می‌کند"},rows:[
-    [{en:"Level",fa:"سطح"},{en:"Previous weekly high at 2,410",fa:"سقف هفته‌ی قبل در 2,410"}],
-    [{en:"Event",fa:"اتفاق"},{en:"Wick to 2,413, candle closes at 2,405",fa:"فتیله تا 2,413، کندل در 2,405 بسته می‌شود"}],
-    [{en:"Signal",fa:"سیگنال"},{en:"SELL arrow — rejection confirmed",fa:"فلش SELL — ردّ تأیید شد"}],
-    [{en:"Target",fa:"هدف"},{en:"Previous weekly low at 2,380",fa:"کف هفته‌ی قبل در 2,380"}],
-    [{en:"Result",fa:"نتیجه"},{en:"Range traversed, 1:3 risk/reward",fa:"محدوده پیموده شد، ریسک/ریوارد 1:3"}]
-  ]},
-  videos:[],
-  tv:"https://www.tradingview.com/script/zlNR2uuR-MAHQuant-IND-WeeklyDailyHL-v1-0/",
-  ctas:[{kind:"gold",en:"View on TradingView →",fa:"مشاهده در تریدینگ‌ویو ←",href:"https://www.tradingview.com/script/zlNR2uuR-MAHQuant-IND-WeeklyDailyHL-v1-0/"}],
-  guide:null,
-  faq:[
-    {q:{en:"Do the levels repaint?",fa:"آیا سطوح بازطراحی می‌شوند؟"},a:{en:"No — each level is computed from a completed week or day and stays fixed forever after.",fa:"خیر — هر سطح از یک هفته یا روزِ تکمیل‌شده محاسبه می‌شود و پس از آن برای همیشه ثابت می‌ماند."}},
-    {q:{en:"Which timeframe should I run it on?",fa:"روی کدام تایم‌فریم اجرایش کنم؟"},a:{en:"It works on any chart, but the reversal logic is designed for H1 and above; on lower frames you get more signals with more noise.",fa:"روی هر چارتی کار می‌کند، ولی منطقِ بازگشت برای H1 به بالا طراحی شده؛ روی قاب‌های پایین‌تر سیگنال بیشتر با نویز بیشتر می‌گیری."}},
-    {q:{en:"Can I hide the current-week range box?",fa:"می‌توانم کادر محدوده‌ی هفته‌ی جاری را پنهان کنم؟"},a:{en:"Yes — every element is toggleable in inputs, so you keep only what your eyes can actually use.",fa:"بله — هر عنصر در ورودی‌ها قابل‌خاموش‌کردن است، پس فقط چیزی را نگه می‌داري که چشمت واقعاٌ استفاده‌اش می‌کند."}}
-  ]
-};
-
-/* ═══ ۸. واگرایی برای چند اندیکاتور ═══ */
-PCONTENT["divergence"] = {
-  icon:"diverg",
-  img:"divergence",
-  images:["/images/products/divergence.png"],
-  badge:{en:"TradingView",fa:"تریدینگ‌ویو"},
-  badgeKind:"free",
-  name:{en:"MAHQuant Divergence for Many Indicators",fa:"واگرایی برای چند اندیکاتور ماه‌کوانت"},
-  tag:{en:"TradingView Indicator",fa:"اندیکاتور تریدینگ‌ویو"},
-  tagline:{
-    en:"Scan ten-plus oscillators for regular and hidden divergences at once — with automatic stop/target per signal and a confluence filter that only prints what two or more indicators agree on.",
-    fa:"بیش از ده نوسان‌گر را همزمان برای واگرایی‌های معمولی و مخفی اسکن کن — با حد ضرر/حد سودِ خودکار برای هر سیگنال و فیلترِ هم‌پوشانی که فقط آنچه دو یا چند اندیکاتور بر سرِ آن توافق دارند چاپ می‌کند."
-  },
-  price:null,
-  features:[
-    {en:"<b>Ten-plus oscillators, one pass</b> — RSI, MACD, Stochastic, CCI, Momentum, Williams %R and more scanned simultaneously.",fa:"<b>بیش از ده نوسان‌گر، یک گذر</b> — RSI، MACD، Stochastic، CCI، Momentum، Williams %R و بیشتر همزمان اسکن می‌شوند."},
-    {en:"<b>Regular + hidden divergence</b> — classic reversal setups and trend-continuation setups in a single tool.",fa:"<b>واگرایی معمولی + مخفی</b> — ستاپ‌های بازگشتِ کلاسیک و ادامه‌ی روند در یک ابزار."},
-    {en:"<b>Automatic SL/TP per signal</b> — every divergence arrives with a stop beyond the swing and a measured target.",fa:"<b>SL/TP خودکار برای هر سیگنال</b> — هر واگرایی با استاپی آن‌سوی نوسان و هدفی اندازه‌گیری‌شده می‌آید."},
-    {en:"<b>Confluence overlap filter</b> — only signals where your chosen oscillators agree are printed, cutting noise dramatically.",fa:"<b>فیلتر هم‌پوشانی</b> — فقط سیگنال‌هایی چاپ می‌شوند که نوسان‌گرهای انتخابی‌ات بر سرشان توافق دارند، و نویز به‌شدت کم می‌شود."}
-  ],
-  how:[
-    {h:{en:"Choose your oscillator set",fa:"مجموعه نوسان‌گرهایت را انتخاب کن"},p:{en:"Pick two or three from the ten-plus available. Independence matters: RSI + MACD + Stochastic disagree with each other often enough to be meaningful.",fa:"دو یا سه از بین بیش از ده موجود بردار. استقلال مهم است: RSI + MACD + Stochastic آن‌قدر با هم اختلاف‌نظر دارند که معنادار باشند."}},
-    {h:{en:"Set the confluence threshold",fa:"آستانه‌ی هم‌پوشانی را بگذار"},p:{en:"Require two-of-two or two-of-three agreement. Two is the sweet spot: strict enough to kill noise, loose enough to still trade liquid markets.",fa:"توافق دو-از-دو یا دو-از-سه را شرط کن. دو نقطه‌ی طلایی است: آن‌قدر سخت که نویز بمیرد، آن‌قدر نرم که بازارهای پرمنطقه هنوز معامله شوند."}},
-    {h:{en:"Read the divergence type",fa:"نوع واگرایی را بخوان"},p:{en:"Regular divergence warns of a reversal; hidden divergence marks a pullback inside a healthy trend. The label on the chart tells you which you are holding.",fa:"واگرایی معمولی از بازگشت هشدار می‌دهد؛ واگرایی مخفی یک پولبک داخل روندِ سالم را علامت می‌زند. برچسب روی چارت می‌گوید کدام را در دست داری."}},
-    {h:{en:"Take the printed plan",fa:"برنامه‌ی چاپ‌شده را بردار"},p:{en:"Stop beyond the swing that created the divergence, target from the measured move. You supply the judgment; the tool supplies the math.",fa:"استاپ آن‌سوی نوسانی که واگرایی را ساخته، هدف از حرکتِ اندازه‌گیری‌شده. شما قضاوت را می‌آوری؛ ابزار ریاضی را."}}
-  ],
-  specs:{rows:[
-    [{en:"Platform",fa:"پلتفرم"},{en:"TradingView",fa:"تریدینگ‌ویو"}],
-    [{en:"Type",fa:"نوع"},{en:"Indicator with divergence signals",fa:"اندیکاتور با سیگنال واگرایی"}],
-    [{en:"Oscillators",fa:"نوسان‌گرها"},{en:"10+ selectable",fa:"بیش از ۱۰ قابل‌انتخاب"}],
-    [{en:"Divergence types",fa:"انواع واگرایی"},{en:"Regular and hidden",fa:"معمولی و مخفی"}],
-    [{en:"Risk",fa:"ریسک"},{en:"Auto SL/TP per signal",fa:"SL/TP خودکار برای هر سیگنال"}],
-    [{en:"Access",fa:"دسترسی"},{en:"Public script on TradingView",fa:"اسکریپت عمومی در تریدینگ‌ویو"}]
-  ]},
-  sections:[
-    {h:{en:"Why one oscillator lies",fa:"چرا یک نوسان‌گر دروغ می‌گوید"},
-     p:{en:"A single RSI divergence appears constantly — most of them are noise that resolves straight back into the trend. Expectancy dies on the hundredth false signal. Requiring independent formulas to agree converts a coin-flip into evidence: divergences that survive a two-oscillator filter carry genuinely different win rates.",fa:"یک واگراییِ تک‌RSI مدام ظاهر می‌شود — بیشترشان نویزی‌اند که مستقیم به دلِ روند برمی‌گردند. امیدِ ریاضی در صصدمین سیگنالِ کاذب می‌میرد. شرط‌کردنِ توافقِ فرمول‌های مستقل، یک سکه‌اندازی را به مدرک تبدیل می‌کند: واگرایی‌هایی که از فیلترِ دو-نوسان‌گری جان سالم به در می‌برند نرخ بردِ واقعاٌ متفاوتی دارند."}},
-    {h:{en:"Hidden divergence: the continuation secret",fa:"واگرایی مخفی: رازِ ادامه‌ی روند"},
-     p:{en:"Most traders only know regular divergence — price makes a lower low while the oscillator makes a higher one, warning of a reversal. Hidden divergence is its mirror: in an uptrend, price makes a higher low while the oscillator makes a lower one, signalling the pullback is over. It is the higher-win-rate setup of the two, and the one almost nobody trades deliberately.",fa:"بیشتر معامله‌گرها فقط واگراییِ معمولی را می‌شناسند — قیمت کفِ پایین‌تر می‌سازد در حالی که نوسان‌گر کفِ بالاتر می‌گذارد و از بازگشت هشدار می‌دهد. واگراییِ مخفی آینه‌ی آن است: در روند صعودی، قیمت کفِ بالاتر می‌سازد در حالی که نوسان‌گر کفِ پایین‌تر می‌گذارد و یعنی پولبک تمام شده. این ستاپ با نرخ‌بردِ بالاترِ آن دو است، و همان که تقریباٌ هیچ‌کس عمدی معامله‌اش نمی‌کند."}}
-  ],
-  example:{title:{en:"BTC hidden bullish — pullback ends",fa:"BTC واگرایی مخفی صعودی — پولبک تمام می‌شود"},rows:[
-    [{en:"Trend",fa:"روند"},{en:"BTC in a clear daily uptrend",fa:"BTC در روند صعودیِ روزانه‌ی آشکار"}],
-    [{en:"Pullback",fa:"پولبک"},{en:"Price makes a higher low",fa:"قیمت کفِ بالاتر می‌سازد"}],
-    [{en:"Oscillators",fa:"نوسان‌گرها"},{en:"RSI and Stochastic both make lower lows",fa:"RSI و Stochastic هر دو کفِ پایین‌تر می‌سازند"}],
-    [{en:"Filter",fa:"فیلتر"},{en:"2-of-2 confluence confirmed",fa:"توافق ۲-از-۲ تأیید شد"}],
-    [{en:"Trade",fa:"معامله"},{en:"Long · SL below the swing low · TP measured",fa:"لانگ · حد ضرر زیر کفِ نوسان · حد سود اندازه‌گیری‌شده"}]
-  ]},
-  videos:[],
-  tv:"https://www.tradingview.com/script/U9OQUFv6-MAHQuant-IND-Divergence-v1-0/",
-  ctas:[{kind:"gold",en:"View on TradingView →",fa:"مشاهده در تریدینگ‌ویو ←",href:"https://www.tradingview.com/script/U9OQUFv6-MAHQuant-IND-Divergence-v1-0/"}],
-  guide:null,
-  faq:[
-    {q:{en:"Do divergence signals repaint?",fa:"آیا سیگنال‌های واگرایی بازطراحی می‌شوند؟"},a:{en:"No — a signal confirms only on the close of the bar that completes the divergence, and then it is permanent.",fa:"خیر — یک سیگنال فقط روی بسته‌شدنِ میله‌ای که واگرایی را کامل می‌کند تأیید می‌شود، و پس از آن دائمی است."}},
-    {q:{en:"Which oscillators do you recommend?",fa:"کدام نوسان‌گرها را توصیه می‌کنی؟"},a:{en:"RSI, MACD and Stochastic are the proven default — different math, different blind spots, which is exactly why their agreement means something.",fa:"RSI، MACD و Stochastic پیش‌فرضِ آزموده‌شده‌اند — ریاضیِ متفاوت، نقاط‌کورِ متفاوت، و دقیقاً به همین دلیل توافقشان معنا دارد."}},
-    {q:{en:"Does it work on every timeframe?",fa:"روی همه‌ی تایم‌فریم‌ها کار می‌کند؟"},a:{en:"Yes. Higher timeframes give fewer but stronger divergences; the confluence filter keeps quality consistent across all of them.",fa:"بله. تایم‌فریم‌های بالاتر واگرایی‌های کمتر ولی قوی‌تر می‌دهند؛ فیلترِ هم‌پوشانی کیفیت را روی همه‌شان یکنواخت نگه می‌دارد."}}
-  ]
-};
-
-/* ═══ ۹. استراتژی نهایی SP2L ═══ */
-PCONTENT["sp2l"] = {
-  icon:"strat",
-  img:"sp2l",
-  images:["/images/products/sp2l.png"],
-  badge:{en:"TradingView",fa:"تریدینگ‌ویو"},
-  badgeKind:"free",
-  name:{en:"MAHQuant SP2L Ultimate Strategy",fa:"استراتژی نهایی SP2L ماه‌کوانت"},
-  tag:{en:"TradingView Strategy · FVG",fa:"استراتژی تریدینگ‌ویو · FVG"},
-  tagline:{
-    en:"A Fair Value Gap system with second-entry discipline: it waits for the retest instead of chasing the first thrust, filters weak imbalances with ATR, and exits in three measured take-profit levels.",
-    fa:"یک سیستم شکافِ ارزشِ منصفانه با انضبطِ ورود دوم: به‌جای دویدنِ پشتِ حرکتِ اول منتظرِ بازتست می‌ماند، عدم‌تعادل‌های ضعیف را با ATR فیلتر می‌کند، و در سه حدِ سودِ اندازه‌گیری‌شده خارج می‌شود."
-  },
-  price:null,
-  features:[
-    {en:"<b>Fair Value Gap detection</b> — spots the three-candle imbalance the market consistently returns to fill.",fa:"<b>تشخیص شکافِ ارزشِ منصفانه</b> — عدم‌تعادلِ سه‌کندلی را که بازار پیوسته برای پرکردنش برمی‌گردد شناسایی می‌کند."},
-    {en:"<b>Second-entry discipline</b> — enters on the retest of the gap, never on the impulsive first touch.",fa:"<b>انضبطِ ورودِ دوم</b> — روی بازتستِ شکاف وارد می‌شود، هرگز روی اولین لمسِ تکانه‌ای."},
-    {en:"<b>ATR strength filter</b> — the move that created the gap must clear a volatility threshold, killing shallow imbalances.",fa:"<b>فیلترِ قدرتِ ATR</b> — حرکتی که شکاف را ساخته باید از آستانه‌ی نوسان رد شود، و عدم‌تعادل‌های سطحی کشته می‌شوند."},
-    {en:"<b>Three TP levels + visual R:R boxes</b> — 1:1, 1:2, 1:3 drawn on the chart before you click.",fa:"<b>سه سطحِ حدِ سود + جعبه‌هایِ بصریِ R:R</b> — ۱:۱، ۱:۲، ۱:۳ پیش از کلیک روی چارت رسم می‌شوند."}
-  ],
-  how:[
-    {h:{en:"Let the gaps print",fa:"بگذار شکاف‌ها چاپ شوند"},p:{en:"The strategy marks every qualifying Fair Value Gap as it forms — an imbalance wide enough to matter, small enough to trade.",fa:"استراتژی هر شکافِ واجدِ شرایط را همان‌طور که شکل می‌گیرد علامت می‌زند — عدم‌تعادلی آن‌قدر پهن که مهم باشد، آن‌قدر تنگ که قابلِ معامله."}},
-    {h:{en:"Wait for the return",fa:"منتظرِ بازگشت باش"},p:{en:"No entry on the first thrust. The market must come back into the gap — that retest is where the second, higher-quality entry forms.",fa:"ورودی روی حرکتِ اول نیست. بازار باید به داخلِ شکاف برگردد — همان بازتست جایی است که ورودِ دومِ باکیفیت‌تر شکل می‌گیرد."}},
-    {h:{en:"Confirm with the ATR filter",fa:"با فیلترِ ATR تأیید کن"},p:{en:"The impulse that created the gap is measured against live volatility. Shallow gaps from quiet markets are rejected automatically.",fa:"تکانه‌ای که شکاف را ساخته نسبت به نوسانِ زنده سنجیده می‌شود. شکاف‌های سطحیِ بازارهای آرام خودکار رد می‌شوند."}},
-    {h:{en:"Scale out across three levels",fa:"در سه سطح پله‌ای خارج شو"},p:{en:"TP1 banks the trade at 1:1, TP2 rides the extension, TP3 holds the runner. Partial exits turn one good read into a graded result.",fa:"حدِ سودِ اول معامله را در ۱:۱ bank می‌کند، دومی امتداد را سوار می‌شود، سومی دونده را نگه می‌دارد. خروجِ پله‌ای یک خوانشِ خوب را به نتیجه‌ی درجه‌بندی‌شده تبدیل می‌کند."}}
-  ],
-  specs:{rows:[
-    [{en:"Platform",fa:"پلتفرم"},{en:"TradingView",fa:"تریدینگ‌ویو"}],
-    [{en:"Type",fa:"نوع"},{en:"Backtestable strategy",fa:"استراتژی قابلِ بک‌تست"}],
-    [{en:"Concept",fa:"مفهوم"},{en:"Fair Value Gap, second entry",fa:"شکافِ ارزشِ منصفانه، ورودِ دوم"}],
-    [{en:"Filter",fa:"فیلتر"},{en:"ATR-based impulse strength",fa:"قدرتِ تکانه مبتنی بر ATR"}],
-    [{en:"Exits",fa:"خروج‌ها"},{en:"3 TP levels (1:1, 1:2, 1:3)",fa:"۳ سطحِ حدِ سود (۱:۱، ۱:۲، ۱:۳)"}],
-    [{en:"Access",fa:"دسترسی"},{en:"Public script on TradingView",fa:"اسکریپت عمومی در تریدینگ‌ویو"}]
-  ]},
-  sections:[
-    {h:{en:"What a Fair Value Gap actually is",fa:"یک شکافِ ارزشِ منصفانه واقعاٌ چیست"},
-     p:{en:"When price moves so violently in one direction that only one side of the market gets to trade, the three-candle sequence leaves a gap — an imbalance where buyers or sellers were never given a fair chance. Markets abhor unfair pricing, so they return to fill it. The gap is not a drawing convention; it is a footprint of an auction that did not complete.",fa:"وقتی قیمت آن‌قدر خشن در یک جهت حرکت می‌کند که فقط یک طرفِ بازار فرصتِ معامله پیدا می‌کند، دنباله‌ی سه‌کندلی یک شکاف به‌جا می‌گذارد — عدم‌تعادلی که در آن خریداران یا فروشندگان هرگز شانسِ منصفانه نگرفتند. بازارها از قیمت‌گذاریِ ناعادلانه بیزارند، پس برای پرکردنش برمی‌گردند. شکاف یک قراردادِ رسم‌کردن نیست؛ ردپای یک Auction است که کامل نشد."}},
-    {h:{en:"Why the first touch is a trap",fa:"چرا لمسِ اول تله است"},
-     p:{en:"The initial thrust into a gap is the move that traps late chasers — it looks like continuation and often is distribution. Smart money lets the crowd commit, then engineers the retest and enters with the market's second thought. SP2L automates exactly that patience: no first-touch entries, ever.",fa:"تکانه‌ی اولیه به داخلِ شکاف همان حرکتی است که دیر‌آمدن‌ها را به دام می‌اندازد — شبیه ادامه‌ی روند به‌نظر می‌رسد و اغلب توزیع است. پولِ هوشمند می‌گذارد جمعیت متعهد شود، سپس بازتست را مهندسی می‌کند و با فکرِ دومِ بازار وارد می‌شود. SP2L دقیقاً همین صبر را خودکار می‌کند: بدونِ ورودِ لمسِ اول، هرگز."}}
-  ],
-  example:{title:{en:"EURUSD bullish FVG, second entry",fa:"EURUSD شکافِ صعودی، ورودِ دوم"},rows:[
-    [{en:"Impulse",fa:"تکانه"},{en:"Strong rally creates gap 1.0850–1.0862",fa:"رالیِ قوی شکافِ 1.0850–1.0862 را می‌سازد"}],
-    [{en:"ATR check",fa:"بررسی ATR"},{en:"Impulse clears the volatility threshold",fa:"تکانه از آستانه‌ی نوسان رد می‌شود"}],
-    [{en:"Retest",fa:"بازتست"},{en:"Price returns to 1.0858 inside the gap",fa:"قیمت به 1.0858 داخلِ شکاف بازمی‌گردد"}],
-    [{en:"Entry",fa:"ورود"},{en:"Long at the retest · SL below the gap",fa:"لانگ روی بازتست · حد ضرر زیرِ شکاف"}],
-    [{en:"Exits",fa:"خروج‌ها"},{en:"TP1 1:1 · TP2 1:2 · TP3 1:3",fa:"حدِ سود ۱ در ۱:۱ · ۲ در ۱:۲ · ۳ در ۱:۳"}]
-  ]},
-  videos:[],
-  tv:"https://www.tradingview.com/script/nhyHHJmD-MAHQuant-IND-SP2L-Ultimate-v1-0/",
-  ctas:[{kind:"gold",en:"View on TradingView →",fa:"مشاهده در تریدینگ‌ویو ←",href:"https://www.tradingview.com/script/nhyHHJmD-MAHQuant-IND-SP2L-Ultimate-v1-0/"}],
-  guide:null,
-  faq:[
-    {q:{en:"Is this a strategy or an indicator?",fa:"این استراتژی است یا اندیکاتور؟"},a:{en:"A full strategy — it is backtestable on TradingView with real entry and exit statistics, not just drawings.",fa:"یک استراتژیِ کامل — روی تریدینگ‌ویو با آمارِ واقعیِ ورود و خروج قابلِ بک‌تست است، نه فقط رسم."}},
-    {q:{en:"Which timeframe suits it best?",fa:"کدام تایم‌فریم برایش بهتر است؟"},a:{en:"M15 to H1 is the sweet spot: enough impulses to trade, enough structure for the ATR filter to mean something.",fa:"M15 تا H1 نقطه‌ی طلایی است: تکانه‌ی کافی برای معامله، ساختارِ کافی برای اینکه فیلترِ ATR معنا داشته باشد."}},
-    {q:{en:"Do the gap markings repaint?",fa:"آیا علامت‌گذاریِ شکاف‌ها بازطراحی می‌شود؟"},a:{en:"No — a gap is confirmed when its third candle closes and stays fixed on the chart thereafter.",fa:"خیر — یک شکاف وقتی تأیید می‌شود که کندلِ سومش بسته شود و پس از آن روی چارت ثابت می‌ماند."}}
-  ]
-};
-
-/* ═══ ۱۰. دستیار زمان‌بندی هوشمند ═══ */
-PCONTENT["smart-timing"] = {
-  icon:"clock",
-  img:"smart-timing",
-  images:["/images/products/smart-timing.png"],
-  badge:{en:"FREE",fa:"رایگان"},
-  badgeKind:"free",
-  name:{en:"MAHQuant Smart Timing Assistant",fa:"دستیار زمان‌بندی هوشمند ماه‌کوانت"},
-  tag:{en:"MT5 Panel",fa:"پنل MT5"},
-  tagline:{
-    en:"A multi-timeframe decision panel that scores how much M5, M15, H1 and H4 agree — and counts down to the exact second each frame closes, so your entries land with the market's rhythm instead of against it.",
-    fa:"پنلِ تصمیم‌گیریِ چندتایم‌فریمی که امتیازِ توافقِ M5، M15، H1 و H4 را می‌دهد — و تا ثانیه‌ی دقیقِ بسته‌شدنِ هر قاب شمارش معکوس می‌کند، تا ورودهایت با ریتمِ بازار بنشیند نه علیه‌اش."
-  },
-  price:null,
-  features:[
-    {en:"<b>Four-frame live alignment</b> — M5, M15, H1 and H4 (all configurable) voted and scored in real time.",fa:"<b>هم‌راستاییِ زنده‌ی چهار قاب</b> — M5، M15، H1 و H4 (همه قابلِ تنظیم) رأی‌گیری و امتیازدهی لحظه‌ای."},
-    {en:"<b>Candle countdown</b> — seconds to bar close on every frame, so you know exactly when a decision window opens.",fa:"<b>شمارش معکوسِ کندل</b> — ثانیه‌ها تا بسته‌شدنِ میله روی هر قاب، پس دقیقاً می‌دانی پنجره‌ی تصمیم کی باز می‌شود."},
-    {en:"<b>Alignment score 0–100</b> — one number that tells you how much the frames agree; above 70 is the entry zone.",fa:"<b>امتیازِ هم‌راستایی ۰–۱۰۰</b> — یک عدد که میزانِ توافقِ قاب‌ها را می‌گوید؛ بالای ۷۰ ناحیه‌ی ورود است."},
-    {en:"<b>One panel, zero clutter</b> — the information you need, nothing you don't; no chart objects at all.",fa:"<b>یک پنل، بدونِ شلوغی</b> — اطلاعاتی که لازم داری، نه چیزی که لازم نداری؛ بدونِ هیچ شیءِ چارتی."}
-  ],
-  how:[
-    {h:{en:"Attach to your working chart",fa:"به چارتِ کاری‌ات وصل کن"},p:{en:"Drop the panel on the symbol you trade. It reads all four frames from a single attachment — no need to open four charts.",fa:"پنل را روی نمادی که معامله می‌کنی بینداز. هر چهار قاب را از یک اتصال می‌خواند — لازم نیست چهار چارت باز کنی."}},
-    {h:{en:"Set the frame stack",fa:"چیدمانِ قاب‌ها را تنظیم کن"},p:{en:"Defaults are M5/M15/H1/H4. Traders holding hours can shift up a frame; day traders can keep the default.",fa:"پیش‌فرض M5/M15/H1/H4 است. نگهدارنده‌های چندساعته می‌توانند یک قاب بالا بروند؛ دی‌تردرها پیش‌فرض را نگه دارند."}},
-    {h:{en:"Wait for the score to climb",fa:"منتظرِ بالا رفتنِ امتیاز باش"},p:{en:"Each frame votes bull, bear or neutral from its own momentum. The score is weighted agreement — let it cross 70 before you even consider an entry.",fa:"هر قاب از مومنتومِ خودش رأیِ صعودی، نزولی یا خنثی می‌دهد. امتیاز توافقِ وزن‌دار است — بگذار از ۷۰ رد شود پیش از آنکه حتی به ورود فکر کنی."}},
-    {h:{en:"Enter on countdown zero",fa:"روی صفرِ شمارش معکوس وارد شو"},p:{en:"The lowest-noise moment is the bar close itself. Entering at zero means your stop sits behind a confirmed structure, not a forming one.",fa:"کم‌نویزترین لحظه خودِ بسته‌شدنِ میله است. ورود روی صفر یعنی استاپت پشتِ یک ساختارِ تأییدشده می‌نشیند نه در‌حال‌شکل."}}
+    {h:{en:"Compute levels & zones",fa:"محاسبه سطوح و نواحی"},p:{en:"Fixed levels (prev week/day) and dynamic zones (today's S/D, Ichimoku flats, OBs) are calculated once per bar.",fa:"سطوح ثابت (هفته/روز قبل) و نواحی پویا (S/D امروز، تختی ایچیموکو، OB) در هر کندل محاسبه می‌شوند."}},
+    {h:{en:"Wait for confirmation",fa:"انتظار برای تأیید"},p:{en:"When price touches a zone, the engine waits for a validated candle: right color, strong body, close beyond structure.",fa:"وقتی قیمت ناحیه را لمس می‌کند، موتور منتظر کندل معتبر می‌ماند: رنگ درست، بدنه قوی، بسته شدن فراتر از ساختار."}},
+    {h:{en:"Fire with HTF agreement",fa:"شلیک با توافق HTF"},p:{en:"If the higher-timeframe EMA agrees, a BUY/SELL arrow fires with Entry, SL and TP levels drawn automatically.",fa:"اگر EMA تایم‌فریم بالاتر موافق باشد، فلش BUY/SELL با رسم خودکار Entry، SL و TP شلیک می‌شود."}},
+    {h:{en:"Read the live stats",fa:"آمار زنده را بخوان"},p:{en:"The panel updates in real time; switch tabs to see results by level group or the full trade list.",fa:"پنل به‌صورت لحظه‌ای به‌روز می‌شود؛ تب‌ها را عوض کن تا نتایج بر اساس گروه سطح یا لیست کامل معاملات را ببینی."}}
   ],
   specs:{rows:[
     [{en:"Platform",fa:"پلتفرم"},{en:"MetaTrader 5",fa:"متاتریدر ۵"}],
-    [{en:"Type",fa:"نوع"},{en:"Manual decision panel",fa:"پنلِ تصمیم‌گیریِ دستی"}],
-    [{en:"Frames",fa:"قاب‌ها"},{en:"4 configurable (default M5/M15/H1/H4)",fa:"۴ قابلِ تنظیم (پیش‌فرض M5/M15/H1/H4)"}],
-    [{en:"Score",fa:"امتیاز"},{en:"0–100 weighted alignment",fa:"۰ تا ۱۰۰ هم‌راستاییِ وزن‌دار"}],
-    [{en:"License",fa:"لایسنس"},{en:"Free — locked to e-mail and MT5 account",fa:"رایگان — قفل به ایمیل و حساب MT5"}],
-    [{en:"Delivery",fa:"تحویل"},{en:"Instant e-mail",fa:"ایمیلِ آنی"}]
+    [{en:"License",fa:"لایسنس"},{en:"Account-locked, online verification via wininet.dll",fa:"قفل‌شده به حساب، تأیید آنلاین از طریق wininet.dll"}],
+    [{en:"Signal sources",fa:"منابع سیگنال"},{en:"Prev Week/Day, Today S/D, Ichimoku Flats, Order Blocks",fa:"هفته/روز قبل، S/D امروز، تختی ایچیموکو، اوردر بلاک"}],
+    [{en:"Confirmation",fa:"تأیید"},{en:"Candle body ≥ ATR × factor, close beyond N candles",fa:"بدنه کندل ≥ ATR × ضریب، بسته شدن فراتر از N کندل"}],
+    [{en:"Trend filter",fa:"فیلتر روند"},{en:"EMA on user-selected HTF",fa:"EMA روی HTF انتخابی کاربر"}]
   ]},
   sections:[
-    {h:{en:"Timing is the second skill",fa:"زمان‌بندی مهارتِ دوم است"},
-     p:{en:"A strategy gets you a valid setup; timing gets you a valid price. Walk through any losing trader's journal and you find good setups entered at bad moments — the pullback not yet finished, the frame not yet agreed. Smart Timing isolates that exact failure and fixes it with a number and a countdown.",fa:"استراتژی به تو یک ستاپِ معتبر می‌دهد؛ زمان‌بندی یک قیمتِ معتبر. از دفترِ هر معامله‌گرِ بازنده بگذر و ستاپ‌های خوبی را پیدا کن که در لحظه‌های بد وارد شده‌اند — پولبک هنوز تمام نشده، قاب هنوز توافق نکرده. زمان‌بندی هوشمند دقیقاً همان شکست را جدا می‌کند و با یک عدد و یک شمارش معکوس اصلاحش می‌کند."}},
-    {h:{en:"How the alignment score works",fa:"امتیازِ هم‌راستایی چگونه کار می‌کند"},
-     p:{en:"Each frame independently votes bull, bear or neutral from its own momentum reading. The score weights the larger frames more heavily — H4 agreement is worth more than M5 enthusiasm — and outputs a single 0–100 number. You are not reading four indicators; you are reading one verdict.",fa:"هر قاب مستقل از خوانشِ مومنتومِ خودش رأیِ صعودی، نزولی یا خنثی می‌دهد. امتیاز به قاب‌های بزرگ‌تر وزنِ بیشتری می‌دهد — توافقِ H4 ارزشمندتر از شورِ M5 است — و یک عددِ ۰ تا ۱۰۰ بیرون می‌دهد. تو چهار اندیکاتور نمی‌خوانی؛ یک حکم می‌خوانی."}}
+    {h:{en:"Why four sources, not one",fa:"چرا چهار منبع، نه یکی"},p:{en:"A single-level tool reacts to noise. Four independent sources converging on the same zone is confluence — the kind of agreement that separates high-probability setups from random touches.",fa:"یک ابزارِ تک‌سطحی به نویز واکنش نشان می‌دهد. چهار منبع مستقل که روی یک ناحیه هم‌گرا شوند، هم‌گرایی است — همان نوع توافقی که ستاپ‌های با احتمال بالا را از لمس‌های تصادفی جدا می‌کند."}},
+    {h:{en:"Transparency over magic",fa:"شفافیت به‌جای جادو"},p:{en:"Every skipped signal tells you why: flat too short, against HTF trend, no confirmation candle. No black box — just measurable rules you can trust.",fa:"هر سیگنال ردشده دلیلش را می‌گوید: تخت خیلی کوتاه، خلاف روند HTF، بدون کندل تأیید. بدون جعبه سیاه — فقط قوانین قابل اندازه‌گیری که می‌توانی بهشان اعتماد کنی."}}
   ],
-  example:{title:{en:"Gold — 82 and climbing",fa:"طلا — ۸۲ و رو به بالا"},rows:[
-    [{en:"H4",fa:"H4"},{en:"Bullish momentum",fa:"مومنتوم صعودی"}],
-    [{en:"H1",fa:"H1"},{en:"Bullish, pullback ending",fa:"صعودی، پولبک در حال پایان"}],
-    [{en:"M15",fa:"M15"},{en:"Turning up from the low",fa:"از کف رو به بالا می‌چرخد"}],
-    [{en:"M5",fa:"M5"},{en:"Confirmed higher low",fa:"کفِ بالاترِ تأییدشده"}],
-    [{en:"Verdict",fa:"حکم"},{en:"Score 82 · enter at M5 countdown zero",fa:"امتیاز ۸۲ · ورود روی صفرِ شمارش معکوسِ M5"}]
+  example:{title:{en:"Gold — four sources agree",fa:"طلا — چهار منبع توافق می‌کنند"},rows:[
+    [{en:"Prev Day Low",fa:"کف روز قبل"},{en:"Price bounces off 2,380",fa:"قیمت از ۲٬۳۸۰ برمی‌گردد"}],
+    [{en:"Today Demand",fa:"تقاضای امروز"},{en:"Zone at 2,378–2,382 confirmed",fa:"ناحیه ۲٬۳۷۸–۲٬۳۸۲ تأیید شد"}],
+    [{en:"Ichimoku Flat",fa:"تختی ایچیموکو"},{en:"Kijun flat at 2,381 across H1",fa:"کیجون در H1 روی ۲٬۳۸۱ تخت است"}],
+    [{en:"Order Block",fa:"اوردر بلاک"},{en:"Bullish OB from yesterday's BOS",fa:"OB صعودی از BOS دیروز"}],
+    [{en:"Result",fa:"نتیجه"},{en:"BUY arrow · TP hit · +2.4R",fa:"فلش BUY · TP خورد · +۲٫۴R"}]
   ]},
-  videos:[],
-  ctas:[{kind:"gold",en:"Get free license →",fa:"دریافت لایسنس رایگان ←",href:"/free-smart-timing.html"}],
+  videos:[], ctas:[{kind:"gold",en:"Get license →",fa:"دریافت لایسنس ←",href:"/purchase.html?product=keylevel"}],
   guide:null,
   faq:[
-    {q:{en:"Does it place trades automatically?",fa:"آیا خودکار معامله باز می‌کند؟"},a:{en:"No — it is a decision panel. Every entry is your click; the tool only tells you when the frames agree.",fa:"خیر — یک پنلِ تصمیم است. هر ورود کلیکِ خودت است؛ ابزار فقط می‌گوید کی قاب‌ها توافق دارند."}},
-    {q:{en:"Why weight the larger frames?",fa:"چرا قاب‌های بزرگ‌تر وزن دارند؟"},a:{en:"Because H4 momentum outlasts M5 noise. Weighting prevents a five-minute spike from outvoting a four-hour trend.",fa:"چون مومنتومِ H4 از نویزِ M5 بادوام‌تر است. وزن‌دهندی می‌کند که یک جهشِ پنج‌دقیقه‌ای بر یک روندِ چهارساعته رأی نیاورد."}},
-    {q:{en:"Can I use it on any symbol?",fa:"روی هر نمادی می‌توانم استفاده‌اش کنم؟"},a:{en:"Yes — it reads whatever chart you attach it to, and the frame stack is fully configurable per symbol.",fa:"بله — هر چارتی که وصلش کنی می‌خواند، و چیدمانِ قاب‌ها برای هر نماد کاملاٌ قابلِ تنظیم است."}}
+    {q:{en:"Does it trade automatically?",fa:"آیا خودکار معامله می‌کند؟"},a:{en:"No. It is an analysis tool that draws signals; you decide when to act.",fa:"خیر. یک ابزار تحلیلی است که سیگنال رسم می‌کند؛ شما تصمیم می‌گیرید کی عمل کنید."}},
+    {q:{en:"Can I use it offline?",fa:"آیا می‌توانم آفلاین استفاده کنم؟"},a:{en:"Yes, for up to 24 hours after the last successful license check.",fa:"بله، تا ۲۴ ساعت بعد از آخرین بررسی موفق لایسنس."}}
+  ]
+};
+
+PCONTENT["ichiradar"] = {
+  icon:"signal", img:"ichiradar", images:["/images/products/ichiradar.png"],
+  badge:{en:"Analysis Suite",fa:"مجموعه تحلیل"}, badgeKind:"paid",
+  name:{en:"MAHQuant Ichi Radar",fa:"ماه‌کوانت ایچی رادار"},
+  tag:{en:"MT5 Indicator",fa:"اندیکاتور MT5"},
+  tagline:{en:"A living radar of Ichimoku direction through valid flats only.",fa:"یک رادار زنده از جهت ایچیموکو فقط از طریق تخت‌های معتبر."},
+  price:{en:"From $24",fa:"از ۲۴ دلار"}, priceNum:"24",
+  features:[
+    {en:"<b>Valid-flat logic</b> — direction changes only when price confirms a new period extreme.",fa:"<b>منطق تخت معتبر</b> — جهت فقط وقتی عوض می‌شود که قیمت سقف/کف جدید دوره را تأیید کند."},
+    {en:"<b>Phase dial</b> — ALIGNED / T TURNED / REVERSAL / K DIVERGES at a glance.",fa:"<b>صفحه فاز</b> — هم‌راستا / چرخش تنکان / بازگشت / واگرایی کیجون در یک نگاه."},
+    {en:"<b>Built-in simulator</b> — backtest entries with real spread and commission math.",fa:"<b>شبیه‌ساز داخلی</b> — بک‌تست ورودها با ریاضی واقعی اسپرد و کمیسیون."},
+    {en:"<b>Lab mode</b> — compare 20+ strategy variants side-by-side.",fa:"<b>حالت Lab</b> — مقایسه ۲۰+ واریانت استراتژی کنار هم."},
+    {en:"<b>Rotation alerts + 24h grace</b> — never miss a turn, even offline.",fa:"<b>هشدار چرخش + لطف ۲۴ ساعته</b> — هیچ چرخشی را از دست نده، حتی آفلاین."}
+  ],
+  how:[
+    {h:{en:"Track flats",fa:"ردیابی تختی"},p:{en:"Each Ichimoku line is monitored for segments where its value stays constant for ≥2 candles.",fa:"هر خط ایچیموکو برای بخش‌هایی که مقدارش ≥۲ کندل ثابت می‌ماند پایش می‌شود."}},
+    {h:{en:"Validate with extremes",fa:"اعتبارسنجی با ekstremها"},p:{en:"A flat becomes “valid” only if reached by a move that printed a new period high or low.",fa:"یک تخت فقط وقتی «معتبر» می‌شود که با حرکتی رسیده باشد که سقف/کف جدید دوره چاپ کرده است."}},
+    {h:{en:"Read the phase dial",fa:"صفحه فاز را بخوان"},p:{en:"The needle combines Tenkan, Kijun and Span B into one angle — up for bull, down for bear, sideways for forming.",fa:"عقربه تنکان، کیجون و اسپن بی را در یک زاویه ترکیب می‌کند — بالا برای صعودی، پایین برای نزولی، افقی برای در حال تشکیل."}},
+    {h:{en:"Simulate & compare",fa:"شبیه‌سازی و مقایسه"},p:{en:"The simulator replays history; the Lab table shows 20+ variants so you pick the best fit for your symbol.",fa:"شبیه‌ساز تاریخچه را بازپخش می‌کند؛ جدول Lab بیش از ۲۰ واریانت را نشان می‌دهد تا بهترین تناسب با نمادت را انتخاب کنی."}}
+  ],
+  specs:{rows:[
+    [{en:"Platform",fa:"پلتفرم"},{en:"MetaTrader 5",fa:"متاتریدر ۵"}],
+    [{en:"License",fa:"لایسنس"},{en:"Account-locked, online verification",fa:"قفل‌شده به حساب، تأیید آنلاین"}],
+    [{en:"Lines tracked",fa:"خطوط ردیابی‌شده"},{en:"Tenkan, Kijun, Span B",fa:"تنکان، کیجون، اسپن بی"}],
+    [{en:"Simulation",fa:"شبیه‌سازی"},{en:"Win rate, PF, Net R/$, Max DD, Equity curve",fa:"نرخ برد، PF، خالص R/$، حداکثر DD، منحنی سرمایه"}],
+    [{en:"Lab variants",fa:"واریانت‌های Lab"},{en:"20+ side-by-side comparisons",fa:"بیش از ۲۰ مقایسه کنار هم"}]
+  ]},
+  sections:[
+    {h:{en:"Why valid flats matter",fa:"چرا تخت‌های معتبر مهم‌اند"},p:{en:"Retail traders get trapped by every wiggle of the cloud. Valid flats require a confirmed extreme — so only real directional shifts trigger signals, not noise.",fa:"معامله‌گران خرد با هر لرزش ابر به دام می‌افتند. تخت‌های معتبر نیاز به ekstrem تأییدشده دارند — پس فقط تغییرات جهت واقعی سیگنال می‌دهند، نه نویز."}},
+    {h:{en:"The Lab is your edge",fa:"Lab لبه شماست"},p:{en:"Test 20+ parameter sets on the same history without leaving the chart. See which variant fits your symbol and timeframe before risking capital.",fa:"بیش از ۲۰ مجموعه پارامتر را روی یک تاریخچه بدون ترک چارت تست کن. ببین کدام واریانت با نماد و تایم‌فریمت جور است قبل از ریسک سرمایه."}}
+  ],
+  example:{title:{en:"EURUSD — phase flips to ALIGNED BULL",fa:"یورو/دلار — فاز به هم‌راستای صعودی تغییر می‌کند"},rows:[
+    [{en:"Before",fa:"قبل"},{en:"T turned, K and B still bearish",fa:"تنکان چرخید، کیجون و اسپن بی هنوز نزولی"}],
+    [{en:"Trigger",fa:"ماشه"},{en:"New period high confirms Kijun flat",fa:"سقف جدید دوره تختی کیجون را تأیید می‌کند"}],
+    [{en:"Dial",fa:"صفحه"},{en:"Needle swings to +90° — ALIGNED BULL",fa:"عقربه به +۹۰° می‌چرخد — هم‌راستای صعودی"}],
+    [{en:"Sim result",fa:"نتیجه شبیه‌سازی"},{en:"Win rate 64%, PF 1.8 on H1",fa:"نرخ برد ۶۴٪، PF ۱٫۸ روی H1"}]
+  ]},
+  videos:[], ctas:[{kind:"gold",en:"Get license →",fa:"دریافت لایسنس ←",href:"/purchase.html?product=ichiradar"}],
+  guide:null,
+  faq:[
+    {q:{en:"Is the simulation real trading?",fa:"آیا شبیه‌سازی معامله واقعی است؟"},a:{en:"No. It is a historical replay with spread and commission math — not live execution.",fa:"خیر. یک بازپخش تاریخی با ریاضی اسپرد و کمیسیون است — نه اجرای زنده."}},
+    {q:{en:"Can I disable the Lab panel?",fa:"آیا می‌توانم پنل Lab را غیرفعال کنم؟"},a:{en:"Yes, via Inputs → Show Lab.",fa:"بله، از طریق Inputs → Show Lab."}}
+  ]
+};
+
+PCONTENT["ichimquality"] = {
+  icon:"zones", img:"ichimquality", images:["/images/products/ichimquality.png"],
+  badge:{en:"Analysis Suite",fa:"مجموعه تحلیل"}, badgeKind:"paid",
+  name:{en:"MAHQuant Ichimoku Quality Line",fa:"ماه‌کوانت ایچیموکو کوالیتی لاین"},
+  tag:{en:"MT5 Indicator",fa:"اندیکاتور MT5"},
+  tagline:{en:"Only lines that earn a quality score deserve a trade.",fa:"فقط خطوطی که امتیاز کیفیت کسب کنند، لایق معامله‌اند."},
+  price:{en:"From $19",fa:"از ۱۹ دلار"}, priceNum:"19",
+  features:[
+    {en:"<b>Quality score 0–100</b> — per line, based on flat duration, touches and break strength.",fa:"<b>امتیاز کیفیت ۰–۱۰۰</b> — برای هر خط، بر اساس طول تخت، لمس‌ها و قدرت شکست."},
+    {en:"<b>Single-candle confirmation</b> — body ≥ ATR × multiplier, closing beyond the line.",fa:"<b>تأیید تک‌کندلی</b> — بدنه ≥ ATR × ضریب، بسته شدن فراتر از خط."},
+    {en:"<b>HTF trend gate</b> — signals only in the EMA direction of a selected higher timeframe.",fa:"<b>دروازه روند HTF</b> — سیگنال فقط در جهت EMA تایم‌فریم بالاتر انتخابی."},
+    {en:"<b>Rejection reason live</b> — the panel shows why each candidate was skipped.",fa:"<b>دلیل رد زنده</b> — پنل نشان می‌دهد چرا هر کاندید رد شد."},
+    {en:"<b>Noise stripped</b> — only institutional-grade levels survive.",fa:"<b>نویز حذف‌شده</b> — فقط سطوح درجه‌نهادی باقی می‌مانند."}
+  ],
+  how:[
+    {h:{en:"Score every flat",fa:"هر تخت را امتیاز بده"},p:{en:"Each flat segment of Tenkan/Kijun/Span B is rated on how long it lasted, how many times price touched it, and how strong the break was.",fa:"هر بخش تخت تنکان/کیجون/اسپن بی بر اساس مدت، تعداد لمس و قدرت شکست rating می‌شود."}},
+    {h:{en:"Wait for a high-score touch",fa:"منتظر لمس امتیاز بالا باش"},p:{en:"When price approaches a line scoring above your threshold, the engine arms and waits for a confirmation candle.",fa:"وقتی قیمت به خطی با امتیاز بالای آستانه‌ات نزدیک می‌شود، موتور مسلح و منتظر کندل تأیید می‌ماند."}},
+    {h:{en:"Confirm body & HTF",fa:"بدنه و HTF را تأیید کن"},p:{en:"If the candle body clears the ATR gate and closes beyond the line, and the HTF trend agrees, the signal fires.",fa:"اگر بدنه کندل از دروازه ATR رد شود و فراتر از خط بسته شود، و روند HTF موافق باشد، سیگنال شلیک می‌شود."}},
+    {h:{en:"See why others were skipped",fa:"ببین چرا بقیه رد شدند"},p:{en:"The panel lists every rejection: “flat too short”, “against HTF”, “no confirmation” — full transparency.",fa:"پنل هر رد را فهرست می‌کند: «تخت خیلی کوتاه»، «خلاف HTF»، «بدون تأیید» — شفافیت کامل."}}
+  ],
+  specs:{rows:[
+    [{en:"Platform",fa:"پلتفرم"},{en:"MetaTrader 5",fa:"متاتریدر ۵"}],
+    [{en:"License",fa:"لایسنس"},{en:"Account-locked, online verification",fa:"قفل‌شده به حساب، تأیید آنلاین"}],
+    [{en:"Scoring",fa:"امتیازدهی"},{en:"Flat duration, touch count, break strength",fa:"طول تخت، تعداد لمس، قدرت شکست"}],
+    [{en:"Confirmation",fa:"تأیید"},{en:"Body ≥ ATR × multiplier, close beyond line",fa:"بدنه ≥ ATR × ضریب، بسته شدن فراتر از خط"}],
+    [{en:"HTF filter",fa:"فیلتر HTF"},{en:"EMA direction on selected timeframe",fa:"جهت EMA در تایم‌فریم انتخابی"}]
+  ]},
+  sections:[
+    {h:{en:"Not all lines are equal",fa:"همه خطوط برابر نیستند"},p:{en:"A 2-candle flat is noise; a 20-candle flat with 3 touches is a wall. Quality Line quantifies that difference so you only trade the walls.",fa:"یک تخت ۲ کندلی نویز است؛ یک تخت ۲۰ کندلی با ۳ لمس یک دیوار است. کوالیتی لاین آن تفاوت را کمّی می‌کند تا فقط دیوارها را معامله کنی."}},
+    {h:{en:"Transparency over magic",fa:"شفافیت به‌جای جادو"},p:{en:"Every skipped signal tells you why. No hidden logic — just measurable quality and clear rules you can audit.",fa:"هر سیگنال ردشده دلیلش را می‌گوید. بدون منطق پنهان — فقط کیفیت قابل اندازه‌گیری و قوانین شفافی که می‌توانی ممیزی کنی."}}
+  ],
+  example:{title:{en:"GBPUSD — only the 92-score line fired",fa:"پوند/دلار — فقط خط با امتیاز ۹۲ شلیک کرد"},rows:[
+    [{en:"Line A",fa:"خط A"},{en:"Score 41 — flat too short, skipped",fa:"امتیاز ۴۱ — تخت خیلی کوتاه، رد شد"}],
+    [{en:"Line B",fa:"خط B"},{en:"Score 67 — against HTF trend, skipped",fa:"امتیاز ۶۷ — خلاف روند HTF، رد شد"}],
+    [{en:"Line C",fa:"خط C"},{en:"Score 92 — 18-candle flat, 4 touches, strong break",fa:"امتیاز ۹۲ — تخت ۱۸ کندلی، ۴ لمس، شکست قوی"}],
+    [{en:"Signal",fa:"سیگنال"},{en:"BUY arrow on confirmation candle",fa:"فلش BUY روی کندل تأیید"}],
+    [{en:"Result",fa:"نتیجه"},{en:"TP2 hit · +2.0R",fa:"TP2 خورد · +۲٫۰R"}]
+  ]},
+  videos:[], ctas:[{kind:"gold",en:"Get license →",fa:"دریافت لایسنس ←",href:"/purchase.html?product=ichimquality"}],
+  guide:null,
+  faq:[
+    {q:{en:"Can I adjust the quality threshold?",fa:"آیا می‌توانم آستانه کیفیت را تنظیم کنم؟"},a:{en:"Yes, via Inputs → Min Quality Score.",fa:"بله، از طریق Inputs → Min Quality Score."}},
+    {q:{en:"Does it work on all symbols?",fa:"روی همه نمادها کار می‌کند؟"},a:{en:"Yes, but results vary by volatility. Always backtest first.",fa:"بله، ولی نتایج بر اساس نوسان متفاوت است. همیشه اول بک‌تست کنید."}}
+  ]
+};
+
+PCONTENT["divergencescope"] = {
+  icon:"diverg", img:"divergencescope", images:["/images/products/divergencescope.png"],
+  badge:{en:"Analysis Suite",fa:"مجموعه تحلیل"}, badgeKind:"paid",
+  name:{en:"MAHQuant DivergenceScope",fa:"ماه‌کوانت دیورجنس‌اسکوپ"},
+  tag:{en:"MT5 Indicator",fa:"اندیکاتور MT5"},
+  tagline:{en:"Divergence meets structure, sessions and smart money.",fa:"واگرایی با ساختار، سشن‌ها و پول هوشمند ملاقات می‌کند."},
+  price:{en:"From $22",fa:"از ۲۲ دلار"}, priceNum:"22",
+  features:[
+    {en:"<b>Up to 10 oscillators</b> — RSI, MACD, Stoch, CCI, OBV, MFI and more must concur.",fa:"<b>تا ۱۰ اسیلاتور</b> — RSI، MACD، Stoch، CCI، OBV، MFI و بیشتر باید توافق کنند."},
+    {en:"<b>Validated levels only</b> — PDH/PDL, PWH/PWL, swing extremes, live order blocks.",fa:"<b>فقط سطوح معتبر</b> — PDH/PDL، PWH/PWL، ekstremهای سوینگ، اوردر بلاک زنده."},
+    {en:"<b>Market structure overlay</b> — BOS/CHoCH, order blocks and fair value gaps drawn automatically.",fa:"<b>پوشش ساختار بازار</b> — BOS/CHoCH، اوردر بلاک و شکاف ارزش منصفانه خودکار رسم می‌شوند."},
+    {en:"<b>Global session boxes</b> — Sydney, Tokyo, London, New York with UTC offset.",fa:"<b>جعبه‌های سشن جهانی</b> — سیدنی، توکیو، لندن، نیویورک با آفست UTC."},
+    {en:"<b>Built-in simulation</b> — win rate, net pips/R/$, max drawdown on history.",fa:"<b>شبیه‌سازی داخلی</b> — نرخ برد، خالص پیپ/R/$، حداکثر دراوداون روی تاریخچه."}
+  ],
+  how:[
+    {h:{en:"Detect pivots & compare",fa:"پیوت‌ها را تشخیص و مقایسه کن"},p:{en:"Pivots are found on price; each is compared against earlier pivots across every enabled oscillator.",fa:"پیوت‌ها روی قیمت پیدا می‌شوند؛ هر کدام با پیوت‌های قبلی در تمام اسیلاتورهای فعال مقایسه می‌شود."}},
+    {h:{en:"Require confluence",fa:"هم‌گرایی را شرط کن"},p:{en:"If ≥ MinCount oscillators diverge AND the pivot sits at a validated level AND inside an active session, a candidate forms.",fa:"اگر ≥ MinCount اسیلاتور واگرایی نشان دهند و پیوت در سطح معتبر و داخل سشن فعال باشد، کاندید تشکیل می‌شود."}},
+    {h:{en:"Confirm with a candle",fa:"با کندل تأیید کن"},p:{en:"An optional engulfing candle in the signal direction finalizes the entry; otherwise the close of the pivot bar suffices.",fa:"یک کندل انگالفینگ اختیاری در جهت سیگنال ورود را نهایی می‌کند؛ وگرنه بسته شدن کندل پیوت کافی است."}},
+    {h:{en:"Review full statistics",fa:"آمار کامل را مرور کن"},p:{en:"The RESULTS tab shows every simulated trade: win rate, net R, net $, max consecutive losses and drawdown.",fa:"تب RESULTS هر معامله شبیه‌سازی‌شده را نشان می‌دهد: نرخ برد، خالص R، خالص دلار، حداکثر باخت متوالی و دراوداون."}}
+  ],
+  specs:{rows:[
+    [{en:"Platform",fa:"پلتفرم"},{en:"MetaTrader 5",fa:"متاتریدر ۵"}],
+    [{en:"License",fa:"لایسنس"},{en:"Account-locked, online verification",fa:"قفل‌شده به حساب، تأیید آنلاین"}],
+    [{en:"Oscillators",fa:"اسیلاتورها"},{en:"RSI, MACD, Stoch, CCI, Mom, OBV, VWMACD, CMF, MFI + custom",fa:"RSI، MACD، Stoch، CCI، Mom، OBV، VWMACD، CMF، MFI + سفارشی"}],
+    [{en:"Structure",fa:"ساختار"},{en:"BOS/CHoCH (internal + swing), OB, FVG",fa:"BOS/CHoCH (داخلی + سوینگ)، OB، FVG"}],
+    [{en:"Sessions",fa:"سشن‌ها"},{en:"Sydney, Tokyo, London, New York (UTC adjustable)",fa:"سیدنی، توکیو، لندن، نیویورک (UTC قابل تنظیم)"}]
+  ]},
+  sections:[
+    {h:{en:"Why confluence matters",fa:"چرا هم‌گرایی مهم است"},p:{en:"A single oscillator can lie. Ten agreeing at a key level inside the London session? That is a story worth trading — the kind of edge retail traders rarely see.",fa:"یک اسیلاتور می‌تواند دروغ بگوید. ده تا که در یک سطح کلیدی داخل سشن لندن توافق کنند؟ این داستانی است که ارزش معامله دارد — همان لبه‌ای که معامله‌گران خرد به‌ندرت می‌بینند."}},
+    {h:{en:"Structure confirms divergence",fa:"ساختار واگرایی را تأیید می‌کند"},p:{en:"Divergence without structure is noise. BOS/CHoCH and order blocks provide the context that turns a wobble into a high-probability setup.",fa:"واگرایی بدون ساختار نویز است. BOS/CHoCH و اوردر بلاک‌ها زمینه‌ای فراهم می‌کنند که یک لرزش را به ستاپ با احتمال بالا تبدیل می‌کند."}}
+  ],
+  example:{title:{en:"BTC — 7 oscillators agree at weekly support",fa:"بیت‌کوین — ۷ اسیلاتور در حمایت هفتگی توافق می‌کنند"},rows:[
+    [{en:"Level",fa:"سطح"},{en:"Previous weekly low at 61,200",fa:"کف هفته قبل در ۶۱٬۲۰۰"}],
+    [{en:"Session",fa:"سشن"},{en:"London open — kill zone active",fa:"گشایش لندن — Kill Zone فعال"}],
+    [{en:"Oscillators",fa:"اسیلاتورها"},{en:"RSI, MACD, Stoch, CCI, OBV, CMF, MFI all bullish-diverge",fa:"RSI، MACD، Stoch، CCI، OBV، CMF، MFI همه واگرایی صعودی"}],
+    [{en:"Structure",fa:"ساختار"},{en:"Bullish order block underneath",fa:"اوردر بلاک صعودی زیرین"}],
+    [{en:"Result",fa:"نتیجه"},{en:"BUY · TP hit · +3.1R",fa:"BUY · TP خورد · +۳٫۱R"}]
+  ]},
+  videos:[], ctas:[{kind:"gold",en:"Get license →",fa:"دریافت لایسنس ←",href:"/purchase.html?product=divergencescope"}],
+  guide:null,
+  faq:[
+    {q:{en:"Can I choose which oscillators to use?",fa:"آیا می‌توانم انتخاب کنم کدام اسیلاتورها استفاده شوند؟"},a:{en:"Yes, each has an on/off toggle in Inputs.",fa:"بله، هر کدام کلید روشن/خاموش در Inputs دارد."}},
+    {q:{en:"Does it draw the divergence lines?",fa:"آیا خطوط واگرایی را رسم می‌کند؟"},a:{en:"Yes, regular and hidden divergences are drawn with color-coded lines.",fa:"بله، واگرایی‌های معمولی و مخفی با خطوط رنگی رسم می‌شوند."}}
+  ]
+};
+
+PCONTENT["cloudshift"] = {
+  icon:"rainbow", img:"cloudshift", images:["/images/products/cloudshift.png"],
+  badge:{en:"Analysis Suite",fa:"مجموعه تحلیل"}, badgeKind:"paid",
+  name:{en:"MAHQuant CloudShift",fa:"ماه‌کوانت کلودشیفت"},
+  tag:{en:"MT5 Indicator",fa:"اندیکاتور MT5"},
+  tagline:{en:"Three Ichimoku dimensions confirm one entry.",fa:"سه بُعد ایچیموکو یک ورود را تأیید می‌کنند."},
+  price:{en:"From $26",fa:"از ۲۶ دلار"}, priceNum:"26",
+  features:[
+    {en:"<b>Two signal types</b> — Cloud Shift (TIP 1) and Flat Kijun (TIP 2), independently toggleable.",fa:"<b>دو نوع سیگنال</b> — چرخش ابر (TIP 1) و کیجون تخت (TIP 2)، مستقل قابل خاموش/روشن."},
+    {en:"<b>Proprietary Quality Line</b> — must sit inside the forming cloud to validate a real twist.",fa:"<b>خط کیفیت اختصاصی</b> — باید داخل ابر در حال تشکیل باشد تا چرخش واقعی را تأیید کند."},
+    {en:"<b>HTF + session filters</b> — only trade when the bigger picture and the clock agree.",fa:"<b>فیلترهای HTF + سشن</b> — فقط وقتی تصویر بزرگ‌تر و ساعت توافق کنند معامله کن."},
+    {en:"<b>Optional 2nd entry</b> — scale in at the mid-line with a volume multiplier.",fa:"<b>ورود دوم اختیاری</b> — در خط میانی با ضربدر حجم مقیاس‌دهی کن."},
+    {en:"<b>Full account sim</b> — net profit, return %, max drawdown with real costs.",fa:"<b>شبیه‌سازی کامل حساب</b> — سود خالص، بازده٪، حداکثر دراوداون با هزینه‌های واقعی."}
+  ],
+  how:[
+    {h:{en:"Compute all elements",fa:"همه عناصر را محاسبه کن"},p:{en:"Tenkan, Kijun, Span A/B (shifted), Chikou, Kijun52 and the Quality Line are calculated on every closed bar.",fa:"تنکان، کیجون، Span A/B (جابه‌جاشده)، چیکو، کیجون۵۲ و خط کیفیت در هر کندل بسته محاسبه می‌شوند."}},
+    {h:{en:"TIP 1: Cloud Shift",fa:"TIP 1: چرخش ابر"},p:{en:"Fires when the future cloud flips color AND the Quality Line is inside it AND Tenkan/Kijun/Kijun52 all agree.",fa:"وقتی ابر آینده تغییر رنگ دهد و خط کیفیت داخل آن باشد و تنکان/کیجون/کیجون۵۲ همه توافق کنند، شلیک می‌شود."}},
+    {h:{en:"TIP 2: Flat Kijun",fa:"TIP 2: کیجون تخت"},p:{en:"Fires when both Kijun 26 and 52 are flat for ≥3 candles AND price crosses Tenkan in the flat direction.",fa:"وقتی هر دو کیجون ۲۶ و ۵۲ ≥۳ کندل تخت باشند و قیمت از تنکان در جهت تخت عبور کند، شلیک می‌شود."}},
+    {h:{en:"Filter & simulate",fa:"فیلتر و شبیه‌سازی"},p:{en:"If HTF and session filters pass, Entry/SL/TP lines are drawn and the position is simulated with real spread and commission.",fa:"اگر فیلترهای HTF و سشن عبور کنند، خطوط Entry/SL/TP رسم و موقعیت با اسپرد و کمیسیون واقعی شبیه‌سازی می‌شود."}}
+  ],
+  specs:{rows:[
+    [{en:"Platform",fa:"پلتفرم"},{en:"MetaTrader 5",fa:"متاتریدر ۵"}],
+    [{en:"License",fa:"لایسنس"},{en:"Account-locked, online verification",fa:"قفل‌شده به حساب، تأیید آنلاین"}],
+    [{en:"Signal types",fa:"انواع سیگنال"},{en:"Cloud Shift (TIP 1), Flat Kijun (TIP 2)",fa:"چرخش ابر (TIP 1)، کیجون تخت (TIP 2)"}],
+    [{en:"Quality Line",fa:"خط کیفیت"},{en:"Forward-shifted Kijun inside forming cloud",fa:"کیجون جابه‌جاشده به جلو داخل ابر در حال تشکیل"}],
+    [{en:"Second entry",fa:"ورود دوم"},{en:"Optional mid-line with volume multiplier",fa:"اختیاری در خط میانی با ضربدر حجم"}]
+  ]},
+  sections:[
+    {h:{en:"The cloud twist is rare — and powerful",fa:"چرخش ابر نادر است — و قدرتمند"},p:{en:"Most Ichimoku tools react to any cloud flip. CloudShift requires the Quality Line to be inside the forming cloud — so only genuine twists, not noise, trigger entries.",fa:"اکثر ابزارهای ایچیموکو به هر چرخش ابر واکنش نشان می‌دهند. کلودشیفت نیاز دارد خط کیفیت داخل ابر در حال تشکیل باشد — پس فقط چرخش‌های واقعی، نه نویز، ورود می‌دهند."}},
+    {h:{en:"Harmony in scaling",fa:"هارمونی در مقیاس‌دهی"},p:{en:"The optional second entry at the mid-line lets you scale in with a smaller position — exactly as the MAH philosophy intends: Mindset, Awareness, Harmony.",fa:"ورود دوم اختیاری در خط میانی امکان مقیاس‌دهی با پوزیشن کوچک‌تر را می‌دهد — دقیقاً آن‌گونه که فلسفه MAH قصد دارد: ذهنیت، آگاهی، هارمونی."}}
+  ],
+  example:{title:{en:"XAUUSD — cloud twists bull, Quality Line confirms",fa:"طلا/دلار — ابر صعودی می‌چرخد، خط کیفیت تأیید می‌کند"},rows:[
+    [{en:"Cloud",fa:"ابر"},{en:"Future Span A crosses above Span B",fa:"Span A آینده از بالای Span B عبور می‌کند"}],
+    [{en:"Quality Line",fa:"خط کیفیت"},{en:"Sits inside the forming green cloud",fa:"داخل ابر سبز در حال تشکیل می‌نشیند"}],
+    [{en:"Kijuns",fa:"کیجون‌ها"},{en:"Tenkan > Kijun > Kijun52 — all aligned",fa:"تنکان > کیجون > کیجون۵۲ — همه هم‌راستا"}],
+    [{en:"Signal",fa:"سیگنال"},{en:"BUY arrow · SL below cloud · TP at 3R",fa:"فلش BUY · SL زیر ابر · TP در ۳R"}],
+    [{en:"Result",fa:"نتیجه"},{en:"TP3 hit · +3.0R · account +4.2%",fa:"TP3 خورد · +۳٫۰R · حساب +۴٫۲٪"}]
+  ]},
+  videos:[], ctas:[{kind:"gold",en:"Get license →",fa:"دریافت لایسنس ←",href:"/purchase.html?product=cloudshift"}],
+  guide:null,
+  faq:[
+    {q:{en:"Can I run both TIP 1 and TIP 2 together?",fa:"آیا می‌توانم TIP 1 و TIP 2 را با هم اجرا کنم؟"},a:{en:"Yes, they are independent and can fire on the same or different bars.",fa:"بله، مستقل‌اند و می‌توانند روی یک کندل یا کندل‌های مختلف شلیک کنند."}},
+    {q:{en:"What is the Quality Line?",fa:"خط کیفیت چیست؟"},a:{en:"A proprietary forward-shifted Kijun that must sit inside the forming cloud to confirm a real twist.",fa:"یک کیجون اختصاصی جابه‌جاشده به جلو که باید داخل ابر در حال تشکیل باشد تا چرخش واقعی را تأیید کند."}}
   ]
 };
 
