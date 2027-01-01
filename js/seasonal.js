@@ -1,8 +1,8 @@
 /* ============================================================
-   MAHQuant — seasonal.js (v2)
+   MAHQuant — seasonal.js
    تقویم فصلیِ خودکار: برف کریسمس + گل نیلوفر نوروز + تزئین لوگو
    فقط روی صفحه‌ی اصلی (index.html) فعال است. کاملاً افزودنی.
-   ✅ اصلاح: فونتِ یکسان در فارسی/انگلیسی + برفِ هوشمند (بعد از ۲۰ ثانیه بی‌حرکتی)
+   نسخه ۲: همسان‌سازی سایز برند + منطق idle برای برف.
    ============================================================ */
 (function(){
 "use strict";
@@ -48,20 +48,24 @@ var SNOW_CHARS=['\u2744','\u2745','\u2746','\u2022'];
 function injectCSS(){
   var s=document.createElement("style");
   s.textContent=''
-  +'.logo-link{position:relative;display:inline-flex;align-items:center}'           /* اطمینان از لنگر برای کلاه */
+  +'.logo-link{position:relative;display:inline-flex;align-items:center}'
   +'.mq-santa{position:absolute;top:-16px;left:50%;transform:translateX(-46%) rotate(-8deg);width:44px;height:auto;z-index:6;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45));pointer-events:none}'
   +'.mq-haftsin{width:46px;height:46px;flex:0 0 auto;margin-inline-end:10px;opacity:.95;pointer-events:none}'
-  +'.logo-text{font-size:21px!important;line-height:1;letter-spacing:.5px}'          /* حلِ اختلافِ سایز فارسی/انگلیسی */
-  +'[dir="rtl"] .logo-text{font-size:21px!important}'                               /* تأکید برای حالت فارسی */
+  /* حل اختلاف سایز: فارسی کمی بزرگ‌تر تا با انگلیسی برابر شود */
+  +'.logo-text{font-size:21px!important;line-height:1;letter-spacing:.5px}'
+  +'html.fa .logo-text{font-size:23px!important}'
   +'#mqSeasonField{position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden}'
   +'.mq-flake{position:absolute;top:-30px;color:var(--snow,#fff);text-shadow:0 0 6px rgba(255,255,255,.5);will-change:transform}'
   +'.mq-lotus{position:absolute;top:-30px;will-change:transform;animation:mqFall linear infinite;opacity:.55}'
   +'@keyframes mqFall{0%{transform:translateY(-30px) translateX(0) rotate(0);opacity:0}10%{opacity:.55}100%{transform:translateY(110vh) translateX(var(--sway)) rotate(220deg);opacity:0}}'
+  /* کلاس paused برای توقف انیمیشن */
+  +'#mqSeasonField.paused .mq-flake,#mqSeasonField.paused .mq-lotus{animation-play-state:paused!important}'
   +'@media(prefers-reduced-motion:reduce){.mq-lotus{animation:none!important;opacity:.5}}';
   document.head.appendChild(s);
 }
 
-/* ── ذرات: برف ── */
+/* ── ذرات: برف (با منطق idle) ── */
+var snowBox=null, idleTimer=null;
 function spawnSnow(field,count){
   for(var i=0;i<count;i++){
     var f=document.createElement("div");
@@ -76,6 +80,22 @@ function spawnSnow(field,count){
     field.appendChild(f);
   }
 }
+function goIdle(){ if(snowBox) snowBox.classList.remove("paused"); }
+function onActivity(){
+  if(!snowBox) return;
+  snowBox.classList.add("paused");
+  if(idleTimer) clearTimeout(idleTimer);
+  idleTimer=setTimeout(goIdle,20000);
+}
+function initSnowIdle(field){
+  snowBox=field;
+  window.addEventListener("mousemove",onActivity,{passive:true});
+  window.addEventListener("mousedown",onActivity,{passive:true});
+  window.addEventListener("wheel",onActivity,{passive:true});
+  window.addEventListener("touchstart",onActivity,{passive:true});
+  window.addEventListener("keydown",onActivity);
+  onActivity(); /* شروع با حالت paused */
+}
 
 /* ── ذرات: گل نیلوفر ── */
 function spawnLotus(field,count){
@@ -86,7 +106,7 @@ function spawnLotus(field,count){
     d.innerHTML=LOTUS.replace(/%S%/g,sz);
     d.style.left=(Math.random()*100)+"vw";
     d.style.setProperty("--sway",(Math.random()*40-20)+"px");
-    d.style.animationDuration=(Math.random()*8+12)+"s";   /* خیلی آرام */
+    d.style.animationDuration=(Math.random()*8+12)+"s";
     d.style.animationDelay=(-Math.random()*15)+"s";
     field.appendChild(d);
   }
@@ -99,49 +119,29 @@ function decorateLogo(link,mode){
     if(!link.querySelector(".mq-santa")) link.insertAdjacentHTML("beforeend",SANTA_HAT);
   }else if(mode==="nowruz"){
     if(!link.parentNode.querySelector(".mq-haftsin")){
-      link.insertAdjacentHTML("beforebegin",HAFTSIN);     /* بیرونِ گروه، سمتِ چپِ لوگو (LTR) */
+      link.insertAdjacentHTML("beforebegin",HAFTSIN);
     }
   }
-}
-
-/* ── مدیریتِ idle/resume برای برف (مثل pro.js قدیم) ── */
-var snowBox=null, idleTimer=null;
-function goIdle(){ if(snowBox) snowBox.classList.remove("paused"); }
-function onActivity(){
-  if(!snowBox) return;
-  snowBox.classList.add("paused");
-  if(idleTimer) clearTimeout(idleTimer);
-  idleTimer=setTimeout(goIdle,20000);                     /* ۲۰ ثانیه بعد از آخرین حرکت */
-}
-function initSnowControl(){
-  snowBox=document.getElementById("mqSeasonField");
-  if(!snowBox) return;
-  window.addEventListener("mousemove",onActivity,{passive:true});
-  window.addEventListener("mousedown",onActivity,{passive:true});
-  window.addEventListener("wheel",onActivity,{passive:true});
-  window.addEventListener("touchstart",onActivity,{passive:true});
-  window.addEventListener("keydown",onActivity);
-  onActivity();                                           /* شروع با pause */
 }
 
 /* ── اجرای اصلی ── */
 function init(){
   var mode=season();
-  if(!mode) return;                                        /* خارج از بازه: هیچ کاری نکن */
+  if(!mode) return;
   injectCSS();
 
-  /* میدانِ ذرات */
   var field=document.getElementById("mqSeasonField");
   if(!field){ field=document.createElement("div"); field.id="mqSeasonField"; document.body.appendChild(field); }
-  if(mode==="christmas") spawnSnow(field,45);
-  else spawnLotus(field,16);                               /* گل‌ها کمتر و لطیف‌تر */
 
-  /* لوگو: پیدا کردنِ لینکِ لوگو در نوبار */
+  if(mode==="christmas"){
+    spawnSnow(field,45);
+    initSnowIdle(field); /* منطق 20 ثانیه idle */
+  }else{
+    spawnLotus(field,16);
+  }
+
   var link=document.querySelector("nav .logo-link")||document.querySelector(".logo-link");
   decorateLogo(link,mode);
-
-  /* کنترلِ idle برای برف */
-  if(mode==="christmas") initSnowControl();
 }
 
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init);
