@@ -228,7 +228,12 @@ function applyChrome(){
   var fp=$('footerProducts'); if(fp) fp.textContent=t('products');
   var fo=$('footerPortal'); if(fo) fo.textContent=t('portal');
   var fb=$('footerBuy'); if(fb) fb.textContent=t('buy');
-  var nb=$('navBack'); if(nb) nb.textContent=isFa()?'محصولات ←':'← Products';
+  var nb=$('navBack');
+  if(nb){
+    nb.textContent=isFa()?'مجموعه تحلیل ←':'← Analysis Suite';
+    var suiteIds=['keylevel','ichiradar','ichimquality','divergencescope','cloudshift'];
+    nb.href=(suiteIds.indexOf(CFG.id)>=0)?'/analysis-suite.html':'/index.html#products';
+  }
   var y=new Date().getFullYear(),r=(y<=2025)?'2025':('2025–'+y);
   var yr=$('yr'); if(yr) yr.textContent=isFa()?r.replace(/[0-9]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[+d];}):r;
   document.title=L(C.name)+' — MAHQuant';
