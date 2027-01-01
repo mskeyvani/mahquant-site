@@ -15,13 +15,13 @@ var TXT={
   en:{ ann:"Position Manager v20.2 is live — 100+ features across 5 pages, with a complete bilingual user guide.",
        annLink:"See the product", dismiss:"Dismiss announcement",
        faqTitle:"Frequently Asked Questions", faqSub:"Payment, delivery and licenses — everything to know before you buy.",
-       navFaq:"FAQ", navAbout:"About", badgeFree:"FREE", badgeLive:"LIVE",
+       navFaq:"FAQ", navAbout:"About", navSuite:"Analysis Suite", badgeFree:"FREE", badgeLive:"LIVE",
        tg:"Chat on Telegram", moreSocial:"More channels", closeSocial:"Close channels", privacy:"Privacy Policy",
        privTitle:"MAHQuant — Privacy Policy", privUpd:"Last updated: December 2026 · MAHQuant Trading System" },
   fa:{ ann:"مدیر پوزیشن v20.2 منتشر شد — بیش از ۱۰۰ قابلیت در ۵ صفحه، همراه با راهنمای کامل دوزبانه.",
        annLink:"مشاهده محصول", dismiss:"بستن اعلان",
        faqTitle:"سؤالات پرتکرار", faqSub:"پرداخت، تحویل و لایسنس — هر آنچه پیش از خرید باید بدانید.",
-       navFaq:"سؤالات", navAbout:"درباره", badgeFree:"رایگان", badgeLive:"زنده",
+       navFaq:"سؤالات", navAbout:"درباره", navSuite:"مجموعه تحلیل", badgeFree:"رایگان", badgeLive:"زنده",
        tg:"گفتگو در تلگرام", moreSocial:"شبکه‌های بیشتر", closeSocial:"بستن شبکه‌ها", privacy:"حریم خصوصی",
        privTitle:"MAHQuant — حریم خصوصی", privUpd:"آخرین به‌روزرسانی: دسامبر ۲۰۲۶ · سیستم معاملاتی MAHQuant" }
 };
@@ -237,7 +237,7 @@ function faqRender(){
 }
 
 /* ---------------- 4) FAQ + About + My Licenses links in nav ---------------- */
-var navFaqA=null, navAboutA=null, navPortalA=null;
+var navFaqA=null, navAboutA=null, navSuiteA=null, navPortalA=null;
 var KEY_SVG='<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12.65 10A5.99 5.99 0 0 0 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6a5.99 5.99 0 0 0 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>';
 function buildNavFaq(){
   var nl=document.querySelector(".nav-links"); if(!nl) return;
@@ -248,11 +248,14 @@ function buildNavFaq(){
   navPortalA.innerHTML=KEY_SVG+'<span class="mql-label"></span>';
   if(buy) nl.insertBefore(navPortalA,buy); else nl.appendChild(navPortalA);
   navAboutA=document.createElement("a"); navAboutA.href="about.html"; if(buy) nl.insertBefore(navAboutA,navPortalA); else nl.appendChild(navAboutA);
+  navSuiteA=document.createElement("a"); navSuiteA.href="analysis-suite.html"; if(buy) nl.insertBefore(navSuiteA,navAboutA); else nl.appendChild(navSuiteA);
+
   navFaqRender();
 }
 function navFaqRender(){
   if(navFaqA) navFaqA.textContent=t().navFaq;
   if(navAboutA) navAboutA.textContent=t().navAbout;
+  if(navSuiteA) navSuiteA.textContent=t().navSuite;
   if(navPortalA){
     var lbl=(lang()==="fa")?"لایسنس‌های من":"My Licenses";
     var sp=navPortalA.querySelector(".mql-label"); if(sp) sp.textContent=lbl;
