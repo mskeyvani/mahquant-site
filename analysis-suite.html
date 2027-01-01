@@ -226,7 +226,7 @@ html{scroll-behavior:auto}
 
 <script>
 var PRODUCTS=[
- {id:"keylevel",rank:"🥇",cls:"c-gold",icon:"K",ver:"v1.01",
+ {id:"keylevel",rank:"🥇",cls:"c-gold",icon:"K",ver:"v1.01",guide:"/guides/keylevel.html",
   en:{name:"KeyLevel",pitch:"Four signal sources — previous week/day levels, today's supply-demand, Ichimoku flats and order blocks — converge on one disciplined entry, validated by a confirmation candle in the higher-timeframe trend.",
    feats:["4 confluence sources in one chart","Confirmation candle + HTF trend filter","Live stats panel: win rate, PF, net $","“Why no signal” tooltip on every rejection","Account-locked online license"]},
   fa:{name:"کی‌لول",pitch:"چهار منبع سیگنال — سطوح هفته/روز قبل، عرضه-تقاضای امروز، تختی ایچیموکو و اوردر بلاک‌ها — در یک ورود منضبط هم‌گرا می‌شوند، با تأیید کندل در جهت روند تایم‌فریم بالاتر.",
@@ -363,6 +363,7 @@ function render(){
       +'<div class="prod-cta">'
       +'<a class="btn" href="/purchase.html?product='+P.id+'">'+(isFa()?'خرید لایسنس':'Get license')+'</a>'
       +'<a class="btn btn-outline" href="/products/?id='+P.id+'">'+(isFa()?'جزئیات بیشتر':'Full details')+'</a>'
+      +(P.guide?'<a class="btn btn-outline" href="'+P.guide+'">'+(isFa()?'راهنمای کامل':'Full guide')+'</a>':'')
       +'</div></article>';
   }
   $('prodGrid').innerHTML=h;
