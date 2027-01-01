@@ -1,7 +1,8 @@
 /* ============================================================
-   MAHQuant — seasonal.js
+   MAHQuant — seasonal.js (v2)
    تقویم فصلیِ خودکار: برف کریسمس + گل نیلوفر نوروز + تزئین لوگو
    فقط روی صفحه‌ی اصلی (index.html) فعال است. کاملاً افزودنی.
+   ✅ اصلاح: فونتِ یکسان در فارسی/انگلیسی + برفِ هوشمند (بعد از ۲۰ ثانیه بی‌حرکتی)
    ============================================================ */
 (function(){
 "use strict";
@@ -51,6 +52,7 @@ function injectCSS(){
   +'.mq-santa{position:absolute;top:-16px;left:50%;transform:translateX(-46%) rotate(-8deg);width:44px;height:auto;z-index:6;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45));pointer-events:none}'
   +'.mq-haftsin{width:46px;height:46px;flex:0 0 auto;margin-inline-end:10px;opacity:.95;pointer-events:none}'
   +'.logo-text{font-size:21px!important;line-height:1;letter-spacing:.5px}'          /* حلِ اختلافِ سایز فارسی/انگلیسی */
+  +'[dir="rtl"] .logo-text{font-size:21px!important}'                               /* تأکید برای حالت فارسی */
   +'#mqSeasonField{position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden}'
   +'.mq-flake{position:absolute;top:-30px;color:var(--snow,#fff);text-shadow:0 0 6px rgba(255,255,255,.5);will-change:transform}'
   +'.mq-lotus{position:absolute;top:-30px;will-change:transform;animation:mqFall linear infinite;opacity:.55}'
@@ -102,6 +104,26 @@ function decorateLogo(link,mode){
   }
 }
 
+/* ── مدیریتِ idle/resume برای برف (مثل pro.js قدیم) ── */
+var snowBox=null, idleTimer=null;
+function goIdle(){ if(snowBox) snowBox.classList.remove("paused"); }
+function onActivity(){
+  if(!snowBox) return;
+  snowBox.classList.add("paused");
+  if(idleTimer) clearTimeout(idleTimer);
+  idleTimer=setTimeout(goIdle,20000);                     /* ۲۰ ثانیه بعد از آخرین حرکت */
+}
+function initSnowControl(){
+  snowBox=document.getElementById("mqSeasonField");
+  if(!snowBox) return;
+  window.addEventListener("mousemove",onActivity,{passive:true});
+  window.addEventListener("mousedown",onActivity,{passive:true});
+  window.addEventListener("wheel",onActivity,{passive:true});
+  window.addEventListener("touchstart",onActivity,{passive:true});
+  window.addEventListener("keydown",onActivity);
+  onActivity();                                           /* شروع با pause */
+}
+
 /* ── اجرای اصلی ── */
 function init(){
   var mode=season();
@@ -117,6 +139,9 @@ function init(){
   /* لوگو: پیدا کردنِ لینکِ لوگو در نوبار */
   var link=document.querySelector("nav .logo-link")||document.querySelector(".logo-link");
   decorateLogo(link,mode);
+
+  /* کنترلِ idle برای برف */
+  if(mode==="christmas") initSnowControl();
 }
 
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init);
